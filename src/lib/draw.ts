@@ -1,0 +1,170 @@
+export function arrow(
+  ctx: CanvasRenderingContext2D,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  color: string,
+  width = 2,
+): void {
+  const angle = Math.atan2(y2 - y1, x2 - x1)
+  ctx.strokeStyle = color
+  ctx.fillStyle = color
+  ctx.lineWidth = width
+  ctx.beginPath()
+  ctx.moveTo(x1, y1)
+  ctx.lineTo(x2, y2)
+  ctx.stroke()
+  ctx.beginPath()
+  ctx.moveTo(x2, y2)
+  ctx.lineTo(x2 - 9 * Math.cos(angle - 0.4), y2 - 9 * Math.sin(angle - 0.4))
+  ctx.lineTo(x2 - 9 * Math.cos(angle + 0.4), y2 - 9 * Math.sin(angle + 0.4))
+  ctx.closePath()
+  ctx.fill()
+}
+
+export interface Plot {
+  xMin: number
+  xMax: number
+  yMin: number
+  yMax: number
+  toX: (x: number) => number
+  toY: (y: number) => number
+  fromX: (px: number) => number
+}
+
+export function createPlot(
+  w: number,
+  h: number,
+  xMin: number,
+  xMax: number,
+  yMin: number,
+  yMax: number,
+  pad = 24,
+): Plot {
+  const scale = Math.min((w - pad * 2) / (xMax - xMin), (h - pad * 2) / (yMax - yMin))
+  const cx = w / 2
+  const cy = h / 2
+  const xMid = (xMin + xMax) / 2
+  const yMid = (yMin + yMax) / 2
+  return {
+    xMin,
+    xMax,
+    yMin,
+    yMax,
+    toX: (x) => cx + (x - xMid) * scale,
+    toY: (y) => cy - (y - yMid) * scale,
+    fromX: (px) => xMid + (px - cx) / scale,
+  }
+}
+
+export function drawAxes(ctx: CanvasRenderingContext2D, plot: Plot, step = 1): void {
+  ctx.lineWidth = 1
+  ctx.strokeStyle = 'rgba(120, 160, 220, 0.12)'
+  ctx.beginPath()
+  for (let x = Math.ceil(plot.xMin); x <= plot.xMax; x += step) {
+    const px = Math.round(plot.toX(x)) + 0.5
+    ctx.moveTo(px, plot.toY(plot.yMax))
+    ctx.lineTo(px, plot.toY(plot.yMin))
+  }
+  for (let y = Math.ceil(plot.yMin); y <= plot.yMax; y += step) {
+    const py = Math.round(plot.toY(y)) + 0.5
+    ctx.moveTo(plot.toX(plot.xMin), py)
+    ctx.lineTo(plot.toX(plot.xMax), py)
+  }
+  ctx.stroke()
+
+  ctx.strokeStyle = 'rgba(160, 190, 230, 0.45)'
+  ctx.beginPath()
+  const y0 = Math.round(plot.toY(0)) + 0.5
+  const x0 = Math.round(plot.toX(0)) + 0.5
+  ctx.moveTo(plot.toX(plot.xMin), y0)
+  ctx.lineTo(plot.toX(plot.xMax), y0)
+  ctx.moveTo(x0, plot.toY(plot.yMax))
+  ctx.lineTo(x0, plot.toY(plot.yMin))
+  ctx.stroke()
+
+  ctx.fillStyle = 'rgba(160, 190, 230, 0.7)'
+  ctx.font = '11px system-ui, sans-serif'
+  ctx.textAlign = 'center'
+  for (let x = Math.ceil(plot.xMin); x <= plot.xMax; x += step * 2) {
+    if (x === 0) continue
+    ctx.fillText(String(x), plot.toX(x), y0 + 14)
+  }
+  ctx.textAlign = 'right'
+  for (let y = Math.ceil(plot.yMin); y <= plot.yMax; y += step * 2) {
+    if (y === 0) continue
+    ctx.fillText(String(y), x0 - 6, plot.toY(y) + 4)
+  }
+  ctx.textAlign = 'left'
+}
+
+export function plotCurve(
+  ctx: CanvasRenderingContext2D,
+  plot: Plot,
+  fn: (x: number) => number,
+  color: string,
+  width = 2,
+  dash: number[] = [],
+): void {
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(
+    plot.toX(plot.xMin),
+    plot.toY(plot.yMax),
+    plot.toX(plot.xMax) - plot.toX(plot.xMin),
+    plot.toY(plot.yMin) - plot.toY(plot.yMax),
+  )
+  ctx.clip()
+  ctx.strokeStyle = color
+  ctx.lineWidth = width
+  ctx.setLineDash(dash)
+  ctx.lineJoin = 'round'
+  ctx.lineCap = 'round'
+  ctx.beginPath()
+  let pen = false
+  for (let px = plot.toX(plot.xMin); px <= plot.toX(plot.xMax); px += 1) {
+    const y = fn(plot.fromX(px))
+    if (!Number.isFinite(y)) {
+      pen = false
+      continue
+    }
+    const py = plot.toY(y)
+    if (py < -10000 || py > 10000) {
+      pen = false
+      continue
+    }
+    if (!pen) {
+      ctx.moveTo(px, py)
+      pen = true
+    } else {
+      ctx.lineTo(px, py)
+    }
+  }
+  ctx.stroke()
+  ctx.restore()
+}
+
+export function plotDot(
+  ctx: CanvasRenderingContext2D,
+  plot: Plot,
+  x: number,
+  y: number,
+  color: string,
+  label?: string,
+): void {
+  const px = plot.toX(x)
+  const py = plot.toY(y)
+  ctx.beginPath()
+  ctx.arc(px, py, 5, 0, Math.PI * 2)
+  ctx.fillStyle = color
+  ctx.fill()
+  ctx.strokeStyle = '#0a1220'
+  ctx.lineWidth = 2
+  ctx.stroke()
+  if (label) {
+    ctx.fillStyle = color
+    ctx.font = '600 11px system-ui, sans-serif'
+    ctx.fillText(label, px + 8, py - 8)
+  }
+}

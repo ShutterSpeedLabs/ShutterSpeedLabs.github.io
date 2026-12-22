@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Kautuhal logo">
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4cc9f0" />
+      <stop offset="1" stop-color="#7c5cff" />
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4cc9f0" />
+      <stop offset="1" stop-color="#7c5cff" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="600" fill="#0b0f14" />
+  <rect x="40" y="90" width="440" height="420" rx="110" fill="#111722" stroke="url(#ring)" stroke-width="3" />
+
+  <!-- Owl mascot: curiosity and wisdom -->
+  <g>
+    <path d="M160 210 L195 138 L225 202 Z" fill="url(#mark)" />
+    <path d="M340 210 L305 138 L275 202 Z" fill="url(#mark)" />
+    <circle cx="250" cy="305" r="128" fill="url(#mark)" />
+    <circle cx="206" cy="290" r="50" fill="#0b0f14" />
+    <circle cx="294" cy="290" r="50" fill="#0b0f14" />
+    <circle cx="206" cy="290" r="35" fill="#e8eef7" />
+    <circle cx="294" cy="290" r="35" fill="#e8eef7" />
+    <circle cx="214" cy="296" r="16" fill="#0b0f14" />
+    <circle cx="286" cy="296" r="16" fill="#0b0f14" />
+    <circle cx="220" cy="289" r="5" fill="#4cc9f0" />
+    <circle cx="292" cy="289" r="5" fill="#4cc9f0" />
+    <path d="M250 316 L231 347 L269 347 Z" fill="#f7b267" />
+    <path d="M145 335 Q128 398 185 414 Q168 366 174 335 Z" fill="url(#mark)" opacity="0.8" />
+    <path d="M355 335 Q372 398 315 414 Q332 366 326 335 Z" fill="url(#mark)" opacity="0.8" />
+  </g>
+
+  <!-- Wordmark, Latin and Devanagari at equal weight -->
+  <text x="535" y="300" font-family="'Segoe UI', system-ui, sans-serif" font-size="104" font-weight="700" fill="#e8eef7" letter-spacing="-2">Kautuhal</text>
+  <text x="540" y="412" font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', 'Arial Unicode MS', sans-serif" font-size="104" fill="#4cc9f0">कौतुहल</text>
+  <text x="542" y="462" font-family="'Segoe UI', system-ui, sans-serif" font-size="24" fill="#93a4bc" letter-spacing="5">CURIOSITY, MADE VISIBLE</text>
+</svg>

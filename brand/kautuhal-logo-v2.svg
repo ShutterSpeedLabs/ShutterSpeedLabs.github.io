@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Kautuhal logo">
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4cc9f0" />
+      <stop offset="1" stop-color="#7c5cff" />
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4cc9f0" />
+      <stop offset="1" stop-color="#7c5cff" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="600" fill="#0b0f14" />
+  <rect x="40" y="90" width="440" height="420" rx="110" fill="#111722" stroke="url(#ring)" stroke-width="3" />
+
+  <!-- Owl mascot v2: curiosity and wisdom -->
+  <g>
+    <path d="M155 215 L165 128 L232 185 Z" fill="url(#mark)" />
+    <path d="M345 215 L335 128 L268 185 Z" fill="url(#mark)" />
+    <path d="M250 168 C 336 168 386 242 386 322 C 386 414 328 468 250 468 C 172 468 114 414 114 322 C 114 242 164 168 250 168 Z" fill="url(#mark)" />
+    <path d="M250 330 C 312 330 350 376 350 414 C 350 446 306 468 250 468 C 194 468 150 446 150 414 C 150 376 188 330 250 330 Z" fill="#0b0f14" opacity="0.14" />
+
+    <circle cx="203" cy="288" r="52" fill="#e8eef7" />
+    <circle cx="297" cy="288" r="52" fill="#e8eef7" />
+    <circle cx="203" cy="288" r="27" fill="#4cc9f0" />
+    <circle cx="297" cy="288" r="27" fill="#4cc9f0" />
+    <circle cx="203" cy="288" r="14" fill="#0b0f14" />
+    <circle cx="297" cy="288" r="14" fill="#0b0f14" />
+    <circle cx="209" cy="282" r="5" fill="#e8eef7" />
+    <circle cx="303" cy="282" r="5" fill="#e8eef7" />
+
+    <path d="M250 322 L233 355 L267 355 Z" fill="#f7b267" />
+    <path d="M214 466 L204 486 L224 486 Z" fill="#f7b267" />
+    <path d="M286 466 L276 486 L296 486 Z" fill="#f7b267" />
+
+    <path d="M400 176 L408 200 L432 208 L408 216 L400 240 L392 216 L368 208 L392 200 Z" fill="#f7b267" />
+    <path d="M120 250 L125 265 L140 270 L125 275 L120 290 L115 275 L100 270 L115 265 Z" fill="#4cc9f0" opacity="0.9" />
+  </g>
+
+  <!-- Wordmark, Latin and Devanagari at equal weight -->
+  <text x="535" y="300" font-family="'Segoe UI', system-ui, sans-serif" font-size="104" font-weight="700" fill="#e8eef7" letter-spacing="-2">Kautuhal</text>
+  <text x="540" y="412" font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', 'Arial Unicode MS', sans-serif" font-size="104" fill="#4cc9f0">कौतुहल</text>
+  <text x="542" y="462" font-family="'Segoe UI', system-ui, sans-serif" font-size="24" fill="#93a4bc" letter-spacing="5">CURIOSITY, MADE VISIBLE</text>
+</svg>

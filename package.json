@@ -1,0 +1,37 @@
+{
+  "name": "kautuhal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "predev": "node scripts/sync-sims.mjs && node scripts/sync-browse.mjs",
+    "prebuild": "node scripts/sync-sims.mjs && node scripts/sync-browse.mjs",
+    "postbuild": "node scripts/gen-sitemap.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "playwright test"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@types/three": "^0.188.0",
+    "katex": "^0.19.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.7.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.5"
+  }
+}

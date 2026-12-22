@@ -1,0 +1,810 @@
+export const en: Record<string, string> = {
+    'shell.language': 'Language',
+    'shell.allSims': 'All simulations',
+    'shell.score': 'Match',
+    'shell.teacherNotes': 'Teacher notes',
+    'shell.challenge': 'Challenge mode',
+    'shell.exitChallenge': 'Exit challenge',
+    'shell.newTarget': 'New target',
+    'shell.reset': 'Reset',
+    'shell.materials': 'Worksheet & standards',
+    'shell.visualization': 'visualization',
+    'trig.angle': 'Angle θ (°)',
+    'fractions.numA': 'Numerator A',
+    'fractions.denA': 'Denominator A',
+    'fractions.numB': 'Numerator B',
+    'fractions.denB': 'Denominator B',
+    'area.fn': 'Function',
+    'area.n': 'Rectangles n',
+    'area.rule': 'Sampling rule',
+    'area.left': 'Left endpoints',
+    'area.right': 'Right endpoints',
+    'area.mid': 'Midpoint',
+    'area.trap': 'Trapezoid',
+    'proj.speed': 'Launch speed (m/s)',
+    'proj.angle': 'Angle (°)',
+    'proj.height': 'Launch height (m)',
+    'proj.gravity': 'Gravity',
+    'proj.earth': 'Earth (9.8 m/s²)',
+    'proj.moon': 'Moon (1.6 m/s²)',
+    'proj.launch': 'Launch',
+    'proj.pause': 'Pause',
+    'wave.separation': 'Source separation d (m)',
+    'wave.wavelength': 'Wavelength λ (m)',
+    'wave.play': 'Play',
+    'wave.pause': 'Pause',
+    'circuit.voltage': 'Battery voltage (V)',
+    'circuit.r1': 'Resistance R₁ (Ω)',
+    'circuit.r2': 'Resistance R₂ (Ω)',
+    'circuit.mode': 'Circuit type',
+    'circuit.series': 'Series',
+    'circuit.parallel': 'Parallel',
+    'ramp.angle': 'Ramp angle (°)',
+    'ramp.mass': 'Mass (kg)',
+    'ramp.friction': 'Friction μ',
+    'ramp.applied': 'Applied force up ramp (N)',
+    'balance.a': 'x coefficient',
+    'balance.b': 'Constant on the left',
+    'balance.c': 'Right side',
+    'balance.x': 'Your guess x',
+    'coord.m': 'Slope m',
+    'coord.b': 'Intercept b',
+    'coord.px': 'Point x',
+    'quad.a': 'a · opens up/down',
+    'quad.b': 'b · moves the vertex',
+    'quad.c': 'c · y-intercept',
+    'ratio.percent': 'Percent',
+    'ratio.total': 'Whole',
+    'circle.r': 'Radius r',
+    'circle.n': 'Polygon sides n',
+    'deriv.a': 'Point a',
+    'deriv.h': 'Secant step h',
+    'deriv.fn': 'Function',
+    'geo.dx': 'Translate x',
+    'geo.dy': 'Translate y',
+    'geo.angle': 'Rotate (°)',
+    'geo.scale': 'Scale',
+    'geo.reflect': 'Reflect',
+    'geo.none': 'None',
+    'geo.xaxis': 'x-axis',
+    'geo.yaxis': 'y-axis',
+    'geo.diag': 'y = x',
+    'prob.rows': 'Peg rows n',
+    'prob.p': 'Right-step probability p',
+    'data.v1': 'Value 1',
+    'data.v2': 'Value 2',
+    'data.v3': 'Value 3',
+    'data.v4': 'Value 4',
+    'data.v5': 'Value 5',
+    'optics.f': 'Focal length f',
+    'optics.d0': 'Object distance d₀',
+    'optics.h0': 'Object height',
+    'energy.height': 'Start height',
+    'energy.friction': 'Friction',
+    'energy.pause': 'Pause',
+    'energy.play': 'Play',
+    'coll.m1': 'Mass m₁',
+    'coll.m2': 'Mass m₂',
+    'coll.v1': 'Initial velocity v₁',
+    'coll.v2': 'Initial velocity v₂',
+    'coll.e': 'Elasticity e',
+    'shm.length': 'Pendulum length L',
+    'shm.mass': 'Mass m',
+    'shm.k': 'Spring constant k',
+    'sound.n': 'Harmonic n',
+    'sound.length': 'String length L',
+    'sound.speed': 'Wave speed v',
+    'sound.amplitude': 'Amplitude',
+    'sound.tone': 'Play tone',
+    'title.function-transformer': 'Function Transformer',
+    'sub.function-transformer': 'Drag the sliders to transform a parent function.',
+    'title.unit-circle': 'Unit Circle → Trig Waves',
+    'sub.unit-circle': 'Spin a point around the circle and watch its height trace the sine wave.',
+    'title.fractions-lab': 'Fractions Lab',
+    'sub.fractions-lab': 'Build fractions on bars and a number line, compare them, and match a hidden target.',
+    'title.area-under-curve': 'Area Under Curve',
+    'sub.area-under-curve': 'Stack rectangles under a curve and watch the sum close in on the exact area.',
+    'title.projectile-motion': 'Projectile Motion',
+    'sub.projectile-motion': 'Launch a projectile and watch its path, velocity and range respond to each parameter.',
+    'title.wave-interference': 'Wave Interference',
+    'sub.wave-interference': 'Two sources, one ripple tank. Watch constructive and destructive bands form.',
+    'title.circuit-builder': 'Circuit Builder',
+    'sub.circuit-builder': 'Wire a battery and two resistors, then read the current and voltage at every branch.',
+    'title.force-ramp': 'Force & Motion Ramp',
+    'sub.force-ramp': 'Slide a block down an incline and see each force that decides its acceleration.',
+    'title.balance-equations': 'Balance Equations',
+    'sub.balance-equations': 'Keep the scale level: whatever you do to one side, the other side must match.',
+    'title.coordinate-plane': 'Coordinate Plane & Slope',
+    'sub.coordinate-plane': 'Move the slope and intercept, then see rise over run on the grid.',
+    'title.quadratic-explorer': 'Quadratic Explorer',
+    'sub.quadratic-explorer': 'Shape a parabola and watch its vertex, axis of symmetry and roots move.',
+    'title.ratio-percent': 'Ratio & Percent',
+    'sub.ratio-percent': 'Slide the percent and the whole, and read the part from a double number line.',
+    'title.circle-pi': 'Circle & Pi Explorer',
+    'sub.circle-pi': 'Inscribe a polygon in a circle and watch its perimeter and area approach pi.',
+    'title.derivative-visualizer': 'Derivative Visualizer',
+    'sub.derivative-visualizer': 'Shrink the secant step and watch the average slope become the tangent slope.',
+    'title.geometry-transformations': 'Geometry Transformations',
+    'sub.geometry-transformations': 'Scale, rotate, reflect and translate a shape on the coordinate plane.',
+    'title.probability-lab': 'Probability Lab',
+    'sub.probability-lab': 'Drop balls through a Galton board and watch a bell curve emerge.',
+    'title.data-distributions': 'Data & Distributions',
+    'sub.data-distributions': 'Change five values and watch the mean, median and spread respond.',
+    'title.optics-bench': 'Optics Bench',
+    'sub.optics-bench': 'Move the object and change the focal length, then follow the rays.',
+    'title.energy-skate-park': 'Energy Skate Park',
+    'sub.energy-skate-park': 'Release a skater in a half-pipe and watch kinetic, potential and thermal energy trade places.',
+    'title.collisions-lab': 'Collisions Lab',
+    'sub.collisions-lab': 'Send two carts into each other and trade elasticity for a perfect pile-up.',
+    'title.pendulum-springs': 'Pendulum & Springs',
+    'sub.pendulum-springs': 'Two harmonic oscillators side by side, with their periods on display.',
+    'title.sound-harmonics': 'Sound & Harmonics',
+    'sub.sound-harmonics': 'Pluck a string at different harmonics and see the standing wave that makes the pitch.',
+    'home.headerNote': 'Math & physics, made visible',
+    'home.eyebrow': 'Interactive simulations',
+    'home.title': 'See the idea. Then play with it.',
+    'home.lede': 'Hands-on math and physics simulations for grades 5–12, built to make the invisible visible. Every tool runs entirely in your browser.',
+    'home.tagline': 'Curiosity, made visible',
+    'home.simulations': 'Simulations',
+    'home.math': 'Math',
+    'home.physics': 'Physics',
+    'home.grades': 'Grades',
+    'home.comingSoon': 'Coming soon',
+    'home.more': 'More simulations',
+    'home.moreText': 'The full v1 set is live. New simulations are on the way.',
+    'home.footer': 'Runs fully in your browser · No accounts · No tracking',
+    'home.teacherMaterials': 'Teacher materials',
+    'teachers.title': 'Teacher materials',
+    'teachers.lede': 'A worksheet and standards mapping for every simulation: learning objectives, a guided activity, and practice questions with answers. Print this page or share the link to a single section.',
+    'teachers.print': 'Print this page',
+    'ws.open': 'Open simulation',
+    'ws.objectives': 'Learning objectives',
+    'ws.activity': 'Guided activity',
+    'ws.questions': 'Practice questions',
+    'ws.answer': 'Answer',
+  'notes.area-under-curve': `
+    <p><strong>What to notice:</strong> each rectangle approximates a thin slice of area.
+    As <code>n</code> grows, the rectangles hug the curve and the sum approaches the exact
+    integral.</p>
+    <p>Try: compare <strong>left</strong> and <strong>right</strong> endpoints for a rising
+    curve. One overestimates, the other underestimates. Then try
+    <strong>midpoint</strong> and <strong>trapezoid</strong> with the same <code>n</code>.</p>
+    <p><strong>Challenge mode</strong> caps <code>n</code> at 12: get the error as low as
+    possible by choosing the sampling rule wisely.</p>
+  `,
+  'notes.balance-equations': `
+    <p><strong>What to notice:</strong> the scale is level only when both sides have the
+    same value. Solving an equation means finding the <code>x</code> that makes that true.</p>
+    <p>Try: keep <code>2x + 3 = 9</code> and slide <code>x</code>. The scale tilts down on
+    the heavier side.</p>
+    <p><strong>Challenge mode:</strong> find the hidden <code>x</code> that balances the
+    scale.</p>
+  `,
+  'notes.circle-pi': `
+    <p><strong>What to notice:</strong> a polygon with more sides hugs the circle more
+    closely. Its perimeter approaches <code>2πr</code> and its area approaches
+    <code>πr²</code>.</p>
+    <p>Try: change the radius. The ratios stay the same, which is why π does not depend
+    on the size of the circle.</p>
+    <p><strong>Challenge mode:</strong> reach the target estimate of π using the polygon
+    perimeter.</p>
+  `,
+  'notes.circuit-builder': `
+    <p><strong>What to notice:</strong> in series, the current is the same everywhere and
+    the voltages add. In parallel, the voltage across each branch is the same and the
+    currents add.</p>
+    <p>Try: set both resistors equal. Then switch between series and parallel and compare
+    the total current. Parallel circuits have a smaller equivalent resistance, so the
+    battery pushes more current.</p>
+    <p><strong>Challenge mode:</strong> match the target total current by tuning the
+    voltage and resistances.</p>
+  `,
+  'notes.collisions-lab': `
+    <p><strong>What to notice:</strong> momentum is conserved in every collision, elastic
+    or not. Kinetic energy is conserved only when the collision is perfectly elastic
+    (<code>e = 1</code>).</p>
+    <p>Try: set <code>e = 0</code> and equal masses moving toward each other. The carts
+    stick together and much of the kinetic energy becomes heat and sound.</p>
+    <p><strong>Challenge mode:</strong> reach the target final velocity of cart 2.</p>
+  `,
+  'notes.coordinate-plane': `
+    <p><strong>What to notice:</strong> slope is rise over run. A slope of
+    <code>2</code> means the line climbs 2 units for every 1 unit to the right.</p>
+    <p>Try: set <code>m = 0.5</code> and <code>m = -2</code>. Which direction does each
+    line go? Then change <code>b</code> and watch the line slide up and down without
+    tilting.</p>
+    <p><strong>Challenge mode:</strong> match the dashed target line.</p>
+  `,
+  'notes.data-distributions': `
+    <p><strong>What to notice:</strong> the mean uses every value, so one outlier pulls
+    it. The median only cares about the middle position and barely moves.</p>
+    <p>Try: drag value 5 up to 20. Watch the mean jump while the median stays put.</p>
+    <p><strong>Challenge mode:</strong> move the mean to the target line.</p>
+  `,
+  'notes.derivative-visualizer': `
+    <p><strong>What to notice:</strong> the secant slope is the average rate of change
+    over a step <code>h</code>. As <code>h</code> shrinks, that average approaches the
+    instantaneous rate, the derivative.</p>
+    <p>Try: set <code>h = 3</code>, then slide it down to <code>0.1</code>. Watch the
+    secant line rotate into the tangent.</p>
+    <p><strong>Challenge mode:</strong> reach the target derivative value by moving
+    <code>a</code>.</p>
+  `,
+  'notes.energy-skate-park': `
+    <p><strong>What to notice:</strong> at the bottom of the track all the energy is
+    kinetic, and at the turning points it is all potential. With friction, the total
+    slowly drains into heat.</p>
+    <p>Try: set friction to 0 and watch the skater climb back to the starting height.
+    Then add friction and watch the height shrink.</p>
+    <p><strong>Challenge mode:</strong> reach the target maximum speed.</p>
+  `,
+  'notes.force-ramp': `
+    <p><strong>What to notice:</strong> only the component of gravity along the ramp
+    (<code>mg sin θ</code>) accelerates the block. The normal force balances the
+    perpendicular component (<code>mg cos θ</code>), and friction opposes motion.</p>
+    <p>Try: steepen the ramp and watch the acceleration grow. Then raise the friction
+    until the block barely moves.</p>
+    <p><strong>Challenge mode:</strong> hit the target acceleration by tuning the angle,
+    mass, friction and applied force.</p>
+  `,
+  'notes.fractions-lab': `
+    <p><strong>What to notice:</strong> the same shaded length can be written with
+    different numerators and denominators. <code>1/2</code>, <code>2/4</code> and
+    <code>6/12</code> all land on the same point of the number line.</p>
+    <p>Try: make A = 1/2 and B = 2/4. Compare the bars, then check the comparison
+    symbol.</p>
+    <p>Turn on <strong>Challenge mode</strong>: match the red target bar. Any equivalent
+    fraction counts, so there may be several correct answers.</p>
+  `,
+  'notes.function-transformer': `
+    <p><strong>What to notice:</strong> the order of transformations. The inside change
+    <code>b(x − h)</code> acts on the input, so shifts and stretches happen in the opposite
+    direction you might expect.</p>
+    <p>Try: set <code>b = 2</code> and compare with <code>a = 2</code>. Which one squeezes
+    the graph horizontally?</p>
+    <p>Turn on <strong>Challenge mode</strong>: the target keeps your parent function
+    and hides a random <code>a</code>, <code>b</code>, <code>h</code> and <code>k</code>.
+    Match the dashed curve by adjusting the sliders.</p>
+  `,
+  'notes.geometry-transformations': `
+    <p><strong>What to notice:</strong> transformations happen in a fixed order here:
+    scale, then rotate, then reflect, then translate. Changing the order would change
+    the image, so always read the rule left to right.</p>
+    <p>Try: rotate 180° and compare with reflecting across both axes.</p>
+    <p><strong>Challenge mode:</strong> the dashed shape was made with one or two
+    transformations. Recreate it.</p>
+  `,
+  'notes.optics-bench': `
+    <p><strong>What to notice:</strong> the thin-lens equation
+    <code>1/f = 1/d_o + 1/d_i</code> links object distance, image distance and focal
+    length. A positive image distance means a real image on the far side.</p>
+    <p>Try: put the object inside the focal point (<code>d_o &lt; f</code>) and watch the
+    image turn virtual, upright and magnified, like a magnifying glass.</p>
+    <p><strong>Challenge mode:</strong> place the image on the target marker.</p>
+  `,
+  'notes.pendulum-springs': `
+    <p><strong>What to notice:</strong> a pendulum's period depends only on its length
+    (and gravity), not on its mass. A spring's period depends on the mass and the spring
+    constant.</p>
+    <p>Try: double the pendulum length. The period grows by about √2. Then stiffen the
+    spring and watch the mass bob faster.</p>
+    <p><strong>Challenge mode:</strong> hit the target spring period.</p>
+  `,
+  'notes.probability-lab': `
+    <p><strong>What to notice:</strong> each ball makes a sequence of independent
+    left/right choices, so the pile spreads into a binomial distribution. With enough
+    rows it looks like the normal curve.</p>
+    <p>Try: set <code>p = 0.5</code> for a symmetric pile, then bias the pegs and watch
+    the peak slide.</p>
+    <p><strong>Challenge mode:</strong> match the target marker for the mean bin
+    <code>n·p</code>.</p>
+  `,
+  'notes.projectile-motion': `
+    <p><strong>What to notice:</strong> horizontal and vertical motion are independent.
+    Gravity changes only the vertical velocity, so the horizontal velocity stays constant.</p>
+    <p>Try: 45° usually gives the maximum range on flat ground, but with a launch height
+    the best angle is slightly lower. Compare Earth with the Moon.</p>
+    <p><strong>Challenge mode:</strong> land on the flag. Tune speed, angle and height
+    before launching.</p>
+  `,
+  'notes.quadratic-explorer': `
+    <p><strong>What to notice:</strong> <code>a</code> controls how wide and which way the
+    parabola opens, while <code>b</code> moves the axis of symmetry and <code>c</code> is
+    the y-intercept.</p>
+    <p>Try: set <code>a = 0</code> to see the parabola collapse into a line. Then make the
+    discriminant negative and watch the roots disappear.</p>
+    <p><strong>Challenge mode:</strong> match the dashed target parabola.</p>
+  `,
+  'notes.ratio-percent': `
+    <p><strong>What to notice:</strong> percent is a ratio out of 100. Finding
+    <code>40%</code> of <code>50</code> is the same as multiplying
+    <code>50 × 0.40</code>.</p>
+    <p>Try: keep the percent fixed and double the whole. The shaded part doubles too.
+    Then keep the whole fixed and double the percent.</p>
+    <p><strong>Challenge mode:</strong> hit the target amount. Many percent/whole pairs
+    can work.</p>
+  `,
+  'notes.sound-harmonics': `
+    <p><strong>What to notice:</strong> a string fixed at both ends fits a whole number
+    of half-wavelengths. That is why the allowed frequencies form the harmonic series
+    <code>f_n = n v / 2L</code>.</p>
+    <p>Try: double the string length. The pitch halves. Increase the wave speed and the
+    pitch rises.</p>
+    <p><strong>Challenge mode:</strong> match the target frequency.</p>
+  `,
+  'notes.unit-circle': `
+    <p><strong>What to notice:</strong> as the point travels around the circle, its height
+    is exactly the sine wave on the right. The angle is the horizontal axis of the wave,
+    and the cosine is the horizontal position of the point.</p>
+    <p>Try: set θ = 90° and watch the sine reach its peak. At θ = 180° the height returns
+    to zero, and at θ = 270° it reaches the minimum.</p>
+    <p>Turn on <strong>Challenge mode</strong> and match the red height line by rotating θ.
+    Notice there are usually two angles for every height.</p>
+  `,
+  'notes.wave-interference': `
+    <p><strong>What to notice:</strong> the pattern depends on the ratio
+    <code>d / λ</code>, not on either value alone. Bright bands appear where the
+    path difference from the two sources is a whole number of wavelengths.</p>
+    <p>Try: increase the separation while keeping the wavelength fixed. More
+    interference bands squeeze into the same space.</p>
+    <p><strong>Challenge mode:</strong> match the target pattern in the corner by
+    adjusting <code>d</code> and <code>λ</code>.</p>
+  `,
+  'home.chemistry': 'Chemistry',
+  'home.searchPlaceholder': 'Search simulations…',
+  'home.allSubjects': 'All subjects',
+  'home.allClasses': 'All classes',
+  'home.allTopics': 'All topics',
+  'home.noResults': 'No simulations match your search yet.',
+  'browse.title': 'Browse',
+  'browse.explore': 'Explore Kautuhal',
+  'browse.classes': 'Browse by class',
+  'browse.subjects': 'Browse by subject',
+  'browse.topics': 'Browse by topic',
+  'topic.number': 'Number',
+  'topic.algebra': 'Algebra',
+  'topic.geometry': 'Geometry',
+  'topic.calculus': 'Calculus',
+  'topic.statistics': 'Statistics',
+  'topic.trigonometry': 'Trigonometry',
+  'topic.mechanics': 'Mechanics',
+  'topic.energy': 'Energy',
+  'topic.waves': 'Waves',
+  'topic.optics': 'Optics',
+  'topic.electricity': 'Electricity',
+  'topic.basics': 'Basics',
+  'topic.acids-bases': 'Acids & Bases',
+  'topic.atomic-structure': 'Atomic Structure',
+  'topic.reactions': 'Chemical Reactions',
+  'topic.gases': 'Gases',
+  'topic.solutions': 'Solutions',
+  'topic.electrochemistry': 'Electrochemistry',
+  'topic.carbon-compounds': 'Carbon Compounds',
+  'title.ph-scale': 'pH Scale',
+  'sub.ph-scale': 'Slide the pH and watch indicators change colour across the acid–base scale.',
+  'title.balancing-equations': 'Balancing Equations',
+  'sub.balancing-equations': 'Balance atoms on both sides by choosing coefficients for each species.',
+  'title.atomic-explorer': 'Atomic Explorer',
+  'sub.atomic-explorer': 'Build Bohr models and read protons, neutrons and electrons for each element.',
+  'title.periodic-trends': 'Periodic Trends',
+  'sub.periodic-trends': 'Explore atoms 1–20 and see how atomic radius changes across a period.',
+  'title.gas-laws': 'Gas Laws',
+  'sub.gas-laws': 'Change pressure, temperature and amount and watch the piston volume respond.',
+  'title.titration-lab': 'Titration Lab',
+  'sub.titration-lab': 'Add base to acid drop by drop and watch the pH jump at equivalence.',
+  'title.solutions-concentration': 'Solutions & Concentration',
+  'sub.solutions-concentration': 'Dissolve solute and change the volume to control molarity.',
+  'title.electrolysis-water': 'Electrolysis of Water',
+  'sub.electrolysis-water': 'Apply a voltage and collect hydrogen and oxygen in a 2:1 ratio.',
+  'title.carbon-compounds': 'Carbon Compounds',
+  'sub.carbon-compounds': 'Build alkane chains and count formula, hydrogens and molar mass.',
+  'title.mole-concept': 'Mole Concept',
+  'sub.mole-concept': 'Weigh a substance and convert grams to moles and particles.',
+  'ph.value': 'pH value',
+  'ph.substance': 'Substance',
+  'bal.reaction': 'Reaction',
+  'bal.c1': 'Coefficient 1',
+  'bal.c2': 'Coefficient 2',
+  'bal.c3': 'Coefficient 3',
+  'bal.c4': 'Coefficient 4',
+  'atom.element': 'Element',
+  'atom.neutrons': 'Neutrons',
+  'per.z': 'Atomic number',
+  'gas.pressure': 'Pressure (kPa)',
+  'gas.temp': 'Temperature (K)',
+  'gas.amount': 'Amount (mol)',
+  'tit.acidVol': 'Acid volume (mL)',
+  'tit.baseVol': 'Base added (mL)',
+  'sol.solute': 'Solute',
+  'sol.mass': 'Mass (g)',
+  'sol.volume': 'Volume (L)',
+  'car.carbons': 'Carbon atoms',
+  'mol.substance': 'Substance',
+  'mol.mass': 'Mass (g)',
+  'notes.ph-scale': `
+    <p><strong>What to notice:</strong> the pH scale is a colour map of acidity. Below 7
+    solutions are acidic, at 7 neutral, and above 7 basic. Indicators change colour at
+    different points, which is how the scale is read.</p>
+    <p>Try: pick lemon juice, vinegar, pure water and soap solution. Notice the same
+    <code>pH</code> predicts every indicator colour.</p>
+    <p><strong>Challenge mode:</strong> move the marker into the target zone.</p>
+  `,
+  'notes.balancing-equations': `
+    <p><strong>What to notice:</strong> atoms are never created or destroyed, only
+    rearranged. Count each element on both sides; the correct coefficients make the
+    counts equal.</p>
+    <p>Try: balance <code>CH<sub>4</sub> + O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O</code>
+    by hand first, then check with the sliders.</p>
+    <p><strong>Challenge mode:</strong> balance the randomly selected reaction.</p>
+  `,
+  'notes.atomic-explorer': `
+    <p><strong>What to notice:</strong> electrons fill shells from the inside out, with at
+    most 2 in the first shell and 8 in the next. The outer shell decides how reactive an
+    atom is.</p>
+    <p>Try: compare carbon, oxygen and neon. Neon has a full outer shell and barely reacts.</p>
+    <p><strong>Challenge mode:</strong> build the target element.</p>
+  `,
+  'notes.periodic-trends': `
+    <p><strong>What to notice:</strong> across a period the atomic radius shrinks because
+    the nuclear charge rises while electrons join the same shell. Down a group it grows
+    because a new shell is added.</p>
+    <p>Try: sweep atomic numbers 3 to 10 and watch the radius fall, then jump at sodium.</p>
+    <p><strong>Challenge mode:</strong> find the target element by its atomic number.</p>
+  `,
+  'notes.gas-laws': `
+    <p><strong>What to notice:</strong> the ideal gas law <code>PV = nRT</code> links all
+    four variables. Volume rises with temperature and amount, and falls with pressure.</p>
+    <p>Try: double the temperature at fixed pressure. The volume doubles too.</p>
+    <p><strong>Challenge mode:</strong> reach the target volume by tuning pressure,
+    temperature and amount.</p>
+  `,
+  'notes.titration-lab': `
+    <p><strong>What to notice:</strong> during a titration the pH changes slowly at first,
+    then jumps sharply near the equivalence point, where acid and base neutralise each
+    other completely.</p>
+    <p>Try: add base in small steps and watch for the colour change of the indicator.</p>
+    <p><strong>Challenge mode:</strong> stop at the equivalence volume.</p>
+  `,
+  'notes.solutions-concentration': `
+    <p><strong>What to notice:</strong> molarity is moles of solute per litre of solution.
+    Dissolving more solute raises it; adding solvent dilutes it.</p>
+    <p>Try: keep the mass fixed and double the volume. The molarity halves.</p>
+    <p><strong>Challenge mode:</strong> reach the target molarity.</p>
+  `,
+  'notes.electrolysis-water': `
+    <p><strong>What to notice:</strong> water splits only above about 1.23 V. Hydrogen
+    collects twice as fast as oxygen, because each water molecule gives 2 H for every 1 O.</p>
+    <p>Try: set the voltage below the threshold and watch nothing happen, then raise it
+    and watch the 2:1 ratio build up.</p>
+    <p><strong>Challenge mode:</strong> stop close to the target hydrogen volume.</p>
+  `,
+  'notes.carbon-compounds': `
+    <p><strong>What to notice:</strong> alkane chains follow <code>C<sub>n</sub>H<sub>2n+2</sub></code>.
+    Each extra carbon adds one CH<sub>2</sub> unit and 14 to the molar mass.</p>
+    <p>Try: count carbons from 1 to 6 and check the formula and molar mass each time.</p>
+    <p><strong>Challenge mode:</strong> build the target molar mass.</p>
+  `,
+  'notes.mole-concept': `
+    <p><strong>What to notice:</strong> one mole always holds 6.022×10<sup>23</sup> particles.
+    To find moles, divide the mass by the molar mass.</p>
+    <p>Try: take 18 g of water and 180 g of glucose. Both are about one mole, but the masses differ tenfold.</p>
+    <p><strong>Challenge mode:</strong> reach the target number of moles.</p>
+  `,
+  'home.biology': 'Biology',
+  'topic.life-science': 'Life Science',
+  'title.fourier-series': 'Fourier Series',
+  'sub.fourier-series': 'Watch rotating circles build a wave, one harmonic at a time.',
+  'fourier.wave': 'Waveform',
+  'fourier.n': 'Terms n',
+  'fourier.square': 'Square wave',
+  'fourier.saw': 'Sawtooth',
+  'fourier.triangle': 'Triangle',
+  'fourier.play': 'Play',
+  'fourier.pause': 'Pause',
+  'fourier.terms': 'terms',
+  'title.cell-explorer': 'Cell Explorer',
+  'sub.cell-explorer': 'Explore an animal or plant cell and learn what each organelle does.',
+  'cell.type': 'Cell type',
+  'cell.animal': 'Animal cell',
+  'cell.plant': 'Plant cell',
+  'cell.organelle': 'Organelle',
+  'notes.fourier-series': `
+    <p><strong>What to notice:</strong> adding more terms makes the sum hug the target.
+    The square wave needs only odd harmonics; the sawtooth uses every harmonic.</p>
+    <p>Try: set n = 1, then raise it slowly. The overshoot near the jumps (the Gibbs
+    phenomenon) never fully disappears.</p>
+    <p><strong>Challenge mode:</strong> n is capped at 10; minimise the error.</p>
+  `,
+  'notes.cell-explorer': `
+    <p><strong>What to notice:</strong> plant and animal cells share a membrane, nucleus,
+    mitochondria and ribosomes. Plant cells add a wall, chloroplasts and a large central
+    vacuole.</p>
+    <p>Try: switch between the two cell types and list what appears and disappears.</p>
+    <p><strong>Challenge mode:</strong> a red ring marks a hidden organelle. Identify it
+    from the dropdown.</p>
+  `,
+  'title.solar-system': 'Solar System & Orbits',
+  'sub.solar-system': "Orbit the planets around the Sun and check Kepler's third law.",
+  'sol.speed': 'Orbit speed (years/s)',
+  'sol.planet': 'Focus planet',
+  'notes.solar-system': `
+    <p><strong>What to notice:</strong> inner planets race around the Sun while outer
+    ones crawl. Kepler's third law, <code>T² ∝ a³</code>, holds because gravity weakens
+    with distance.</p>
+    <p>Try: focus on Earth and Jupiter and compare T² with a³. The two numbers stay
+    nearly equal for every planet.</p>
+    <p><strong>Challenge mode:</strong> find the planet with the target orbital period.</p>
+  `,
+  'home.computerScience': 'Computer Science',
+  'topic.computing': 'Computing',
+  'topic.earth-science': 'Earth Science',
+  'title.dna-genetics': 'DNA & Genetics Lab',
+  'sub.dna-genetics': 'Cross pea-plant traits and read the offspring ratios.',
+  'gen.mother': 'Mother genotype',
+  'gen.father': 'Father genotype',
+  'title.neural-network': 'Neural Network Playground',
+  'sub.neural-network': 'Tune a single neuron and watch its decision boundary move.',
+  'nn.w1': 'Weight w₁',
+  'nn.w2': 'Weight w₂',
+  'nn.b': 'Bias b',
+  'nn.dataset': 'Dataset',
+  'nn.goal': 'Reach 100% on',
+  'title.sorting': 'Sorting & Algorithms',
+  'sub.sorting': 'Watch three classic sorts race and compare their comparisons.',
+  'sort.algo': 'Algorithm',
+  'sort.size': 'Array size',
+  'sort.speed': 'Speed',
+  'sort.bubble': 'Bubble sort',
+  'sort.selection': 'Selection sort',
+  'sort.insertion': 'Insertion sort',
+  'sort.play': 'Play',
+  'sort.pause': 'Pause',
+  'sort.shuffle': 'Shuffle',
+  'sort.goal': 'Which sort needs the fewest comparisons?',
+  'notes.dna-genetics': `
+    <p><strong>What to notice:</strong> each parent gives one allele to every offspring.
+    A dominant T hides a recessive t, so Tt still looks tall.</p>
+    <p>Try: cross Tt × Tt (3:1) and then Tt × tt (1:1). Which cross is best for producing
+    short plants?</p>
+    <p><strong>Challenge mode:</strong> set the parents to reach the target ratio.</p>
+  `,
+  'notes.neural-network': `
+    <p><strong>What to notice:</strong> a single neuron draws one straight boundary. It
+    can solve AND, OR and NAND, but never XOR, because XOR is not linearly separable.</p>
+    <p>Try: load XOR and move both weights and the bias. Watch the accuracy refuse to
+    reach 100%.</p>
+    <p><strong>Challenge mode:</strong> reach 100% accuracy on the hidden dataset.</p>
+  `,
+  'notes.sorting': `
+    <p><strong>What to notice:</strong> bubble sort compares neighbouring pairs,
+    selection sort finds the minimum each pass, and insertion sort grows a sorted prefix.
+    All finish sorted but do different amounts of work.</p>
+    <p>Try: shuffle a 20-element array and run each algorithm at the same speed. Compare
+    the comparison counts.</p>
+    <p><strong>Challenge mode:</strong> pick the sort that needs the fewest comparisons
+    for this array.</p>
+  `,
+  'title.ac-circuits': 'AC Circuits & Phasors',
+  'sub.ac-circuits': 'Tune a series RLC circuit and watch the phasors rotate into resonance.',
+  'ac.f': 'Frequency f (Hz)',
+  'ac.r': 'Resistance R (Ω)',
+  'ac.l': 'Inductance L (H)',
+  'ac.c': 'Capacitance C (µF)',
+  'ac.resonance': 'At resonance!',
+  'ac.target': 'Target',
+  'title.rotational-motion': 'Rotational Motion',
+  'sub.rotational-motion': 'Spin a disc and connect torque, moment of inertia and angular acceleration.',
+  'rot.torque': 'Torque τ (N·m)',
+  'rot.mass': 'Disc mass (kg)',
+  'rot.radius': 'Disc radius (m)',
+  'notes.ac-circuits': `
+    <p><strong>What to notice:</strong> inductive and capacitive reactances pull in
+    opposite directions. When X_L = X_C the impedance is just R, the current peaks, and
+    voltage and current are in phase: resonance.</p>
+    <p>Try: sweep the frequency and watch the current rise to a peak near f₀.</p>
+    <p><strong>Challenge mode:</strong> reach the target current by tuning the frequency.</p>
+  `,
+  'notes.rotational-motion': `
+    <p><strong>What to notice:</strong> the same torque spins a light, small disc faster
+    than a heavy, large one, because I = ½mr² grows with mass and with radius squared.</p>
+    <p>Try: double the radius. The moment of inertia quadruples and α drops to a quarter.</p>
+    <p><strong>Challenge mode:</strong> hit the target angular acceleration.</p>
+  `,
+  'title.molecular-viewer': '3D Molecular Viewer',
+  'sub.molecular-viewer': 'Rotate molecules and read their atoms and molar mass.',
+  'mol.molecule': 'Molecule',
+  'title.ecosystem': 'Ecosystem Sandbox',
+  'sub.ecosystem': 'Balance rabbits and foxes and watch the populations cycle.',
+  'eco.a': 'Rabbit growth a',
+  'eco.b': 'Predation b',
+  'eco.c': 'Fox death c',
+  'eco.d': 'Fox efficiency d',
+  'eco.rabbits': 'rabbits',
+  'eco.foxes': 'foxes',
+  'eco.populations': 'populations over time',
+  'eco.target': 'Target average rabbits:',
+  'notes.molecular-viewer': `
+    <p><strong>What to notice:</strong> molecular shapes are 3D: water bends at about
+    104.5°, methane is tetrahedral, and carbon dioxide is linear. Rotate each molecule to
+    see it.</p>
+    <p>Try: compare the atom count and molar mass of water and carbon dioxide.</p>
+    <p><strong>Challenge mode:</strong> match the target molar mass by choosing a
+    molecule.</p>
+  `,
+  'notes.ecosystem': `
+    <p><strong>What to notice:</strong> predator and prey populations rise and fall out of
+    step, forming a cycle instead of settling.</p>
+    <p>Try: increase the predation rate b. The cycles change shape, and sometimes foxes
+    die out.</p>
+    <p><strong>Challenge mode:</strong> tune the parameters so the average rabbit
+    population hits the target.</p>
+  `,
+  'title.emi': 'Electromagnetic Induction',
+  'sub.emi': 'Move a magnet through a coil and watch the induced EMF.',
+  'emi.speed': 'Magnet speed',
+  'emi.turns': 'Coil turns N',
+  'emi.strength': 'Magnet strength',
+  'emi.target': 'Target peak EMF',
+  'title.half-life': 'Half-Life & Nuclear Decay',
+  'sub.half-life': 'Watch a radioactive sample decay and read the half-life curve.',
+  'half.halfLife': 'Half-life T',
+  'half.time': 'Time t',
+  'half.timeAxis': 'time',
+  'half.target': 'Target remaining',
+  'title.photosynthesis': 'Photosynthesis & Respiration',
+  'sub.photosynthesis': 'Change light and CO₂ and balance photosynthesis against respiration.',
+  'photo.light': 'Light intensity',
+  'photo.co2': 'CO₂ level',
+  'photo.target': 'Target net O₂',
+  'notes.emi': `
+    <p><strong>What to notice:</strong> the EMF is largest when flux changes fastest, not
+    when the magnet is deepest inside the coil. That is why the galvanometer needle swings
+    on entry and exit but rests at the centre in between.</p>
+    <p>Try: double the number of turns. The induced EMF doubles, because ε = −N dΦ/dt.</p>
+    <p><strong>Challenge mode:</strong> reach the target peak EMF.</p>
+  `,
+  'notes.half-life': `
+    <p><strong>What to notice:</strong> after one half-life half the nuclei remain, after
+    two a quarter, after three an eighth. The curve never reaches zero.</p>
+    <p>Try: double the half-life. The same decay now takes twice as long.</p>
+    <p><strong>Challenge mode:</strong> match the target percentage remaining.</p>
+  `,
+  'notes.photosynthesis': `
+    <p><strong>What to notice:</strong> photosynthesis rises with light and CO₂ but
+    saturates, while respiration runs all the time. At the compensation point the two
+    exactly balance.</p>
+    <p>Try: set light to 0. The net O₂ becomes negative: the plant is respiring like an
+    animal.</p>
+    <p><strong>Challenge mode:</strong> reach the target net O₂ rate.</p>
+  `,
+  'title.photoelectric': 'Photoelectric Effect',
+  'sub.photoelectric': 'Shine light on a metal and see which photons can free electrons.',
+  'pe.frequency': 'Light frequency (10¹⁴ Hz)',
+  'pe.intensity': 'Intensity',
+  'pe.metal': 'Metal',
+  'pe.target': 'Target KE',
+  'title.equilibrium': 'Chemical Equilibrium',
+  'sub.equilibrium': 'Watch A ⇌ B settle at equilibrium and read the constant K.',
+  'eq.kf': 'Forward rate k_f',
+  'eq.kr': 'Reverse rate k_r',
+  'eq.initial': 'Initial [A]',
+  'eq.target': 'Target K',
+  'title.osmosis': 'Osmosis & Diffusion',
+  'sub.osmosis': 'Put a cell in different solutions and watch water move.',
+  'osm.outside': 'External concentration',
+  'osm.cell': 'Cell type',
+  'osm.plant': 'Plant cell',
+  'osm.animal': 'Animal cell',
+  'osm.target': 'Target volume',
+  'title.logic-gates': 'Logic Gates & Binary',
+  'sub.logic-gates': 'Flip inputs, change gates and read the truth table in binary.',
+  'logic.gate': 'Gate',
+  'logic.a': 'Input A',
+  'logic.b': 'Input B',
+  'logic.target': 'Target truth table',
+  'notes.photoelectric': `
+    <p><strong>What to notice:</strong> brighter light ejects more electrons, but faster
+    electrons need higher frequency. Below the threshold frequency nothing is emitted,
+    however bright the light.</p>
+    <p>Try: set the metal to copper and sweep the frequency up until emission starts.</p>
+    <p><strong>Challenge mode:</strong> reach the target maximum kinetic energy.</p>
+  `,
+  'notes.equilibrium': `
+    <p><strong>What to notice:</strong> the rates equalise at equilibrium, so the
+    concentrations stop changing, but the reaction never stops. The ratio [B]/[A] settles
+    at K = k_f/k_r.</p>
+    <p>Try: double the forward rate. K doubles and the equilibrium shifts toward B.</p>
+    <p><strong>Challenge mode:</strong> hit the target K.</p>
+  `,
+  'notes.osmosis': `
+    <p><strong>What to notice:</strong> water moves toward the higher solute
+    concentration. In a hypertonic solution the cell loses water; in a hypotonic one it
+    gains water.</p>
+    <p>Try: switch to a plant cell and drive it hypertonic. The membrane pulls away from
+    the wall (plasmolysis). In a hypotonic solution the wall prevents bursting.</p>
+    <p><strong>Challenge mode:</strong> reach the target cell volume.</p>
+  `,
+  'notes.logic-gates': `
+    <p><strong>What to notice:</strong> every gate is a small rule mapping inputs to one
+    output. The truth table lists all cases, and two bits A B count 0 to 3 in binary.</p>
+    <p>Try: compare XOR with OR. They differ only when both inputs are 1.</p>
+    <p><strong>Challenge mode:</strong> identify the hidden gate from its truth table.</p>
+  `,
+  'title.normal-distribution': 'Normal Distribution & Hypothesis Testing',
+  'sub.normal-distribution': 'Move the mean, spread and test value, then read z and p.',
+  'norm.mean': 'Mean μ',
+  'norm.sd': 'Std. deviation σ',
+  'norm.x': 'Test value x',
+  'norm.target': 'Target p',
+  'title.vectors-matrices': 'Vectors & Matrices',
+  'sub.vectors-matrices': 'Watch a matrix bend the plane, the unit square and the basis vectors.',
+  'vec.a': 'Matrix a',
+  'vec.b': 'Matrix b',
+  'vec.c': 'Matrix c',
+  'vec.d': 'Matrix d',
+  'vec.target': 'Match the dashed square',
+  'title.number-line': 'Number Line',
+  'sub.number-line': 'Hop along the number line to add and subtract.',
+  'numline.start': 'Start',
+  'numline.jump': 'Jump',
+  'numline.op': 'Operation',
+  'numline.target': 'Target landing',
+  'title.place-value': 'Place Value Blocks',
+  'sub.place-value': 'Build a number from hundreds, tens and ones.',
+  'place.number': 'Number',
+  'place.target': 'Target:',
+  'notes.normal-distribution': `
+    <p><strong>What to notice:</strong> the z-score measures how many standard deviations
+    x is from the mean. The shaded tails are the p-value: the chance of a result at least
+    this extreme if the null hypothesis is true.</p>
+    <p>Try: keep x fixed and change σ. A wider spread makes the same x less extreme.</p>
+    <p><strong>Challenge mode:</strong> match the target p-value.</p>
+  `,
+  'notes.vectors-matrices': `
+    <p><strong>What to notice:</strong> a matrix is a linear map. Its columns are exactly
+    where the basis vectors (1,0) and (0,1) land, and the determinant is the area scale
+    factor.</p>
+    <p>Try: make the determinant negative and watch the square flip orientation. Make it
+    zero and the square collapses to a line.</p>
+    <p><strong>Challenge mode:</strong> match the dashed transformed square.</p>
+  `,
+  'notes.number-line': `
+    <p><strong>What to notice:</strong> adding hops right and subtracting hops left. Each
+    hop is one unit.</p>
+    <p>Try: 8 + 3 and then 8 − 3. Compare where you land.</p>
+    <p><strong>Challenge mode:</strong> land on the target number.</p>
+  `,
+  'notes.place-value': `
+    <p><strong>What to notice:</strong> each place is ten times the one to its right: 10
+    ones make a ten, and 10 tens make a hundred.</p>
+    <p>Try: 99 and then 100. Everything regroups into one flat.</p>
+    <p><strong>Challenge mode:</strong> build the target expanded form.</p>
+  `,
+  'title.plate-tectonics': 'Plate Tectonics & Earthquakes',
+  'sub.plate-tectonics': 'Compare plate boundaries and the landforms they build.',
+  'plate.speed': 'Plate speed',
+  'plate.type': 'Boundary type',
+  'plate.divergent': 'Divergent',
+  'plate.convergent': 'Convergent',
+  'plate.transform': 'Transform',
+  'plate.mantle': 'mantle',
+  'plate.clues': 'Clues:',
+  'title.shapes': 'Shapes',
+  'sub.shapes': 'Count sides and corners as the shape changes.',
+  'shape.sides': 'Sides',
+  'shape.size': 'Size',
+  'shape.target': 'Target sides',
+  'notes.plate-tectonics': `
+    <p><strong>What to notice:</strong> the landforms depend on how plates move.
+    Divergent boundaries pull apart and build ridges; convergent ones collide and create
+    trenches, volcanoes and mountains; transform ones slide past and cause earthquakes.</p>
+    <p>Try: compare shallow earthquakes at a ridge with deep ones at a subduction zone.</p>
+    <p><strong>Challenge mode:</strong> match the clue list to the boundary type.</p>
+  `,
+  'notes.shapes': `
+    <p><strong>What to notice:</strong> a polygon has the same number of sides and
+    corners, and its name changes with that count.</p>
+    <p>Try: start at 3 and add one side at a time. Which shape do you reach at 8?</p>
+    <p><strong>Challenge mode:</strong> build the target number of sides.</p>
+  `,
+}

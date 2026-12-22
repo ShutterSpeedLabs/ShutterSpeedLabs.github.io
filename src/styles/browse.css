@@ -1,0 +1,40 @@
+.browse-h2 { font-size: 20px; margin: 34px 0 12px; }
+.browse-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.browse-links a {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text); background: var(--bg-card);
+  border: 1px solid var(--line); border-radius: 99px;
+  padding: 9px 14px; font-size: 14px; font-weight: 600;
+}
+.browse-links a:hover { border-color: #35507a; color: var(--accent); }
+.browse-count {
+  font-size: 11px; font-weight: 700; color: #04121a;
+  background: var(--accent); border-radius: 99px; padding: 1px 8px;
+}
+.top-nav { display: flex; gap: 18px; font-size: 14px; }
+.top-nav a { color: var(--muted); }
+.top-nav a:hover { color: var(--accent); }
+.filters {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin-top: 26px;
+}
+.filters .search {
+  flex: 1 1 240px; background: var(--bg-elev); color: var(--text);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 11px 14px; font: inherit; font-size: 14px;
+}
+.filters select {
+  background: var(--bg-elev); color: var(--text);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; font: inherit; font-size: 14px;
+}
+.filter-chip { border-radius: 99px; padding: 8px 14px; }
+.filter-chip.active {
+  color: #04121a; border: none;
+  background: linear-gradient(135deg, var(--accent), var(--violet));
+}
+.results-count { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+.empty-state { color: var(--muted); margin-top: 26px; }
+.card-thumb.chemistry { background: linear-gradient(135deg, #4ade80, #2dd4bf); }
+.card-thumb.biology { background: linear-gradient(135deg, #f472b6, #fb923c); }
+.card-thumb.computer-science { background: linear-gradient(135deg, #a78bfa, #4cc9f0); }

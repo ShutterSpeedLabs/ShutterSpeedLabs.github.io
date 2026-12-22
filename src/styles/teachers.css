@@ -1,0 +1,48 @@
+.teachers {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: 40px clamp(16px, 4vw, 32px) 80px;
+}
+.teachers h1 { font-size: clamp(30px, 4vw, 44px); margin: 0 0 10px; }
+.teachers .lede { color: var(--muted); max-width: 70ch; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 8px; }
+.toc a {
+  font-size: 12px; color: var(--muted); border: 1px solid var(--line);
+  border-radius: 99px; padding: 4px 10px;
+}
+.toc a:hover { color: var(--accent); border-color: #35507a; }
+.ws {
+  background: linear-gradient(180deg, var(--bg-card), #0f1621);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-top: 18px;
+}
+.ws-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ws-head h2 { flex-basis: 100%; margin: 0 0 4px; font-size: 22px; }
+.ws-link { margin: 6px 0 12px; font-size: 13px; }
+.ws table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 16px; }
+.ws th, .ws td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ws th { color: var(--muted); font-weight: 600; width: 90px; }
+.ws h3 { font-size: 14px; margin: 16px 0 6px; color: var(--accent); }
+.ws ul, .ws ol { margin: 0; padding-left: 22px; font-size: 14px; line-height: 1.6; }
+.ws li { margin: 4px 0; }
+.answer { color: var(--muted); font-size: 13px; margin: 2px 0 8px; }
+.print { margin-top: 28px; }
+
+@media print {
+  .site-header, .toc, .print, .ws-link { display: none; }
+  body { background: #fff; }
+  .teachers { padding: 0; width: 100%; }
+  .ws {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #bbb;
+    background: #fff;
+    color: #111;
+    margin-top: 12px;
+  }
+  .ws h2, .ws h3, .ws th, .ws td, .ws li, .answer, .teachers h1, .teachers .lede { color: #111; }
+  .ws h3 { border-bottom: 1px solid #ddd; padding-bottom: 2px; }
+  .chip { background: #eee; color: #111; border-color: #bbb; }
+}
