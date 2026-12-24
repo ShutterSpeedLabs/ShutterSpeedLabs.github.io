@@ -61,4 +61,4 @@ export const card = (sim: SimMeta) => `
   </a>`
 
 export const siteFooter = () =>
-  `<footer class="site-footer">${t('home.tagline')} · ${t('home.footer')} · <a href="/teachers/">${t('home.teacherMaterials')}</a></footer>`
+  `<footer class="site-footer">${t('home.tagline')} · ${t('home.footer')} · <a href="/teachers/">${t('home.teacherMaterials')}</a><br /><span class="offline-state" role="status"></span></footer>`

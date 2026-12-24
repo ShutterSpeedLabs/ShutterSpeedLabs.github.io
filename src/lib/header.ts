@@ -1,4 +1,5 @@
 import { getLocale, L, setLocale, t, type Locale } from './i18n'
+import { saveForOffline } from './offline'
 import { toggleTheme } from './theme'
 
 const icon = (path: string) =>
@@ -46,6 +47,7 @@ export function headerHtml(current?: Section): string {
 
 export function bindHeader(): void {
   document.documentElement.lang = getLocale()
+  saveForOffline()
 
   const lang = document.querySelector<HTMLSelectElement>('#lang-select')!
   lang.value = getLocale()

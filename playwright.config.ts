@@ -8,6 +8,8 @@ export default defineConfig({
     baseURL: 'http://localhost:4173',
     channel: 'msedge',
     colorScheme: 'dark',
+    // Otherwise every test would first download the whole site. tests/offline.spec.ts turns them on.
+    serviceWorkers: 'block',
   },
   webServer: {
     command: 'npm run preview -- --port 4173 --strictPort',

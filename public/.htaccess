@@ -24,9 +24,9 @@ Options -Indexes
 
 ErrorDocument 404 /404.html
 
-# theme.js keeps its name between releases, so browsers must check for a new copy.
+# These two keep their names between releases, so browsers must check for a new copy.
 <IfModule mod_headers.c>
-  <Files "theme.js">
+  <FilesMatch "^(theme|sw)\.js$">
     Header set Cache-Control "no-cache"
-  </Files>
+  </FilesMatch>
 </IfModule>

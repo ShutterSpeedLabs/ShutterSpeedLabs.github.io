@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "predev": "node scripts/sync-sims.mjs && node scripts/sync-browse.mjs",
     "prebuild": "node scripts/sync-sims.mjs && node scripts/sync-browse.mjs",
-    "postbuild": "node scripts/gen-sitemap.mjs",
+    "postbuild": "node scripts/gen-sitemap.mjs && node scripts/build-offline.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "playwright test",
