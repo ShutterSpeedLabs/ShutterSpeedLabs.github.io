@@ -1,4 +1,6 @@
 import { bindHeader, headerHtml, ICONS } from './header'
+import { currentHomework, homeworkHash, isDone, recordHomework, taskLabel } from './homework'
+import { esc } from './html'
 import { getLocale, L, t } from './i18n'
 import { CHALLENGE_PASS, record, starCount, starsHtml, type SimProgress } from './progress'
 import { renderLatex } from './render'
@@ -211,6 +213,7 @@ export class SimShell {
     const rawId = location.pathname.match(/\/sims\/([^/]+)\//)?.[1]
     const simId = rawId ? encodeURIComponent(rawId) : null
     this.simId = simId
+    const homework = simId ? currentHomework(simId)?.homework : undefined
     const materials = simId
       ? `<a class="materials" href="/teachers/#${simId}">${t('shell.materials')} →</a>`
       : ''
@@ -221,7 +224,11 @@ export class SimShell {
       <main class="sim-main">
         <div class="sim-head">
           <div>
-            <a class="crumb" href="/">← ${t('shell.allSims')}</a>
+            ${
+              homework
+                ? `<a class="crumb" href="/homework/${getLocale() === 'hi' ? '?lang=hi' : ''}#${homeworkHash(homework)}">← ${esc(homework.title || L('Homework', 'गृहकार्य'))}</a>`
+                : `<a class="crumb" href="/">← ${t('shell.allSims')}</a>`
+            }
             <h1>${options.title} <a class="sim-stars" href="/progress/"></a></h1>
             ${options.subtitle ? `<p>${options.subtitle}</p>` : ''}
           </div>
@@ -234,6 +241,7 @@ export class SimShell {
           <canvas role="img" aria-label="${options.title} ${t('shell.visualization')}"></canvas>
         </div>
         <aside class="side">
+          ${homework ? '<div class="hw-tasks"></div>' : ''}
           ${
             simId
               ? `<div class="learn-tabs">
@@ -440,6 +448,7 @@ export class SimShell {
     }
     for (const tab of tabs) tab.addEventListener('click', () => void open(tab.dataset.learn!))
     this.showStars()
+    this.showHomework()
   }
 
   /** Start from the simulation's own defaults, then apply settings such as "angle=30,mode=series". */
@@ -455,8 +464,20 @@ export class SimShell {
     stars.innerHTML = count ? starsHtml(count) : ''
   }
 
+  /** The parts of the homework to do here, ticked off as they are finished. */
+  private showHomework(): void {
+    const found = this.simId ? currentHomework(this.simId) : null
+    if (!found) return
+    const { homework, attempt } = found
+    document.querySelector('.hw-tasks')!.innerHTML = `${L('Homework: do these here.', 'गृहकार्य: यहाँ ये करें।')}
+      <div class="tasks">${homework.tasks.map((task) => `<span class="task${isDone(attempt, task) ? ' done' : ''}">${taskLabel(task)}</span>`).join('')}</div>`
+  }
+
   private achieve(done: SimProgress): void {
-    if (!this.simId || !record(this.simId, done)) return
+    if (!this.simId) return
+    recordHomework(this.simId, done)
+    this.showHomework()
+    if (!record(this.simId, done)) return
     this.showStars()
     this.toast(
       done.challenge

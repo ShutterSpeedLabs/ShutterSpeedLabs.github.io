@@ -60,6 +60,11 @@ export function readouts(
   })
 }
 
+/** Left-aligned text, moved sideways where it would run off a stage of the given width. */
+export function textInside(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, width: number): void {
+  ctx.fillText(text, Math.max(4, Math.min(x, width - 4 - ctx.measureText(text).width)), y)
+}
+
 export interface Plot {
   width: number
   height: number

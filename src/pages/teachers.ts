@@ -1,9 +1,12 @@
 import '../styles/global.css'
 import '../styles/teachers.css'
-import { CLASSES, classLabel, searchText, simTitle, siteFooter, SUBJECTS, subjectLabel, suitsClass, thumbnail } from '../lib/cards'
+import { simTitle, siteFooter, subjectLabel, suitsClass, thumbnail } from '../lib/cards'
 import { bindHeader, headerHtml } from '../lib/header'
 import { getLocale, L, t } from '../lib/i18n'
+import { answerSize, lines, nameLines } from '../lib/paper'
+import { qrSvg } from '../lib/qr'
 import { sims, type SimMeta } from '../lib/registry'
+import { bindSimFilter, simFilterHtml } from '../lib/sim-filter'
 import { loadWorksheets } from '../lib/worksheet-data'
 
 const hindi = getLocale() === 'hi'
@@ -15,17 +18,12 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <section id="list">
       <h1>${t('teachers.title')}</h1>
       <p class="lede">${t('teachers.lede')}</p>
-      <div class="ws-filters">
-        <input id="ws-search" type="search" placeholder="${t('home.searchPlaceholder')}" aria-label="${t('home.searchPlaceholder')}" />
-        <select id="ws-class" aria-label="${t('home.allClasses')}">
-          <option value="">${t('home.allClasses')}</option>
-          ${CLASSES.map((n) => `<option value="${n}">${classLabel(n)}</option>`).join('')}
-        </select>
-        <select id="ws-subject" aria-label="${t('home.allSubjects')}">
-          <option value="">${t('home.allSubjects')}</option>
-          ${SUBJECTS.map((subject) => `<option value="${subject}">${subjectLabel(subject)}</option>`).join('')}
-        </select>
+      <div class="tools">
+        <a href="/teachers/test/"><strong>${L('Make a test paper', 'प्रश्नपत्र बनाएँ')}</strong>${L('Choose topics, print the test and its answer key.', 'विषय चुनें, प्रश्नपत्र और उत्तर कुंजी प्रिंट करें।')}</a>
+        <a href="/teachers/homework/"><strong>${L('Set homework', 'गृहकार्य दें')}</strong>${L('Share a link or QR code and collect the results.', 'लिंक या QR कोड साझा करें और परिणाम इकट्ठा करें।')}</a>
       </div>
+      <h2>${L('Worksheets', 'वर्कशीट')}</h2>
+      ${simFilterHtml()}
       <p class="ws-count" id="ws-count" role="status"></p>
       <div class="ws-list">
         ${sims
@@ -47,35 +45,11 @@ bindHeader()
 
 const list = document.querySelector<HTMLElement>('#list')!
 const sheet = document.querySelector<HTMLElement>('#sheet')!
-const search = document.querySelector<HTMLInputElement>('#ws-search')!
-const classFilter = document.querySelector<HTMLSelectElement>('#ws-class')!
-const subjectFilter = document.querySelector<HTMLSelectElement>('#ws-subject')!
-const rows = [...document.querySelectorAll<HTMLElement>('.ws-row')]
-
-function filter(): void {
-  const words = search.value.trim().toLowerCase().split(/\s+/)
-  let shown = 0
-  sims.forEach((sim, i) => {
-    const text = searchText(sim)
-    const match =
-      words.every((word) => text.includes(word)) &&
-      (!classFilter.value || suitsClass(sim, Number(classFilter.value))) &&
-      (!subjectFilter.value || sim.subject === subjectFilter.value)
-    rows[i].hidden = !match
-    if (match) shown++
-  })
+bindSimFilter([...document.querySelectorAll<HTMLElement>('.ws-row')], (shown) => {
   document.querySelector('#ws-count')!.textContent = shown
     ? `${shown} ${shown === 1 ? L('worksheet', 'वर्कशीट') : L('worksheets', 'वर्कशीट')}`
     : L('No worksheet matches. Try another word or class.', 'कोई वर्कशीट नहीं मिली। दूसरा शब्द या कक्षा चुनें।')
-}
-search.addEventListener('input', filter)
-classFilter.addEventListener('change', filter)
-subjectFilter.addEventListener('change', filter)
-filter()
-
-/** Ruled lines to write on; a longer answer gets more of them. */
-const lines = (n: number) => '<span class="line"></span>'.repeat(n)
-const linesFor = (answer: string) => lines(answer.length < 15 ? 1 : answer.length < 60 ? 2 : 3)
+})
 
 function sheetHtml(sim: SimMeta, answers: boolean): string {
   const { objectives, activity, questions } = worksheets[sim.id]
@@ -100,9 +74,10 @@ function sheetHtml(sim: SimMeta, answers: boolean): string {
           ${
             answers
               ? `<p class="ws-key">${L('Teacher copy with answers', 'शिक्षक प्रति, उत्तरों सहित')}</p>`
-              : `<p class="ws-who"><span>${L('Name', 'नाम')}</span><span>${L('Class', 'कक्षा')}</span><span>${L('Date', 'दिनांक')}</span></p>`
+              : nameLines()
           }
         </div>
+        ${answers ? '' : qrSvg(`${location.origin}${simPath}`, L('QR code: open the simulation', 'QR कोड: सिमुलेशन खोलें'))}
         <img class="ws-picture" src="/thumbs/light/${sim.id}.webp" alt="" width="480" height="300" />
       </header>
       ${
@@ -121,7 +96,7 @@ function sheetHtml(sim: SimMeta, answers: boolean): string {
       <ol>${activity.map((text) => `<li>${text}${answers ? '' : lines(1)}</li>`).join('')}</ol>
       <h2>${t('ws.questions')}</h2>
       <ol class="questions">
-        ${questions.map(([q, a]) => `<li>${q}${answers ? `<p class="answer">${a}</p>` : linesFor(a)}</li>`).join('')}
+        ${questions.map(([q, a]) => `<li>${q}${answers ? `<p class="answer">${a}</p>` : lines(answerSize(a))}</li>`).join('')}
       </ol>
     </article>`
 }

@@ -1,6 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { handle, near } from '../../lib/draw'
+import { handle, near, textInside } from '../../lib/draw'
 import { t, L } from '../../lib/i18n'
 
 const state = { f: 15, d0: 30, h0: 4 }
@@ -99,7 +99,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.closePath()
     ctx.fill()
     ctx.font = '600 11px system-ui, sans-serif'
-    ctx.fillText(real ? L('image', 'प्रतिबिंब') : L('virtual image', 'आभासी प्रतिबिंब'), imgX - 16, cy + 24)
+    if (imgX > -20 && imgX < w + 20) textInside(ctx, real ? L('image', 'प्रतिबिंब') : L('virtual image', 'आभासी प्रतिबिंब'), imgX - 16, cy + 24, w)
     ctx.restore()
   }
 
@@ -137,7 +137,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.restore()
     ctx.fillStyle = 'rgba(242, 95, 92, 0.95)'
     ctx.font = '600 11px system-ui, sans-serif'
-    ctx.fillText(L('target image', 'लक्ष्य प्रतिबिंब'), tx + 5, cy - 74)
+    textInside(ctx, L('target image', 'लक्ष्य प्रतिबिंब'), tx + 5, cy - 74, w)
   }
 }
 

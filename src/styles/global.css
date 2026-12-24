@@ -317,3 +317,12 @@ button.primary { color: var(--accent-ink); background: linear-gradient(135deg, v
 @media (pointer: coarse) {
   .learn-tabs button, .options button, .learn-actions button { min-height: 44px; }
 }
+
+/* What a homework asks for */
+.tasks { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.task { padding: 4px 10px; border: 1px dashed var(--line-strong); border-radius: 99px; font-size: 12px; font-weight: 600; }
+.task::before { content: "○ "; }
+.task.done { border: 1px solid var(--good); color: var(--good); }
+.task.done::before { content: "✓ "; }
+.hw-tasks { margin: 0; font-size: 13px; }
+.hw-tasks .tasks { justify-content: flex-start; margin-top: 6px; }

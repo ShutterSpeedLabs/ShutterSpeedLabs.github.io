@@ -5,6 +5,12 @@
 }
 #list h1 { font-size: clamp(30px, 4vw, 44px); margin: 0 0 10px; }
 
+#list h2 { font-size: 20px; margin: 30px 0 12px; }
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 24px; }
+.tools a { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-card); color: var(--muted); font-size: 14px; }
+.tools a:hover { border-color: var(--accent); }
+.tools strong { display: block; margin-bottom: 3px; color: var(--accent); font-size: 17px; }
+
 /* List of worksheets */
 .ws-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .ws-filters input, .ws-filters select {
@@ -44,6 +50,7 @@
 .ws h1:focus { outline: none; }
 .ws-link { margin: 0; font-size: 13px; color: #4f5f77; }
 .ws-picture { flex: none; width: 190px; height: auto; border: 1px solid #d3dce9; border-radius: 6px; }
+.ws-head .qr { flex: none; width: 104px; margin-right: -12px; }
 .ws-key { margin: 14px 0 0; font-weight: 700; color: #15803d; }
 .ws-who { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 20px 0 0; font-size: 14px; }
 .ws-who span { flex: 1 1 90px; border-bottom: 1px solid #8a97a8; padding-bottom: 2px; }
@@ -64,7 +71,7 @@
 @media (max-width: 600px) {
   .ws-list { grid-template-columns: 1fr; }
   .ws-filters select { flex: 1 1 40%; min-width: 0; }
-  .ws-picture { display: none; }
+  .ws-picture, .ws-head .qr { display: none; }
   .back { flex: 1 0 100%; }
   .copies { flex: 1; }
   .copies a { flex: 1; text-align: center; white-space: nowrap; }
@@ -72,16 +79,18 @@
 
 @page { margin: 13mm 14mm; }
 @media print {
+  .ws-head .qr { display: block; }
   :root { color-scheme: light; }
   body { background: #fff; color: #000; min-height: 0; }
-  .site-header, .site-footer, .sheet-bar, .ws-filters { display: none; }
+  .site-header, .site-footer, .sheet-bar, .ws-filters, .tools { display: none; }
   .teachers { width: 100%; padding: 0; }
   #sheet { max-width: none; }
   .ws { border: 0; border-radius: 0; box-shadow: none; padding: 0; font-size: 11pt; }
   .ws h1 { font-size: 19pt; }
   .ws h2 { font-size: 12.5pt; margin-top: 4.5mm; break-after: avoid; }
   .ws li, .ws-head, .ws table { break-inside: avoid; }
-  .ws-picture { display: block; width: 46mm; }
+  .ws-picture { display: block; width: 40mm; }
+  .ws-head .qr { width: 25mm; margin-right: -4mm; }
   .line { height: 7.6mm; }
   /* Most answer copies then fit on one page. */
   .with-answers { font-size: 10pt; line-height: 1.35; }

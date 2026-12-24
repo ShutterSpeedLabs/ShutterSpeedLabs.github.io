@@ -4,7 +4,7 @@ import { openSim } from './helpers'
 
 /** Written the same way in Hindi textbooks: units, formulas, function and gate names, scientific short forms. */
 const SAME_IN_HINDI =
-  /^(sin|cos|det|AND|NOT|NAND|NOR|XOR|XNOR|DNA|ATP|EMF|RLC|max|mol|kPa|rad|mWb|NaCl|nRT|Kautuhal|English|CBSE|RGB|USA|JEE)$/
+  /^(sin|cos|det|AND|NOT|NAND|NOR|XOR|XNOR|DNA|ATP|EMF|RLC|max|mol|kPa|rad|mWb|NaCl|nRT|Kautuhal|WhatsApp|Excel|English|CBSE|RGB|USA|JEE)$/
 
 const englishWords = (texts: string[]) => [
   ...new Set(texts.flatMap((text) => (text.match(/[A-Za-z]{3,}/g) ?? []).filter((word) => !SAME_IN_HINDI.test(word)))),
@@ -63,7 +63,7 @@ test.describe('Hindi mode', () => {
     })
   }
 
-  for (const path of ['/', '/browse/', '/class/8/', '/subject/physics/', '/topic/algebra/', '/teachers/', '/teachers/#circuit-builder']) {
+  for (const path of ['/', '/browse/', '/class/8/', '/subject/physics/', '/topic/algebra/', '/teachers/', '/teachers/#circuit-builder', '/teachers/test/', '/teachers/test/#s=circuit-builder&n=5', '/teachers/homework/', '/homework/#s=circuit-builder&do=gpc', '/progress/']) {
     test(`page ${path} is in Hindi`, async ({ page }) => {
       await page.goto(path.replace(/(#.*)?$/, '?lang=hi$1'))
       await expect(page.locator('main')).toBeVisible()

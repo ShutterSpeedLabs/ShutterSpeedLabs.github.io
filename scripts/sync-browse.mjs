@@ -39,6 +39,9 @@ const pages = [
 
 const tools = [
   ['progress', 'progress', 'My progress', 'Your stars and scores for every Kautuhal simulation, saved only in your browser.'],
+  ['homework', 'homework', 'Homework', 'Do your Kautuhal homework and send the result to your teacher. No account needed.'],
+  ['teachers/homework', 'set-homework', 'Set homework', 'Share Kautuhal simulations as homework with a link or QR code, and collect the results.'],
+  ['teachers/test', 'test-paper', 'Make a test paper', 'Make a printable math or science test with an answer key, in English or Hindi.'],
 ]
 
 const all = [
