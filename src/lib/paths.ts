@@ -20,11 +20,15 @@ const ORDER = [
   'gas-laws', 'solutions-concentration', 'chemical-equilibrium', 'titration-lab', 'electrolysis-water',
   'food-chain', 'water-cycle', 'cell-explorer', 'osmosis', 'photosynthesis', 'ecosystem', 'dna-genetics',
   'logic-gates', 'sorting-visualizer', 'neural-network',
-  'filters', 'truss-bridge', 'beam-bending', 'gears', 'pid-control',
+  'rectifier', 'transistor-amplifier', 'op-amp', 'filters', 'transformer', 'three-phase',
+  'truss-bridge', 'beam-bending', 'mohrs-circle', 'pipe-flow', 'heat-engine', 'gears', 'vibration', 'pid-control', 'root-locus',
+  'sampling', 'flip-flops', 'graph-paths',
 ]
 
 /** Beyond school: the same stage in every country. */
 const ENGINEERING = 'Engineering'
+
+const UK_STAGES = ['KS1', 'KS2', 'KS3', 'GCSE', 'A-level', 'BTEC']
 
 export interface Step {
   sim: SimMeta
@@ -46,7 +50,7 @@ function place(country: Country, entry: string): { ids: string[]; topic: string 
   if (country === 'india') {
     return { ids: [head.replace('CBSE ', '')], topic: getLocale() === 'hi' ? chapterInHindi(topic) : topic }
   }
-  if (country === 'uk') return { ids: ['KS1', 'KS2', 'KS3', 'GCSE', 'A-level'].filter((id) => head.includes(id)), topic }
+  if (country === 'uk') return { ids: UK_STAGES.filter((id) => head.includes(id)), topic }
   const id = /^(K|1|2)[.-]/.test(entry) ? 'k2' : /^[345][.-]/.test(entry) ? 'g35' : /^([678]\.|MS-)/.test(entry) ? 'g68' : /^(AP|CSP)/.test(entry) ? 'ap' : 'hs'
   return { ids: [id], topic }
 }
@@ -55,7 +59,7 @@ const stageList = (country: Country) => [...schoolStages(country), { id: ENGINEE
 
 function schoolStages(country: Country): { id: string; label: string }[] {
   if (country === 'india') return Array.from({ length: 12 }, (_, i) => ({ id: String(i + 1), label: classLabel(i + 1) }))
-  if (country === 'uk') return ['KS1', 'KS2', 'KS3', 'GCSE', 'A-level'].map((id) => ({ id, label: id }))
+  if (country === 'uk') return UK_STAGES.map((id) => ({ id, label: id === 'BTEC' ? 'BTEC Level 3 Engineering' : id }))
   return [
     { id: 'k2', label: L('Kindergarten – Grade 2', 'किंडरगार्टन – ग्रेड 2') },
     { id: 'g35', label: L('Grades 3–5', 'ग्रेड 3–5') },

@@ -371,6 +371,11 @@ export class SimShell {
     select.replaceChildren(...options.map(({ value, label }) => new Option(label, value)))
   }
 
+  /** Counts an action that changes no control, such as tapping the picture, as the visitor's own try. */
+  countAsTry(): void {
+    this.tried = true
+  }
+
   /** `settled` is false while a moving value may only be passing the target; that earns no star. */
   showScore(show: boolean, value = 0, settled = true): void {
     this.scoreEl.hidden = !show

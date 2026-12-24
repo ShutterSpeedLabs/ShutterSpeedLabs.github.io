@@ -1,6 +1,12 @@
 import { expect, test } from '@playwright/test'
 import { solveBeam, type BeamInput } from '../src/lib/beam'
+import { count, run } from '../src/lib/flipflop'
+import { length, makeRoads, neighbours, route, search, straight, TOWNS } from '../src/lib/graph'
+import { solveCycle } from '../src/lib/heat'
+import { limit, poles, response } from '../src/lib/locus'
 import { simulate } from '../src/lib/pid'
+import { rectify } from '../src/lib/rectifier'
+import { alias, quantise } from '../src/lib/signals'
 import { PANELS, solveTruss } from '../src/lib/truss'
 import { canvasText, equation, latestFrame, openSim, press, setControls, type Point } from './helpers'
 
@@ -411,6 +417,171 @@ test.describe('engineering', () => {
       expect(Number(rpm) * Number(torque)).toBeGreaterThan(600 * 0.98)
       expect(Number(rpm) * Number(torque)).toBeLessThan(600 * 1.02)
     }
+  })
+
+  test('rectifiers agree with the integral of the wave, and the ripple with I/fC', () => {
+    // The average of the part of a sine that lies above a drop.
+    const average = (peak: number, drop: number) => {
+      const start = Math.asin(drop / peak)
+      return (peak * Math.cos(start) - drop * (Math.PI / 2 - start)) / Math.PI
+    }
+    const input = { circuit: 'half', peak: 12, load: 500, capacitor: 0, mains: 50 } as const
+    expect(rectify(input).average).toBeCloseTo(average(12, 0.7), 3)
+    expect(rectify({ ...input, circuit: 'bridge' }).average).toBeCloseTo(2 * average(12, 1.4), 3)
+    for (const [circuit, pulses, top] of [['half', 1, 11.3], ['bridge', 2, 10.6]] as const) {
+      const rough = top / 500 / (pulses * 50 * 1000e-6)
+      const { ripple } = rectify({ ...input, circuit, capacitor: 1000 })
+      // The rule of thumb is a little too large, because the capacitor does not drain for the whole period.
+      expect(ripple).toBeLessThan(rough)
+      expect(ripple).toBeGreaterThan(rough * 0.9)
+    }
+  })
+
+  test('heat engines agree with the formulas, and work is the area of the loop', () => {
+    for (const ratio of [5, 9, 20]) {
+      const petrol = solveCycle('otto', 1800, 300, ratio)
+      expect(petrol.efficiency).toBeCloseTo(1 - ratio ** -0.4, 6)
+      const cutoff = 1800 / (300 * ratio ** 0.4)
+      expect(solveCycle('diesel', 1800, 300, ratio).efficiency).toBeCloseTo(1 - (ratio ** -0.4 * (cutoff ** 1.4 - 1)) / (1.4 * (cutoff - 1)), 6)
+    }
+    for (const cycle of ['otto', 'diesel', 'carnot'] as const) {
+      const [hot, cold] = cycle === 'carnot' ? [600, 300] : [1800, 300]
+      const { parts, work, efficiency } = solveCycle(cycle, hot, cold, 9)
+      const loop = parts.flat()
+      const area = loop.slice(1).reduce((sum, { V, p }, i) => sum + ((V - loop[i].V) * (p + loop[i].p)) / 2, 0)
+      expect(Math.abs(area / work - 1), cycle).toBeLessThan(0.005)
+      expect(loop[0].p).toBeCloseTo(loop.at(-1)!.p)
+      expect(efficiency).toBeLessThanOrEqual(1 - cold / hot + 1e-9)
+    }
+  })
+
+  test('root locus: overshoot, the largest stable gain, and no error left', () => {
+    for (const [gain, a] of [[4, 1], [10, 2], [50, 4]]) {
+      const loop = { plant: 'second', gain, a, b: 4 } as const
+      const peak = 1 + Math.exp((-Math.PI * a) / 2 / Math.sqrt(gain - (a * a) / 4))
+      expect(Math.max(...response(loop, 40))).toBeCloseTo(peak, 3)
+      expect(response(loop, 40).at(-1)!).toBeCloseTo(1, 4)
+    }
+    for (const [a, b] of [[1, 4], [2, 5], [4, 3]]) {
+      const loop = { plant: 'third', gain: 0, a, b } as const
+      const rightmost = (gain: number) => Math.max(...poles({ ...loop, gain }).map(({ re }) => re))
+      const edge = limit(loop)
+      expect(rightmost(edge)).toBeCloseTo(0, 6)
+      expect(rightmost(edge * 0.95)).toBeLessThan(0)
+      expect(rightmost(edge * 1.05)).toBeGreaterThan(0)
+      // On the edge it swings with √(ab).
+      expect(Math.max(...poles({ ...loop, gain: edge }).map(({ im }) => im))).toBeCloseTo(Math.sqrt(a * b), 6)
+    }
+  })
+
+  test('graph search: Dijkstra and A* find the shortest of all routes, breadth-first the fewest roads', () => {
+    for (let map = 1; map <= 30; map += 3) {
+      const roads = makeRoads(map)
+      for (const { from, to, km } of roads) expect(km).toBeGreaterThanOrEqual(straight(from, to))
+      for (const [start, goal] of [[0, 9], [2, 7], [8, 1]]) {
+        let [shortest, fewest] = [Infinity, Infinity]
+        const walk = (town: number, seen: number[], km: number): void => {
+          if (town === goal) {
+            shortest = Math.min(shortest, km)
+            fewest = Math.min(fewest, seen.length - 1)
+          } else for (const next of neighbours(roads, town)) if (!seen.includes(next.town)) walk(next.town, [...seen, next.town], km + next.km)
+        }
+        walk(start, [start], 0)
+        const visited = (['dijkstra', 'astar', 'breadth'] as const).map((method) => {
+          const steps = search(roads, method, start, goal)
+          const path = route(steps.at(-1)!.parent, goal)
+          if (method === 'breadth') expect(path.length - 1).toBe(fewest)
+          else expect(length(roads, path), `${method} on map ${map}`).toBe(shortest)
+          return steps.length
+        })
+        expect(visited[1]).toBeLessThanOrEqual(visited[0])
+        expect(visited[0]).toBeLessThanOrEqual(TOWNS.length)
+      }
+    }
+  })
+
+  test('sampling: the false wave goes through every sample', () => {
+    for (const [signal, rate] of [[14, 16], [9, 10], [20, 30], [7, 5]]) {
+      const slow = alias(signal, rate)
+      expect(Math.abs(slow)).toBeLessThanOrEqual(rate / 2)
+      for (let n = 0; n < 40; n++) expect(Math.sin((2 * Math.PI * slow * n) / rate)).toBeCloseTo(Math.sin((2 * Math.PI * signal * n) / rate), 9)
+    }
+    const levels = new Set(Array.from({ length: 1001 }, (_, i) => quantise(i / 500 - 1, 3).toFixed(6)))
+    expect(levels.size).toBe(8)
+  })
+
+  test('counters count, registers shift, and JK flip-flops obey their table', () => {
+    expect(run('counter', 4, Array(20).fill([1, 0])).map(count)).toEqual(Array.from({ length: 21 }, (_, i) => i % 16))
+    expect(run('counter', 3, [[1, 0], [0, 0], [1, 0]]).map(count)).toEqual([0, 1, 1, 2])
+    expect(run('shift', 4, [[1, 0], [1, 0], [0, 0], [1, 0]]).at(-1)).toEqual([1, 0, 1, 1])
+    expect(run('jk', 1, [[1, 0], [0, 0], [1, 1], [1, 1], [0, 1]]).map(([q]) => q)).toEqual([0, 1, 1, 0, 1, 0])
+  })
+
+  test('vibration: the mass really swings as much as the graph says', async ({ page }) => {
+    await openSim(page, 'vibration', '?damping=6&drive=2')
+    const ratio = Number((await equation(page)).match(/= ([\d.]+) \\times/)![1])
+    expect(ratio).toBeCloseTo(Math.sqrt(160) / 6, 1)
+    // The mass is the only rounded square; let it settle, then watch it for a while.
+    await page.waitForTimeout(3500)
+    const heights: number[] = []
+    for (let i = 0; i < 45; i++) {
+      const { texts, strokes } = await latestFrame(page)
+      expect(texts.length).toBeGreaterThan(0)
+      // The spring is the first long zigzag: its last point sits on the mass, its first on the support.
+      const spring = strokes.find(({ points }) => points.length === 15)!
+      heights.push(spring.points.at(-1)!.y)
+      await page.waitForTimeout(35)
+    }
+    const swing = (Math.max(...heights) - Math.min(...heights)) / 2
+    const support = 11
+    expect(Math.abs(swing / support / ratio - 1)).toBeLessThan(0.12)
+  })
+
+  test('Mohr: the circle agrees with cutting the material at an angle', async ({ page }) => {
+    await openSim(page, 'mohrs-circle')
+    for (const [sx, sy, txy, angle] of [[60, -20, 30, 20], [-80, 40, -50, 65], [100, 100, 60, 130]]) {
+      await setControls(page, { sx, sy, txy, angle })
+      const [c, s] = [Math.cos((angle * Math.PI) / 180), Math.sin((angle * Math.PI) / 180)]
+      const normal = sx * c * c + sy * s * s + 2 * txy * s * c
+      const shear = (sy - sx) * s * c + txy * (c * c - s * s)
+      const [, shownNormal, shownShear] = (await equation(page)).replaceAll('−', '-').match(/theta = (-?\d+).*?theta = (-?\d+)/)!
+      expect(Math.abs(Number(shownNormal) - normal)).toBeLessThan(0.51)
+      expect(Math.abs(Number(shownShear) - shear)).toBeLessThan(0.51)
+    }
+  })
+
+  test('graph challenge: a route typed by letters earns the star, a longer one does not', async ({ page }) => {
+    await openSim(page, 'graph-paths')
+    await press(page, 'Challenge mode')
+    const map = Number(await page.locator('#ctl-map').inputValue())
+    const [start, goal] = await Promise.all(['start', 'goal'].map(async (id) => (await page.locator(`#ctl-${id}`).inputValue()).charCodeAt(0) - 65))
+    const roads = makeRoads(map)
+    const type = async (method: 'breadth' | 'dijkstra') => {
+      const path = route(search(roads, method, start, goal).at(-1)!.parent, goal)
+      for (const town of path.slice(1)) await page.keyboard.press('abcdefghij'[town])
+      return path
+    }
+    const score = page.locator('.score output')
+    const detour = await type('breadth')
+    expect(Number(await score.textContent())).toBeLessThan(90)
+    await expect(page.locator('.sim-stars .stars')).toHaveCount(0)
+    // Pressing the last letter again takes a town back.
+    for (const town of detour.slice(1).reverse()) await page.keyboard.press('abcdefghij'[town])
+    await type('dijkstra')
+    await expect(score).toHaveText('100')
+    await expect(page.locator('.sim-stars .stars')).toHaveCount(1)
+  })
+
+  test('flip-flops: a new input waits for the clock, and the picture can be tapped', async ({ page }) => {
+    await openSim(page, 'flip-flops', '?circuit=d&first=1&pulses=1')
+    expect(await equation(page)).toContain('Q = 1')
+    const { x, y } = (await latestFrame(page)).texts.find(({ text }) => text === 'D')!
+    const box = (await page.locator('.stage canvas').boundingBox())!
+    const zoom = await page.evaluate(() => Math.max(1, Math.min(document.querySelector('.stage')!.clientWidth / 760, document.querySelector('.stage')!.clientHeight / 475)))
+    await page.mouse.click(box.x + x * zoom, box.y + (y + 20) * zoom)
+    expect(await equation(page)).toMatch(/Q = 1.*= 0/)
+    await press(page, 'Clock pulse')
+    expect(await equation(page)).toContain('Q = 0')
   })
 })
 

@@ -497,4 +497,95 @@ export const plans: Record<string, Plan> = {
       { wrong: ['The thickest bar always carries the most.', 'सबसे मोटी छड़ हमेशा सबसे अधिक भार उठाती है।'], right: ['The force depends on where the bar and the load are, not on how thick the bar is.', 'बल इस पर निर्भर है कि छड़ और भार कहाँ हैं, मोटाई पर नहीं।'] },
     ],
   },
+  'rectifier': {
+    open: ['The socket gives AC, but a phone needs DC. What is inside the charger?', 'सॉकेट AC देता है, पर फ़ोन को DC चाहिए। चार्जर के भीतर क्या है?'],
+    mistakes: [
+      { wrong: ['A diode turns the whole wave into DC.', 'डायोड पूरी तरंग को DC में बदल देता है।'], right: ['One diode only lets half of the wave through. The other half is lost.', 'एक डायोड केवल आधी तरंग को जाने देता है। दूसरा आधा भाग नष्ट होता है।'] },
+      { wrong: ['A capacitor makes the voltage perfectly steady.', 'संधारित्र विभवांतर को बिल्कुल स्थिर कर देता है।'], right: ['A ripple always stays. It grows with the current of the load.', 'कुछ ऊर्मिका हमेशा रहती है। वह भार की धारा के साथ बढ़ती है।'] },
+    ],
+  },
+  'op-amp': {
+    open: ['A microphone gives a few thousandths of a volt. How can that move a loudspeaker?', 'माइक्रोफ़ोन वोल्ट का कुछ हज़ारवाँ भाग देता है। उससे लाउडस्पीकर कैसे चल सकता है?'],
+    mistakes: [
+      { wrong: ['The op-amp itself decides the gain.', 'लब्धि ऑप-ऐम्प स्वयं तय करता है।'], right: ['With feedback only the resistors decide it. That is why it is so exact.', 'फ़ीडबैक के साथ उसे केवल प्रतिरोधक तय करते हैं। इसी से वह इतनी सटीक होती है।'] },
+      { wrong: ['A larger gain always gives a larger output.', 'अधिक लब्धि से आउटपुट हमेशा बड़ा होता है।'], right: ['Only up to the supply voltage. Beyond that the wave is cut off.', 'केवल आपूर्ति विभवांतर तक। उसके आगे तरंग कट जाती है।'] },
+    ],
+  },
+  'transistor-amplifier': {
+    open: ['Turn an old radio up too far and it sounds harsh. What happened to the wave?', 'पुराने रेडियो की आवाज़ बहुत बढ़ाएँ तो वह कर्कश हो जाती है। तरंग का क्या हुआ?'],
+    mistakes: [
+      { wrong: ['The transistor creates the extra energy.', 'अतिरिक्त ऊर्जा ट्रांज़िस्टर बनाता है।'], right: ['The energy comes from the supply. The small current only controls it.', 'ऊर्जा आपूर्ति से आती है। छोटी धारा उसे केवल नियंत्रित करती है।'] },
+      { wrong: ['More base current always gives more output.', 'अधिक बेस धारा से आउटपुट हमेशा बढ़ता है।'], right: ['Once the transistor is fully on, nothing more can happen.', 'ट्रांज़िस्टर पूरी तरह चालू हो जाए तो और कुछ नहीं हो सकता।'] },
+    ],
+  },
+  'transformer': {
+    open: ['Power lines carry up to 400 kV, but your lamp needs far less. Who changes the voltage, and why so high at all?', 'बिजली की लाइनें 400 kV तक ले जाती हैं, पर आपके लैंप को बहुत कम चाहिए। विभवांतर कौन बदलता है, और इतना अधिक क्यों?'],
+    mistakes: [
+      { wrong: ['A step-up transformer gives more power.', 'उच्चायी ट्रांसफ़ॉर्मर अधिक शक्ति देता है।'], right: ['It gives more voltage but less current. The power stays the same at best.', 'वह अधिक विभवांतर पर कम धारा देता है। शक्ति अधिक से अधिक उतनी ही रहती है।'] },
+      { wrong: ['Current flows through the iron from one coil to the other.', 'धारा लोहे से होकर एक कुंडली से दूसरी में जाती है।'], right: ['Only the magnetic field links the two coils.', 'दोनों कुंडलियों को केवल चुंबकीय क्षेत्र जोड़ता है।'] },
+    ],
+  },
+  'three-phase': {
+    open: ['Look at a big power line. Why do the thick wires always come in threes?', 'किसी बड़ी बिजली लाइन को देखें। मोटे तार हमेशा तीन-तीन में क्यों होते हैं?'],
+    mistakes: [
+      { wrong: ['Three phases need six wires.', 'तीन कलाओं को छह तार चाहिए।'], right: ['The three currents add up to zero, so three wires are enough.', 'तीनों धाराओं का योग शून्य है, इसलिए तीन तार काफ़ी हैं।'] },
+      { wrong: ['Star and delta give the same power.', 'स्टार और डेल्टा समान शक्ति देते हैं।'], right: ['On the same supply, delta takes three times as much.', 'उसी आपूर्ति पर डेल्टा तीन गुना लेता है।'] },
+    ],
+  },
+  'mohrs-circle': {
+    open: ['Twist a piece of chalk until it breaks. Why is the break a slanted spiral?', 'चॉक को टूटने तक मरोड़ें। टूटन तिरछे सर्पिल जैसी क्यों है?'],
+    mistakes: [
+      { wrong: ['Stress has one value at each point.', 'हर बिंदु पर प्रतिबल का एक ही मान होता है।'], right: ['It depends on the direction of the cut. Turn the square and it changes.', 'वह काट की दिशा पर निर्भर है। वर्ग घुमाएँ तो वह बदलता है।'] },
+      { wrong: ['The circle turns by the same angle as the square.', 'वृत्त उतना ही घूमता है जितना वर्ग।'], right: ['It turns by twice that angle.', 'वह उससे दोगुने कोण से घूमता है।'] },
+    ],
+  },
+  'heat-engine': {
+    open: ['A car engine gets so hot that it needs a radiator. Is that a fault, or must it be so?', 'कार का इंजन इतना गर्म होता है कि उसे रेडिएटर चाहिए। यह कमी है या ऐसा होना ही है?'],
+    mistakes: [
+      { wrong: ['A perfect engine would turn all heat into work.', 'आदर्श इंजन सारी ऊष्मा को कार्य में बदल देगा।'], right: ['Even the Carnot engine must give some heat to the cold side.', 'कार्नो इंजन को भी कुछ ऊष्मा ठंडी ओर देनी पड़ती है।'] },
+      { wrong: ['Diesel engines are better because of their cycle.', 'डीज़ल इंजन अपने चक्र के कारण बेहतर हैं।'], right: ['At the same compression ratio, petrol wins. Diesel engines gain by compressing much more.', 'समान संपीडन अनुपात पर पेट्रोल आगे है। डीज़ल इंजन बहुत अधिक संपीडन से लाभ पाते हैं।'] },
+    ],
+  },
+  'pipe-flow': {
+    open: ['Hold your thumb over the end of a garden hose. Why does the water shoot out so far?', 'बग़ीचे के पाइप के सिरे पर अंगूठा रखें। पानी इतनी दूर क्यों जाता है?'],
+    mistakes: [
+      { wrong: ['The pressure is higher in the narrow part.', 'सँकरे भाग में दाब अधिक होता है।'], right: ['It is lower there. Pressure has turned into speed.', 'वहाँ दाब कम होता है। दाब चाल में बदल गया है।'] },
+      { wrong: ['Less water passes through the narrow part each second.', 'सँकरे भाग से हर सेकंड कम पानी गुज़रता है।'], right: ['The same amount passes everywhere. It only moves faster.', 'हर जगह उतना ही पानी गुज़रता है। वह केवल तेज़ चलता है।'] },
+    ],
+  },
+  'vibration': {
+    open: ['How do you push a friend on a swing so that they go very high with little effort?', 'झूले पर बैठे मित्र को कैसे धक्का दें कि कम मेहनत में झूला बहुत ऊँचा जाए?'],
+    mistakes: [
+      { wrong: ['The harder you shake, the closer you are to resonance.', 'जितना ज़ोर से हिलाएँ, अनुनाद उतना पास है।'], right: ['Resonance depends on the frequency, not on the force.', 'अनुनाद बल पर नहीं, आवृत्ति पर निर्भर है।'] },
+      { wrong: ['Faster shaking always gives a larger swing.', 'तेज़ हिलाने से दोलन हमेशा बड़ा होता है।'], right: ['Far above the natural frequency the mass hardly moves.', 'स्वाभाविक आवृत्ति से बहुत ऊपर द्रव्यमान बहुत कम हिलता है।'] },
+    ],
+  },
+  'sampling': {
+    open: ['In films, wheels sometimes seem to turn backwards. What does the camera get wrong?', 'फ़िल्मों में पहिए कभी-कभी उलटे घूमते दिखते हैं। कैमरा कहाँ चूकता है?'],
+    mistakes: [
+      { wrong: ['Too few samples only make the sound less clear.', 'कम नमूनों से ध्वनि केवल कम साफ़ होती है।'], right: ['They create a false, lower frequency that cannot be removed later.', 'वे एक झूठी, नीची आवृत्ति बनाते हैं जिसे बाद में हटाया नहीं जा सकता।'] },
+      { wrong: ['More bits prevent aliasing.', 'अधिक बिट एलियासिंग रोकते हैं।'], right: ['Bits make each sample more exact. Only faster sampling, or a filter, prevents aliasing.', 'बिट हर नमूने को अधिक सटीक बनाते हैं। एलियासिंग केवल तेज़ नमूने या फ़िल्टर से रुकती है।'] },
+    ],
+  },
+  'flip-flops': {
+    open: ['How does a computer remember a single 1 when nobody presses the key any more?', 'जब कोई कुंजी नहीं दबा रहा, तब कंप्यूटर एक अकेला 1 कैसे याद रखता है?'],
+    mistakes: [
+      { wrong: ['The output follows the input at once.', 'आउटपुट तुरंत इनपुट के पीछे चलता है।'], right: ['It changes only at the rising edge of the clock.', 'वह केवल घड़ी के चढ़ते किनारे पर बदलता है।'] },
+      { wrong: ['A 3-bit counter counts up to 8.', '3-बिट गणक 8 तक गिनता है।'], right: ['It has 8 states, but they are 0 to 7.', 'उसकी 8 अवस्थाएँ हैं, पर वे 0 से 7 तक हैं।'] },
+    ],
+  },
+  'root-locus': {
+    open: ['A microphone too close to its loudspeaker howls. Why does more volume make it worse?', 'लाउडस्पीकर के बहुत पास रखा माइक्रोफ़ोन चीख़ता है। आवाज़ बढ़ाने से यह और बुरा क्यों होता है?'],
+    mistakes: [
+      { wrong: ['More gain always makes a control system better.', 'अधिक लब्धि से नियंत्रण तंत्र हमेशा बेहतर होता है।'], right: ['It gets faster, but it swings more and can become unstable.', 'वह तेज़ होता है, पर अधिक झूलता है और अस्थायी हो सकता है।'] },
+      { wrong: ['The poles are places in the real machine.', 'ध्रुव असली मशीन के स्थान हैं।'], right: ['They are numbers that describe how its motion fades or grows.', 'वे संख्याएँ हैं जो बताती हैं कि उसकी गति घटती है या बढ़ती है।'] },
+    ],
+  },
+  'graph-paths': {
+    open: ['A map app finds a route through thousands of streets in a moment. Does it try every possible way?', 'नक़्शे वाला ऐप हज़ारों सड़कों में से पल भर में मार्ग खोज लेता है। क्या वह हर संभव रास्ता जाँचता है?'],
+    mistakes: [
+      { wrong: ['The route with the fewest roads is the shortest.', 'सबसे कम सड़कों वाला मार्ग सबसे छोटा होता है।'], right: ['A few long roads can be longer than many short ones.', 'कुछ लंबी सड़कें कई छोटी सड़कों से लंबी हो सकती हैं।'] },
+      { wrong: ['A* only guesses, so its route may be wrong.', 'A* केवल अनुमान लगाता है, इसलिए उसका मार्ग ग़लत हो सकता है।'], right: ['Its guess is never too large, so the route is still the shortest.', 'उसका अनुमान कभी बहुत बड़ा नहीं होता, इसलिए मार्ग सबसे छोटा ही रहता है।'] },
+    ],
+  },
 }

@@ -1847,4 +1847,359 @@ export const quiz: Record<string, QuizItem[]> = {
       show: 'load=100,at=2,panel=4,height=6',
     },
   ],
+  'rectifier': [
+    {
+      q: 0,
+      en: ['It lets current through in one direction', 'It stores electric charge', 'It makes the voltage higher', 'It turns DC into AC'],
+      hi: ['वह धारा को एक दिशा में जाने देता है', 'वह आवेश सहेजता है', 'वह विभवांतर बढ़ाता है', 'वह DC को AC में बदलता है'],
+    },
+    {
+      q: 2,
+      en: ['11.3 V', '12 V', '10.6 V', '12.7 V'],
+      show: 'circuit=half,peak=12,capacitor=0',
+    },
+    {
+      q: 3,
+      en: ['10.6 V', '11.3 V', '9.2 V', '12 V'],
+      show: 'circuit=bridge,peak=12,capacitor=0',
+    },
+    {
+      q: 4,
+      en: ['100', '50', '25', '200'],
+    },
+    {
+      q: 7,
+      en: ['About 0.4 V', 'About 0.8 V', 'About 1.6 V', '0 V'],
+      hi: ['लगभग 0.4 V', 'लगभग 0.8 V', 'लगभग 1.6 V', '0 V'],
+      show: 'circuit=half,peak=12,load=500,capacitor=1000',
+    },
+  ],
+  'op-amp': [
+    {
+      q: 1,
+      en: ['−5', '5', '−0.2', '−40'],
+      show: 'circuit=inverting,rin=10,rf=50',
+    },
+    {
+      q: 2,
+      en: ['10', '9', '−9', '80'],
+      show: 'circuit=noninverting,rin=10,rf=90',
+    },
+    {
+      q: 4,
+      en: ['It is cut off at 12 V', 'It reaches 15 V', 'It drops to 0 V', 'It becomes 3 V'],
+      hi: ['वह 12 V पर कट जाता है', 'वह 15 V तक जाता है', 'वह 0 V हो जाता है', 'वह 3 V हो जाता है'],
+      show: 'circuit=inverting,rin=10,rf=50,amplitude=3',
+    },
+    {
+      q: 6,
+      en: ['−6 V', '6 V', '−3 V', '−2 V'],
+      show: 'circuit=summing,rin=10,rf=20,amplitude=1,second=2',
+    },
+    {
+      q: 8,
+      en: ['2.4', '12', '5', '0.42'],
+      show: 'circuit=noninverting,amplitude=5,rin=50,rf=70',
+    },
+  ],
+  'transistor-amplifier': [
+    {
+      q: 0,
+      en: ['3 mA', '0.3 mA', '30 mA', '130 µA'],
+      show: 'bias=30,signal=10,beta=100,rc=2',
+    },
+    {
+      q: 1,
+      en: ['6 V', '3 V', '9 V', '12 V'],
+      show: 'bias=30,signal=10,beta=100,rc=2',
+    },
+    {
+      q: 3,
+      en: ['12 V', '0 V', '6 V', '0.2 V'],
+      show: 'bias=0,signal=0,beta=100,rc=2',
+    },
+    {
+      q: 5,
+      en: ['It falls', 'It rises', 'It stays the same', 'It becomes negative'],
+      hi: ['वह घटता है', 'वह बढ़ता है', 'वह वही रहता है', 'वह ऋणात्मक हो जाता है'],
+    },
+    {
+      q: 7,
+      en: ['4 V', '2 V', '8 V', '0.4 V'],
+      show: 'bias=30,signal=10,beta=100,rc=2',
+    },
+  ],
+  'transformer': [
+    {
+      q: 0,
+      en: ['Step-up', 'Step-down', 'Neither', 'Both'],
+      hi: ['उच्चायी', 'अपचायी', 'कोई नहीं', 'दोनों'],
+    },
+    {
+      q: 1,
+      en: ['12 V', '24 V', '4408 V', '6 V'],
+      show: 'v1=230,n1=460,n2=24',
+    },
+    {
+      q: 2,
+      en: ['A steady field induces no voltage', 'The battery is too weak', 'Iron does not conduct direct current', 'The coils have too few turns'],
+      hi: ['स्थिर क्षेत्र विभवांतर प्रेरित नहीं करता', 'बैटरी बहुत कमज़ोर है', 'लोहे में दिष्ट धारा नहीं बहती', 'कुंडलियों में फेरे कम हैं'],
+      show: 'supply=dc',
+    },
+    {
+      q: 4,
+      en: ['0.23 A', '2.3 A', '23 A', '0.1 A'],
+      show: 'v1=230,n1=1000,n2=100,load=10,efficiency=100',
+    },
+    {
+      q: 6,
+      en: ['80%', '48%', '125%', '60%'],
+      show: 'v1=120,n1=500,n2=100,load=12,efficiency=80',
+    },
+  ],
+  'three-phase': [
+    {
+      q: 0,
+      en: ['120°', '90°', '180°', '60°'],
+    },
+    {
+      q: 1,
+      en: ['Zero', 'Three times one voltage', 'Always positive', 'It changes all the time'],
+      hi: ['शून्य', 'एक विभवांतर का तीन गुना', 'हमेशा धनात्मक', 'वह लगातार बदलता है'],
+      show: 'connection=star',
+    },
+    {
+      q: 2,
+      en: ['231 V', '400 V', '133 V', '693 V'],
+      show: 'connection=star,line=400,resistance=40',
+    },
+    {
+      q: 6,
+      en: ['17.3 A', '10 A', '30 A', '5.8 A'],
+      show: 'connection=delta,line=400,resistance=40',
+    },
+    {
+      q: 8,
+      en: ['12 kW', '4 kW', '6.9 kW', '1.3 kW'],
+      show: 'connection=delta,line=400,resistance=40',
+    },
+  ],
+  'mohrs-circle': [
+    {
+      q: 2,
+      en: ['20 MPa', '40 MPa', '80 MPa', '−20 MPa'],
+    },
+    {
+      q: 3,
+      en: ['40°', '20°', '10°', '90°'],
+    },
+    {
+      q: 4,
+      en: ['50 MPa', '70 MPa', '40 MPa', '30 MPa'],
+      show: 'sx=60,sy=-20,txy=30,angle=0',
+    },
+    {
+      q: 6,
+      en: ['Zero', 'As large as it can be', 'Half of the largest', 'The same as the normal stress'],
+      hi: ['शून्य', 'जितना हो सकता है उतना', 'सबसे बड़े का आधा', 'लंबवत प्रतिबल के बराबर'],
+    },
+    {
+      q: 7,
+      en: ['40 MPa at 45°', '80 MPa at 45°', '40 MPa at 90°', '80 MPa at 0°'],
+      hi: ['45° पर 40 MPa', '45° पर 80 MPa', '90° पर 40 MPa', '0° पर 80 MPa'],
+      show: 'sx=80,sy=0,txy=0,angle=45',
+    },
+  ],
+  'heat-engine': [
+    {
+      q: 0,
+      en: ['The work of one cycle', 'The heat that enters', 'The highest temperature', 'The amount of fuel'],
+      hi: ['एक चक्र का कार्य', 'भीतर आने वाली ऊष्मा', 'सबसे अधिक तापमान', 'ईंधन की मात्रा'],
+    },
+    {
+      q: 1,
+      en: ['25%', '75%', '40%', '20%'],
+    },
+    {
+      q: 3,
+      en: ['50%', '100%', '200%', '33%'],
+      show: 'cycle=carnot,hot=600,cold=300',
+    },
+    {
+      q: 5,
+      en: ['58.5%', '41.5%', '9%', '90%'],
+      show: 'cycle=otto,ratio=9',
+    },
+    {
+      q: 9,
+      en: ['10 kW', '25 kW', '200 W', '20 kW'],
+    },
+  ],
+  'pipe-flow': [
+    {
+      q: 0,
+      en: ['It rises', 'It falls', 'It stays the same', 'The water stops'],
+      hi: ['वह बढ़ती है', 'वह घटती है', 'वह वही रहती है', 'पानी रुक जाता है'],
+    },
+    {
+      q: 1,
+      en: ['4 m/s', '0.25 m/s', '1 m/s', '15 m/s'],
+    },
+    {
+      q: 2,
+      en: ['It becomes 4 times larger', 'It doubles', 'It halves', 'It stays the same'],
+      hi: ['वह 4 गुना हो जाती है', 'वह दोगुनी होती है', 'वह आधी होती है', 'वह वही रहती है'],
+      show: 'fluid=water,flow=1,wide=50,narrow=25',
+    },
+    {
+      q: 3,
+      en: ['In the narrow part', 'In the wide part', 'It is the same everywhere', 'At the ends'],
+      hi: ['सँकरे भाग में', 'चौड़े भाग में', 'हर जगह समान', 'सिरों पर'],
+      show: 'fluid=water,flow=1,wide=50,narrow=25',
+    },
+    {
+      q: 6,
+      en: ['50000', '50', '2300', '500'],
+    },
+  ],
+  'vibration': [
+    {
+      q: 1,
+      en: ['When it is shaken at its natural frequency', 'When it is shaken as fast as possible', 'When there is no spring', 'When the damping is very large'],
+      hi: ['जब उसे स्वाभाविक आवृत्ति पर हिलाया जाए', 'जब उसे जितना हो सके उतना तेज़ हिलाया जाए', 'जब स्प्रिंग न हो', 'जब अवमंदन बहुत अधिक हो'],
+    },
+    {
+      q: 2,
+      en: ['2.01 Hz', '12.6 Hz', '160 Hz', '0.5 Hz'],
+      show: 'mass=1,stiffness=160,drive=1',
+    },
+    {
+      q: 3,
+      en: ['It halves', 'It doubles', 'It becomes a quarter', 'It stays the same'],
+      hi: ['वह आधी होती है', 'वह दोगुनी होती है', 'वह चौथाई होती है', 'वह वही रहती है'],
+      show: 'mass=4,stiffness=160,drive=1',
+    },
+    {
+      q: 4,
+      en: ['It makes the swing smaller', 'It makes the swing larger', 'It changes nothing', 'It stops the shaking of the support'],
+      hi: ['वह दोलन को छोटा करता है', 'वह दोलन को बड़ा करता है', 'वह कुछ नहीं बदलता', 'वह आधार का हिलना रोकता है'],
+      show: 'mass=1,stiffness=160,damping=6,drive=2',
+    },
+    {
+      q: 8,
+      en: ['1.59 Hz', '10 Hz', '100 Hz', '3.18 Hz'],
+      show: 'mass=2,stiffness=200,drive=1.6',
+    },
+  ],
+  'sampling': [
+    {
+      q: 1,
+      en: ['256', '8', '16', '64'],
+      show: 'signal=3,rate=8,bits=8',
+    },
+    {
+      q: 2,
+      en: ['Faster than 40 kHz', '20 kHz', '10 kHz', '2 kHz'],
+      hi: ['40 kHz से तेज़', '20 kHz', '10 kHz', '2 kHz'],
+      show: 'signal=20,rate=44,bits=8',
+    },
+    {
+      q: 4,
+      en: ['2 kHz', '14 kHz', '30 kHz', '16 kHz'],
+      show: 'signal=14,rate=16,bits=4',
+    },
+    {
+      q: 5,
+      en: ['They remove high frequencies first', 'They play the sound twice', 'They use fewer bits', 'They make the sound louder'],
+      hi: ['वे पहले ऊँची आवृत्तियाँ हटाते हैं', 'वे ध्वनि दो बार बजाते हैं', 'वे कम बिट लेते हैं', 'वे ध्वनि को तेज़ करते हैं'],
+    },
+    {
+      q: 6,
+      en: ['64000', '8000', '1000', '16000'],
+      show: 'signal=3,rate=8,bits=8',
+    },
+  ],
+  'flip-flops': [
+    {
+      q: 1,
+      en: ['At the rising edge of the clock', 'Whenever the input changes', 'Once each second', 'While the clock is low'],
+      hi: ['घड़ी के चढ़ते किनारे पर', 'जब भी इनपुट बदले', 'हर सेकंड एक बार', 'जब तक घड़ी नीची है'],
+      show: 'circuit=d,first=1,pulses=1',
+    },
+    {
+      q: 2,
+      en: ['It toggles', 'It is set to 1', 'It is reset to 0', 'It holds its value'],
+      hi: ['वह पलटता है', 'वह 1 हो जाता है', 'वह 0 हो जाता है', 'वह अपना मान रखता है'],
+      show: 'circuit=jk,first=1,second=1,pulses=5',
+    },
+    {
+      q: 3,
+      en: ['8', '3', '7', '6'],
+      show: 'circuit=counter,bits=3,first=1,pulses=8',
+    },
+    {
+      q: 4,
+      en: ['101', '110', '011', '100'],
+      show: 'circuit=counter,bits=3,first=1,pulses=5',
+    },
+    {
+      q: 6,
+      en: ['4', '20', '15', '5'],
+      show: 'circuit=counter,bits=4,first=1,pulses=20',
+    },
+  ],
+  'root-locus': [
+    {
+      q: 0,
+      en: ['It dies out', 'It grows', 'It swings for ever', 'It jumps to 1'],
+      hi: ['वह शांत हो जाता है', 'वह बढ़ता है', 'वह सदा झूलता है', 'वह 1 पर कूद जाता है'],
+    },
+    {
+      q: 1,
+      en: ['The system is unstable', 'The system is stable', 'The system is slow', 'The gain is zero'],
+      hi: ['तंत्र अस्थायी है', 'तंत्र स्थायी है', 'तंत्र धीमा है', 'लब्धि शून्य है'],
+      show: 'plant=third,a=1,b=4,gain=30',
+    },
+    {
+      q: 2,
+      en: ['−1 ± 3j', '1 ± 3j', '−2 ± 10j', '−1 ± 9j'],
+      show: 'plant=second,a=2,gain=10',
+    },
+    {
+      q: 4,
+      en: ['4', '2', '16', '8'],
+      show: 'plant=second,a=4,gain=4',
+    },
+    {
+      q: 7,
+      en: ['20', '5', '4', '25'],
+      show: 'plant=third,a=1,b=4,gain=20',
+    },
+  ],
+  'graph-paths': [
+    {
+      q: 1,
+      en: ['The fewest roads', 'The shortest distance', 'The longest route', 'The fewest towns on the map'],
+      hi: ['सबसे कम सड़कों वाला', 'सबसे कम दूरी वाला', 'सबसे लंबा मार्ग', 'नक़्शे के सबसे कम नगरों वाला'],
+    },
+    {
+      q: 2,
+      en: ['C', 'B', 'D', 'A'],
+      show: 'method=dijkstra,map=1,step=2',
+    },
+    {
+      q: 4,
+      en: ['21 km', '17 km', '4 km', '28 km'],
+      show: 'method=dijkstra,map=1,step=10',
+    },
+    {
+      q: 6,
+      en: ['A guess of the distance still left', 'A second map', 'Random steps', 'The number of roads'],
+      hi: ['बची हुई दूरी का अनुमान', 'दूसरा नक़्शा', 'यादृच्छिक चरण', 'सड़कों की संख्या'],
+    },
+    {
+      q: 8,
+      en: ['45', '90', '100', '20'],
+    },
+  ],
 }

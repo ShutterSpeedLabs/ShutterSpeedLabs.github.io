@@ -27,6 +27,9 @@ const topics = [
   'electronics',
   'structures',
   'machines-control',
+  'electrical-power',
+  'heat-fluids',
+  'digital-systems',
 ]
 
 const pages = [

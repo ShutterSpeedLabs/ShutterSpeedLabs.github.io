@@ -20,8 +20,7 @@ const SUBJECT_KEYS: Record<Subject, string> = {
 
 export const subjectLabel = (subject: Subject) => t(SUBJECT_KEYS[subject])
 export const classLabel = (n: number) => L(`Class ${n}`, `कक्षा ${n}`)
-export const gradeLabel = (sim: SimMeta) =>
-  sim.subject === 'engineering' ? L('Class 12 and college', 'कक्षा 12 और कॉलेज') : `${t('home.grades')} ${sim.grades}`
+export const gradeLabel = (sim: SimMeta) => `${t('home.grades')} ${sim.grades}`
 export const simTitle = (sim: SimMeta) => t(`title.${sim.id}`)
 export const simDescription = (sim: SimMeta) =>
   getLocale() === 'hi' ? (descriptionsHi[sim.id] ?? sim.description) : sim.description

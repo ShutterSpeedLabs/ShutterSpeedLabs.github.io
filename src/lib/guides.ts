@@ -1198,4 +1198,225 @@ export const guides: Record<string, GuideStep[]> = {
       see: ['It halved, from 133 to 67 kN. Taller trusses need less force along the top and bottom.', 'वह 133 से आधा, 67 kN हो गया। ऊँचे ट्रस में ऊपर और नीचे कम बल लगता है।'],
     },
   ],
+  'rectifier': [
+    {
+      set: 'circuit=half,peak=12,load=500,capacitor=0',
+      ask: ['One diode, no capacitor. Compare the blue output with the dashed input.', 'एक डायोड, संधारित्र नहीं। नीले आउटपुट की तुलना टूटी रेखा वाले इनपुट से करें।'],
+      see: ['Only the upper halves get through. The average is 3.48 V.', 'केवल ऊपरी आधे भाग निकल पाते हैं। औसत 3.48 V है।'],
+    },
+    {
+      set: 'circuit=bridge,peak=12,load=500,capacitor=0',
+      ask: ['Now four diodes. How many pulses do you count in each period of the input?', 'अब चार डायोड। इनपुट के हर आवर्त में कितने स्पंद दिखते हैं?'],
+      see: ['Two. The bridge turns the lower halves up, and the average rises to 6.29 V.', 'दो। सेतु निचले आधे भागों को ऊपर कर देता है, और औसत 6.29 V हो जाता है।'],
+    },
+    {
+      set: 'circuit=bridge,peak=12,load=500,capacitor=500',
+      ask: ['A capacitor of 500 µF is added. When are the diodes green now?', '500 µF का संधारित्र जोड़ा गया है। अब डायोड कब हरे होते हैं?'],
+      see: ['Only for a short time at each peak. The capacitor feeds the load in between, and the ripple is just 0.38 V.', 'हर शिखर पर केवल थोड़ी देर। बीच में संधारित्र भार को धारा देता है, और ऊर्मिका केवल 0.38 V है।'],
+    },
+  ],
+  'op-amp': [
+    {
+      set: 'circuit=inverting,amplitude=1,rin=10,rf=30',
+      ask: ['Compare the two waves. What did the amplifier do?', 'दोनों तरंगों की तुलना करें। प्रवर्धक ने क्या किया?'],
+      see: ['The output is 3 times as large and upside down. The gain is −30/10 = −3.', 'आउटपुट 3 गुना बड़ा और उलटा है। लब्धि −30/10 = −3 है।'],
+    },
+    {
+      set: 'circuit=inverting,amplitude=5,rin=10,rf=30',
+      ask: ['The input now has a peak of 5 V. Why are the tops of the output flat?', 'अब इनपुट का शिखर 5 V है। आउटपुट के सिरे सपाट क्यों हैं?'],
+      see: ['It should reach 15 V, but the supply gives only 12 V.', 'उसे 15 V तक जाना चाहिए, पर आपूर्ति केवल 12 V देती है।'],
+    },
+    {
+      set: 'circuit=comparator,amplitude=3,second=1',
+      ask: ['This is a comparator. When does the output jump?', 'यह तुलनित्र है। आउटपुट कब कूदता है?'],
+      see: ['Each time the input crosses the pink line at 1 V.', 'हर बार जब इनपुट 1 V वाली गुलाबी रेखा को पार करता है।'],
+    },
+  ],
+  'transistor-amplifier': [
+    {
+      set: 'bias=30,signal=10,beta=100,rc=2',
+      ask: ['The signal is small, only 10 µA. How large is the output?', 'संकेत छोटा है, केवल 10 µA। आउटपुट कितना बड़ा है?'],
+      see: ['It swings by 4 V from peak to peak around 6 V, and it is clean.', 'वह 6 V के आसपास शिखर से शिखर तक 4 V झूलता है, और साफ़ है।'],
+    },
+    {
+      set: 'bias=8,signal=20,beta=100,rc=2',
+      ask: ['The resting point is now near the end of the load line. Which part of the output is missing?', 'विराम बिंदु अब भार रेखा के सिरे के पास है। आउटपुट का कौन सा भाग ग़ायब है?'],
+      see: ['The top. The base current would have to go below zero.', 'ऊपरी भाग। बेस धारा को शून्य से नीचे जाना पड़ता।'],
+    },
+    {
+      set: 'bias=50,signal=20,beta=100,rc=2',
+      ask: ['Now it rests near the other end. What happens?', 'अब विराम बिंदु दूसरे सिरे के पास है। क्या होता है?'],
+      see: ['The bottom is cut off. The transistor is fully on, and only 0.2 V is left across it.', 'निचला भाग कट जाता है। ट्रांज़िस्टर पूरी तरह चालू है और उस पर केवल 0.2 V बचता है।'],
+    },
+  ],
+  'transformer': [
+    {
+      set: 'supply=ac,v1=230,n1=460,n2=24,load=6',
+      ask: ['Compare the numbers of turns and the voltages.', 'फेरों की संख्या और विभवांतरों की तुलना करें।'],
+      see: ['460 turns to 24 turns, and 230 V to 12 V: the ratio is the same.', '460 से 24 फेरे, और 230 V से 12 V: अनुपात समान है।'],
+    },
+    {
+      set: 'supply=ac,v1=20,n1=100,n2=1000,load=200,efficiency=100',
+      ask: ['This one steps the voltage up to 200 V. What happened to the current?', 'यह विभवांतर को 200 V तक बढ़ाता है। धारा का क्या हुआ?'],
+      see: ['It went down from 10 A to 1 A. The power is 200 W on both sides.', 'वह 10 A से घटकर 1 A हो गई। शक्ति दोनों ओर 200 W है।'],
+    },
+    {
+      set: 'supply=dc,v1=230,n1=460,n2=24',
+      ask: ['Now the supply is DC. Why is the lamp dark?', 'अब आपूर्ति DC है। लैंप बुझा क्यों है?'],
+      see: ['The field is there, but it does not change, so nothing is induced.', 'क्षेत्र है, पर वह बदलता नहीं, इसलिए कुछ प्रेरित नहीं होता।'],
+    },
+  ],
+  'three-phase': [
+    {
+      set: 'connection=star,line=400,resistance=40',
+      ask: ['Watch the three arrows. How are they placed?', 'तीनों तीर देखें। वे कैसे रखे हैं?'],
+      see: ['They are always 120° apart, so their heights add up to zero.', 'वे हमेशा 120° के अंतर पर हैं, इसलिए उनकी ऊँचाइयों का योग शून्य है।'],
+    },
+    {
+      set: 'connection=star,line=400,resistance=20',
+      ask: ['There are 400 V between two lines. Why does each resistor get only 231 V?', 'दो लाइनों के बीच 400 V है। हर प्रतिरोधक को केवल 231 V क्यों मिलता है?'],
+      see: ['In a star each resistor sits between a line and the centre: 400/√3 ≈ 231 V.', 'स्टार में हर प्रतिरोधक एक लाइन और केंद्र के बीच है: 400/√3 ≈ 231 V।'],
+    },
+    {
+      set: 'connection=delta,line=400,resistance=20',
+      ask: ['The same resistors are now in delta. Compare the power with the 8 kW they took before.', 'वही प्रतिरोधक अब डेल्टा में हैं। शक्ति की तुलना पहले के 8 kW से करें।'],
+      see: ['It is 24 kW, three times as much.', 'अब 24 kW है, तीन गुना।'],
+    },
+  ],
+  'mohrs-circle': [
+    {
+      set: 'sx=80,sy=0,txy=0,angle=0',
+      ask: ['The square is pulled sideways with 80 MPa. Is there any shear on its sides?', 'वर्ग को 80 MPa से बग़ल में खींचा जा रहा है। क्या उसकी भुजाओं पर अपरूपण है?'],
+      see: ['No. The point lies on the horizontal axis of the circle.', 'नहीं। बिंदु वृत्त के क्षैतिज अक्ष पर है।'],
+    },
+    {
+      set: 'sx=80,sy=0,txy=0,angle=45',
+      ask: ['Same pull, but the square is turned by 45°. What do you see now?', 'वही खिंचाव, पर वर्ग 45° घूमा है। अब क्या दिखता है?'],
+      see: ['Orange shear arrows of 40 MPa, the largest possible. The point on the circle moved by 90°.', '40 MPa के नारंगी अपरूपण तीर, जो सबसे बड़े हो सकते हैं। वृत्त पर बिंदु 90° चला।'],
+    },
+    {
+      set: 'sx=0,sy=0,txy=40,angle=45',
+      ask: ['Here the material is only sheared, with 40 MPa. What acts on the square turned by 45°?', 'यहाँ पदार्थ पर केवल 40 MPa का अपरूपण है। 45° घूमे वर्ग पर क्या लगता है?'],
+      see: ['A pull of 40 MPa one way and a push of 40 MPa the other way, without shear.', 'एक ओर 40 MPa का खिंचाव और दूसरी ओर 40 MPa का दबाव, बिना अपरूपण के।'],
+    },
+  ],
+  'heat-engine': [
+    {
+      set: 'cycle=otto,hot=1800,cold=300,ratio=9',
+      ask: ['Follow the piston. In which part does the gas do work on it?', 'पिस्टन का पीछा करें। किस भाग में गैस उस पर कार्य करती है?'],
+      see: ['In the power stroke, when the hot gas expands. Of 898 J of heat, 525 J become work.', 'शक्ति स्ट्रोक में, जब गर्म गैस फैलती है। 898 J ऊष्मा में से 525 J कार्य बनते हैं।'],
+    },
+    {
+      set: 'cycle=diesel,hot=1800,cold=300,ratio=18',
+      ask: ['This is a diesel engine with a ratio of 18. How does the burning differ in the graph?', 'यह 18 अनुपात वाला डीज़ल इंजन है। ग्राफ़ में दहन कैसे अलग है?'],
+      see: ['The pressure stays the same while the gas expands. The efficiency is 63.7%.', 'गैस के फैलते समय दाब समान रहता है। दक्षता 63.7% है।'],
+    },
+    {
+      set: 'cycle=carnot,hot=600,cold=300',
+      ask: ['The perfect engine works between 600 K and 300 K. What is its efficiency?', 'आदर्श इंजन 600 K और 300 K के बीच काम करता है। उसकी दक्षता कितनी है?'],
+      see: ['Only 50%. No engine between these two temperatures can do better.', 'केवल 50%। इन दो तापमानों के बीच कोई इंजन इससे अच्छा नहीं हो सकता।'],
+    },
+  ],
+  'pipe-flow': [
+    {
+      set: 'fluid=water,flow=1,wide=50,narrow=25',
+      ask: ['The middle has half the diameter. Compare the two speeds.', 'बीच का व्यास आधा है। दोनों चालों की तुलना करें।'],
+      see: ['0.51 m/s and 2.04 m/s: 4 times faster, because the area is a quarter.', '0.51 m/s और 2.04 m/s: 4 गुना तेज़, क्योंकि क्षेत्रफल एक चौथाई है।'],
+    },
+    {
+      set: 'fluid=water,flow=5,wide=50,narrow=25',
+      ask: ['The flow is now 5 L/s. Look at the two standing tubes.', 'अब प्रवाह 5 L/s है। दोनों खड़ी नलियाँ देखें।'],
+      see: ['The pressure in the narrow part has dropped from 150 kPa to 101.4 kPa. Faster means less pressure.', 'सँकरे भाग में दाब 150 kPa से घटकर 101.4 kPa हो गया है। तेज़ चाल का अर्थ है कम दाब।'],
+    },
+    {
+      set: 'fluid=oil,flow=1,wide=50,narrow=25',
+      ask: ['Oil flows here. How do the dots move?', 'यहाँ तेल बहता है। बिंदु कैसे चलते हैं?'],
+      see: ['In straight lines, fastest in the middle. The Reynolds number is only 443, so the flow is smooth.', 'सीधी रेखाओं में, बीच में सबसे तेज़। रेनॉल्ड्स संख्या केवल 443 है, इसलिए प्रवाह सहज है।'],
+    },
+  ],
+  'vibration': [
+    {
+      set: 'mass=1,stiffness=160,damping=3,drive=0.3',
+      ask: ['The support moves slowly. What does the mass do?', 'आधार धीरे चलता है। द्रव्यमान क्या करता है?'],
+      see: ['It simply follows: its swing is about as large as that of the support.', 'वह बस साथ चलता है: उसका दोलन लगभग आधार जितना ही है।'],
+    },
+    {
+      set: 'mass=1,stiffness=160,damping=3,drive=2',
+      ask: ['Now it is shaken at 2 Hz, close to its natural frequency. Wait a little. What happens?', 'अब उसे 2 Hz पर हिलाया जाता है, स्वाभाविक आवृत्ति के पास। थोड़ा रुकें। क्या होता है?'],
+      see: ['Resonance: the swing grows to 4.24 times that of the support.', 'अनुनाद: दोलन आधार के 4.24 गुना तक बढ़ता है।'],
+    },
+    {
+      set: 'mass=1,stiffness=160,damping=3,drive=5',
+      ask: ['And at 5 Hz?', 'और 5 Hz पर?'],
+      see: ['The mass hardly moves, only 0.19 times as much as the support.', 'द्रव्यमान बहुत कम हिलता है, आधार का केवल 0.19 गुना।'],
+    },
+  ],
+  'sampling': [
+    {
+      set: 'signal=2,rate=16,bits=4',
+      ask: ['There are 8 samples for each wave. Is the rebuilt wave right?', 'हर तरंग के 8 नमूने हैं। क्या दोबारा बनी तरंग सही है?'],
+      see: ['Yes. Both have 2 kHz, because 16 kHz is more than twice as much.', 'हाँ। दोनों 2 kHz की हैं, क्योंकि 16 kHz दोगुने से अधिक है।'],
+    },
+    {
+      set: 'signal=14,rate=16,bits=4',
+      ask: ['Now the wave has 14 kHz. What does the computer see in the dots?', 'अब तरंग 14 kHz की है। कंप्यूटर को बिंदुओं में क्या दिखता है?'],
+      see: ['A slow wave of 2 kHz that was never there.', '2 kHz की धीमी तरंग, जो कभी थी ही नहीं।'],
+    },
+    {
+      set: 'signal=2,rate=32,bits=2',
+      ask: ['Only 2 bits for each sample. How many heights can the dots have?', 'हर नमूने के लिए केवल 2 बिट। बिंदुओं की कितनी ऊँचाइयाँ हो सकती हैं?'],
+      see: ['Just 4. The dots miss the wave: this error sounds like noise.', 'केवल 4। बिंदु तरंग से चूक जाते हैं: यह त्रुटि शोर जैसी सुनाई देती है।'],
+    },
+  ],
+  'flip-flops': [
+    {
+      set: 'circuit=d,first=1,pulses=1',
+      ask: ['The input is 1 and the clock went up once. Now set the switch to 0. Does the output change?', 'इनपुट 1 है और घड़ी एक बार ऊपर गई। अब स्विच को 0 करें। क्या आउटपुट बदलता है?'],
+      see: ['Not yet. It keeps the 1 until the next clock pulse. That is memory.', 'अभी नहीं। अगले स्पंद तक वह 1 को रखता है। यही स्मृति है।'],
+    },
+    {
+      set: 'circuit=counter,bits=3,first=1,pulses=8',
+      ask: ['The counter got 8 pulses. Compare the rows Q₀, Q₁ and Q₂.', 'गणक को 8 स्पंद मिले। पंक्तियों Q₀, Q₁ और Q₂ की तुलना करें।'],
+      see: ['Each row changes half as often as the one above. After 7 comes 0 again.', 'हर पंक्ति अपने ऊपर वाली से आधी बार बदलती है। 7 के बाद फिर 0 आता है।'],
+    },
+    {
+      set: 'circuit=shift,bits=4,first=1,pulses=1',
+      ask: ['A single 1 is in the shift register. Set the switch to 0 and press the clock 3 times.', 'शिफ़्ट रजिस्टर में एक 1 है। स्विच को 0 करें और घड़ी 3 बार दबाएँ।'],
+      see: ['The 1 moves one place to the right with each pulse.', 'हर स्पंद पर 1 एक स्थान दाईं ओर जाता है।'],
+    },
+  ],
+  'root-locus': [
+    {
+      set: 'plant=second,a=2,gain=1',
+      ask: ['Both poles are at −1. How does the output reach its goal?', 'दोनों ध्रुव −1 पर हैं। आउटपुट अपने लक्ष्य तक कैसे पहुँचता है?'],
+      see: ['Quickly and without going past it: the overshoot is 0%.', 'जल्दी और उससे आगे गए बिना: अतिलंघन 0% है।'],
+    },
+    {
+      set: 'plant=second,a=2,gain=10',
+      ask: ['More gain. The poles moved up and down to −1 ± 3j. What does the output do?', 'लब्धि बढ़ी। ध्रुव ऊपर-नीचे −1 ± 3j पर चले गए। आउटपुट क्या करता है?'],
+      see: ['It swings, with an overshoot of 35%, but it still settles.', 'वह 35% अतिलंघन के साथ झूलता है, पर अंत में ठहर जाता है।'],
+    },
+    {
+      set: 'plant=third,a=1,b=4,gain=20',
+      ask: ['Three poles, and two of them stand exactly on the upright line. What do you see?', 'तीन ध्रुव, और उनमें से दो ठीक खड़ी रेखा पर हैं। क्या दिखता है?'],
+      see: ['The output swings for ever. With any more gain it runs away.', 'आउटपुट सदा झूलता है। लब्धि ज़रा भी बढ़ी तो वह बेकाबू हो जाता है।'],
+    },
+  ],
+  'graph-paths': [
+    {
+      set: 'method=breadth,start=A,goal=J,map=4,step=10',
+      ask: ['Breadth-first search is done. How many roads does the green route have, and how long is it?', 'चौड़ाई-प्रथम खोज पूरी हुई। हरे मार्ग में कितनी सड़कें हैं, और वह कितना लंबा है?'],
+      see: ['It has only 3 roads, but it is 28 km long.', 'उसमें केवल 3 सड़कें हैं, पर वह 28 km लंबा है।'],
+    },
+    {
+      set: 'method=dijkstra,start=A,goal=J,map=4,step=10',
+      ask: ['Dijkstra’s method on the same map. What changed?', 'उसी नक़्शे पर डाइक्स्ट्रा की विधि। क्या बदला?'],
+      see: ['The route now has 4 roads but only 21 km.', 'अब मार्ग में 4 सड़कें हैं पर दूरी केवल 21 km है।'],
+    },
+    {
+      set: 'method=astar,start=A,goal=J,map=7,step=10',
+      ask: ['A* on map 7. Dijkstra’s method visits all 10 towns here. How many does A* need?', 'नक़्शा 7 पर A*। यहाँ डाइक्स्ट्रा की विधि सभी 10 नगर देखती है। A* को कितने चाहिए?'],
+      see: ['Only 7. Its guess leads it towards the goal.', 'केवल 7। उसका अनुमान उसे लक्ष्य की ओर ले जाता है।'],
+    },
+  ],
 }

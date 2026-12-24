@@ -915,4 +915,98 @@ export const en: Record<string, string> = {
     <p><strong>Try:</strong> Which diagonal bars carry the least when the truck stands at joint 1?</p>
     <p><strong>Challenge mode:</strong> set the largest push to the target.</p>
   `,
+  'topic.electrical-power': 'Electrical power',
+  'topic.heat-fluids': 'Heat and fluids',
+  'topic.digital-systems': 'Digital systems',
+  'title.rectifier': 'Diodes and Rectifiers',
+  'sub.rectifier': 'Turn AC into DC with diodes and smooth it with a capacitor.',
+  'notes.rectifier': `
+    <p><strong>What to notice:</strong> green parts carry current. With a capacitor the diodes conduct only for a short time near each peak. Every silicon diode here takes 0.7 V; a real one takes a little less or more, depending on the current.</p>
+    <p><strong>Try:</strong> Choose a capacitor of 200 µF. Which circuit has the smaller ripple, and why?</p>
+    <p><strong>Challenge mode:</strong> reach the target average with a ripple under 1 V.</p>
+  `,
+  'title.op-amp': 'Op-Amp Circuits',
+  'sub.op-amp': 'Set the gain of an amplifier with just two resistors.',
+  'notes.op-amp': `
+    <p><strong>What to notice:</strong> the output can never go past the supply, ±12 V here. The op-amp is ideal: a real one often stops a volt or two earlier and cannot follow very fast signals.</p>
+    <p><strong>Try:</strong> Make the output exactly twice the input, without turning it upside down.</p>
+    <p><strong>Challenge mode:</strong> choose the circuit and the resistors for the target gain.</p>
+  `,
+  'title.transistor-amplifier': 'Transistor Amplifier',
+  'sub.transistor-amplifier': 'Choose the resting point so that a signal gets larger and stays clean.',
+  'notes.transistor-amplifier': `
+    <p><strong>What to notice:</strong> when the base current rises, the output voltage falls, so the signal comes out upside down. The signal here is a base current. In a real circuit β differs a lot from one transistor to the next, so designers add feedback.</p>
+    <p><strong>Try:</strong> Find the resting point that allows the largest clean signal.</p>
+    <p><strong>Challenge mode:</strong> rest at the target voltage with a signal that is not cut off.</p>
+  `,
+  'title.transformer': 'Transformer',
+  'sub.transformer': 'Change a voltage with two coils on an iron core.',
+  'notes.transformer': `
+    <p><strong>What to notice:</strong> a transformer cannot create power. If the voltage goes down, the current goes up. One drawn turn stands for about 40 real ones. All losses are put into one number, the efficiency.</p>
+    <p><strong>Try:</strong> Switch the supply to DC. Why does the lamp go out?</p>
+    <p><strong>Challenge mode:</strong> get the target voltage at the output.</p>
+  `,
+  'title.three-phase': 'Three-Phase Power',
+  'sub.three-phase': 'See how three waves share the work, in star and in delta.',
+  'notes.three-phase': `
+    <p><strong>What to notice:</strong> the three waves always add up to zero, so a balanced star needs no current in its neutral wire. All voltages and currents in the table are effective (rms) values. The arrows turn about 200 times slower than the real mains.</p>
+    <p><strong>Try:</strong> Switch from star to delta. By how many times does the power change?</p>
+    <p><strong>Challenge mode:</strong> set the connection, the voltage and the resistors to get the target power.</p>
+  `,
+  'title.mohrs-circle': 'Stress and Mohr’s Circle',
+  'sub.mohrs-circle': 'Turn a small square of material and see how its stresses change.',
+  'notes.mohrs-circle': `
+    <p><strong>What to notice:</strong> when the square turns by θ, the point on the circle moves by 2θ. Blue arrows pull, red arrows push, orange arrows slide along the side. Pull counts as plus. The shear axis points down, so that both turn the same way.</p>
+    <p><strong>Try:</strong> Set σx = σy and no shear. What happens to the circle?</p>
+    <p><strong>Challenge mode:</strong> turn the square until no shear stress is left on its sides.</p>
+  `,
+  'title.heat-engine': 'Heat Engines',
+  'sub.heat-engine': 'Follow a petrol, a diesel and a perfect engine through one cycle.',
+  'notes.heat-engine': `
+    <p><strong>What to notice:</strong> the green area inside the loop is the work of one cycle. The gas is plain air here, without friction or lost heat. Real petrol engines reach about 25 to 40%, diesel engines up to about 45 to 50%. The Carnot engine has its own, lower range of temperatures.</p>
+    <p><strong>Try:</strong> Compare petrol and diesel at the same compression ratio. Then give the diesel engine a ratio of 18.</p>
+    <p><strong>Challenge mode:</strong> reach the target efficiency.</p>
+  `,
+  'title.pipe-flow': 'Fluid Flow in Pipes',
+  'sub.pipe-flow': 'Squeeze a flow and watch its speed and pressure change.',
+  'notes.pipe-flow': `
+    <p><strong>What to notice:</strong> where the pipe is narrow the fluid is faster and its pressure is lower. Friction is left out, so the pressure comes back fully at the end; in a real pipe some of it is lost. Below Re = 2300 the flow is smooth, above about 4000 it swirls.</p>
+    <p><strong>Try:</strong> Make the flow of oil swirl. Is it possible?</p>
+    <p><strong>Challenge mode:</strong> reach the target speed in the narrow part.</p>
+  `,
+  'title.vibration': 'Vibration and Resonance',
+  'sub.vibration': 'Shake a mass on a spring and find the frequency it likes best.',
+  'notes.vibration': `
+    <p><strong>What to notice:</strong> the graph shows how many times larger the mass swings than the support, once the motion is steady. After a change it takes some time to get there. Large swings are drawn smaller so that they fit.</p>
+    <p><strong>Try:</strong> Shake far above the resonance. Why does the mass almost stand still? Car springs work this way.</p>
+    <p><strong>Challenge mode:</strong> choose mass and spring so that resonance is at the target.</p>
+  `,
+  'title.sampling': 'Sampling and Aliasing',
+  'sub.sampling': 'Turn a wave into numbers, and see what happens with too few of them.',
+  'notes.sampling': `
+    <p><strong>What to notice:</strong> with too few samples the computer rebuilds a slower wave that was never there. Real recorders filter out high frequencies before they sample. The thick curve shows the frequency only; the dots show the rounding to a few levels.</p>
+    <p><strong>Try:</strong> Sample a wave of 8 kHz exactly 16 times each millisecond. Why are all samples the same?</p>
+    <p><strong>Challenge mode:</strong> choose wave and sampling so that a false wave of the target frequency appears.</p>
+  `,
+  'title.flip-flops': 'Flip-Flops and Counters',
+  'sub.flip-flops': 'Store bits, count clock pulses and shift data along a register.',
+  'notes.flip-flops': `
+    <p><strong>What to notice:</strong> nothing changes until the clock goes up: that is the rising edge. Changing a switch between two pulses has no effect until the next one. The JK flip-flop flips when both inputs are 1.</p>
+    <p><strong>Try:</strong> Let the counter run past its largest number. What comes next?</p>
+    <p><strong>Challenge mode:</strong> load the target pattern into the shift register, one bit with each pulse.</p>
+  `,
+  'title.root-locus': 'Root Locus and Stability',
+  'sub.root-locus': 'Raise the gain and watch when a control system starts to swing.',
+  'notes.root-locus': `
+    <p><strong>What to notice:</strong> each pole is a number that says how the system moves. Left of the upright line the motion dies out, on the right it grows. The height above the middle tells how fast it swings. The system here is K divided by s(s + a)(s + b), with feedback.</p>
+    <p><strong>Try:</strong> Find the gain where three poles stand exactly on the edge. Then add the zero.</p>
+    <p><strong>Challenge mode:</strong> choose a system with the target overshoot.</p>
+  `,
+  'title.graph-paths': 'Shortest Paths in Graphs',
+  'sub.graph-paths': 'See how a map app finds the best route, one town at a time.',
+  'notes.graph-paths': `
+    <p><strong>What to notice:</strong> the number above a town is the best distance known so far. A* adds a guess, the straight-line distance to the goal. That guess is never too large, so A* still finds the shortest route, often after fewer towns.</p>
+    <p><strong>Try:</strong> Compare the three methods on the same map. Which one visits the fewest towns?</p>
+    <p><strong>Challenge mode:</strong> find the shortest route yourself. Touch the last town again to take it back.</p>
+  `,
 }
