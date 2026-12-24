@@ -84,7 +84,9 @@ function update(): void {
   $('#big-qr').innerHTML = qrSvg(url, L('QR code for this homework', 'इस गृहकार्य का QR कोड'))
 }
 
-bindPicker([], (chosen) => {
+// A lesson plan links here with its simulation already chosen.
+const asked = new URLSearchParams(location.hash.slice(1)).get('s')?.split('.') ?? []
+bindPicker(sims.filter((sim) => asked.includes(sim.id)), (chosen) => {
   homework.sims = chosen
   update()
 })

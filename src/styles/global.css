@@ -103,7 +103,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .menu-btn { display: none; }
 :root[data-theme="light"] .when-dark, :root:not([data-theme="light"]) .when-light { display: none; }
 
-@media (max-width: 680px) {
+@media (max-width: 860px) {
   .site-header { flex-wrap: wrap; gap: 8px; }
   .header-tools { margin-left: auto; }
   .menu-btn { display: inline-grid; }
@@ -265,9 +265,11 @@ button.primary { color: var(--accent-ink); background: linear-gradient(135deg, v
   .stage { position: sticky; top: 0; z-index: 10; flex: none; aspect-ratio: 4 / 3; max-height: 48vh; max-height: 48dvh; box-shadow: 0 12px 20px -14px rgba(0, 0, 0, 0.55); }
   .side { overflow: visible; }
   .sim-head { align-items: flex-start; }
-  .sim-tools span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .sim-tools button { padding: 0; width: 40px; height: 40px; justify-content: center; }
+  .sim-tools > button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sim-tools > button { padding: 0; width: 40px; height: 40px; justify-content: center; }
   [data-projector] .side { zoom: 1; }
+  [data-projector] .sim-main { height: auto; }
+  [data-projector] .sim-head p { display: none; }
 }
 /* Phones on their side */
 @media (orientation: landscape) and (max-height: 560px) {
@@ -326,3 +328,20 @@ button.primary { color: var(--accent-ink); background: linear-gradient(135deg, v
 .task.done::before { content: "✓ "; }
 .hw-tasks { margin: 0; font-size: 13px; }
 .hw-tasks .tasks { justify-content: flex-start; margin-top: 6px; }
+
+/* Classroom tools on the fullscreen picture */
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ink.on { pointer-events: auto; cursor: crosshair; touch-action: none; }
+.stage canvas.ink { z-index: 1; }
+.board { display: none; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+[data-projector] .board { display: flex; }
+:root:not([data-projector]) .ink { display: none; }
+[data-projector] .sim-tools { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; }
+.board button { min-height: 38px; }
+.board button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.board .pens, .board .timer { display: inline-flex; align-items: center; gap: 6px; }
+.board .ink-color { width: 34px; min-height: 34px; padding: 0; border-radius: 50%; background: var(--ink); border: 3px solid var(--bg-elev); }
+.board .ink-color[aria-pressed="true"] { outline: 3px solid var(--text); }
+.timer strong { padding: 0 8px; font-size: 26px; font-variant-numeric: tabular-nums; }
+.timer.over strong { color: var(--bad); }
+[data-values-hidden] .equation > * { filter: blur(11px); }

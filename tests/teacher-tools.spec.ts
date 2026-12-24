@@ -1,10 +1,13 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
+import { maskValues } from '../src/lib/mask'
+import { plans } from '../src/lib/plans'
 import { quiz } from '../src/lib/quiz'
 import { sims } from '../src/lib/registry'
 import { KINDS, LENGTHS, makePaper } from '../src/lib/test-paper'
 import { worksheets } from '../src/lib/worksheets'
 import { worksheetsHi } from '../src/lib/worksheets-hi'
+import { canvasText, latestFrame, openSim } from './helpers'
 
 const code = (data: unknown) => Buffer.from(JSON.stringify(data)).toString('base64url')
 
@@ -183,4 +186,96 @@ test('a test paper can be made, reopened and printed with its key', async ({ pag
   await page.emulateMedia({ media: 'print' })
   for (const part of ['.site-header', '.picker', '.sheet-bar', '.notice']) await expect(page.locator(part)).toBeHidden()
   await expect(page.locator('.ws')).toBeVisible()
+})
+
+test('hiding values keeps axis numbers and settings', () => {
+  const settings = [10, 6]
+  for (const [text, hidden] of [
+    ['I = 0.30 A', 'I = ? A'],
+    ['R₁ = 10 Ω', 'R₁ = 10 Ω'],
+    ['95.5% of 2πr', '?% of 2πr'],
+    ['mean 9.4', 'mean ?'],
+    ['N ≈ 6.02×10²³', 'N ≈ ?'],
+    ['x = −2.5', 'x = ?'],
+    ['12', '12'],
+    ['0.5', '0.5'],
+    ['H₂O', 'H₂O'],
+  ])
+    expect(maskValues(text, settings), text).toBe(hidden)
+})
+
+test('classroom tools: hide values, pen and timer', async ({ page }) => {
+  await openSim(page, 'circuit-builder')
+  await expect(page.locator('.board')).toHaveCount(0)
+  await page.click('#projector')
+  await expect(page.locator('.board')).toBeVisible()
+
+  await page.click('[data-tool=hide]')
+  let text = canvasText(await latestFrame(page))
+  expect(text).toContain('I = ? A')
+  expect(text).toContain('R₁ = 10 Ω')
+  await expect(page.locator('.equation > *').first()).toHaveCSS('filter', /blur/)
+  await page.click('[data-tool=hide]')
+  text = canvasText(await latestFrame(page))
+  expect(text).toContain('I = 0.30 A')
+
+  const inked = () =>
+    page.evaluate(() => {
+      const ink = document.querySelector<HTMLCanvasElement>('.ink')!
+      return ink.getContext('2d')!.getImageData(0, 0, ink.width, ink.height).data.some((value) => value > 0)
+    })
+  await page.click('[data-tool=pen]')
+  const box = (await page.locator('.ink').boundingBox())!
+  await page.mouse.move(box.x + 60, box.y + 60)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 200, box.y + 160, { steps: 5 })
+  await page.mouse.up()
+  expect(await inked()).toBe(true)
+  await page.click('[data-tool=undo]')
+  expect(await inked()).toBe(false)
+
+  await page.clock.install()
+  await page.click('[data-minutes="1"]')
+  await expect(page.locator('.timer strong')).toHaveText('1:00')
+  await page.clock.runFor(31_000)
+  await expect(page.locator('.timer strong')).toHaveText('0:29')
+  await page.clock.runFor(30_000)
+  await expect(page.locator('.timer strong')).toHaveText("Time's up!")
+
+  // Leaving fullscreen puts everything back.
+  await page.click('[data-tool=hide]')
+  await page.click('#projector')
+  await expect(page.locator('.board')).toBeHidden()
+  await expect(page.locator('html')).not.toHaveAttribute('data-values-hidden')
+})
+
+test('every simulation has a lesson plan in both languages, on one page', async ({ page }) => {
+  for (const { id } of sims) {
+    expect(plans[id]?.mistakes.length, id).toBe(2)
+    for (const [, hindi] of [plans[id].open, ...plans[id].mistakes.flatMap(({ wrong, right }) => [wrong, right])]) expect(hindi, id).toMatch(/[\u0900-\u097f]/)
+  }
+  await page.emulateMedia({ media: 'print' })
+  // Between the margins: the width of A4, the narrower paper, and the height of US Letter, the shorter one.
+  await page.setViewportSize({ width: 688, height: 957 })
+  for (const lang of ['en', 'hi']) {
+    await page.goto(`/teachers/?lang=${lang}#unit-circle/plan`)
+    await expect(page.locator('.plan-part')).toHaveCount(5)
+    const tooLong = await page.evaluate(async (ids) => {
+      const long: string[] = []
+      for (const id of ids) {
+        location.hash = `${id}/plan`
+        await new Promise((done) => setTimeout(done))
+        const height = document.querySelector<HTMLElement>('.ws')!.offsetHeight
+        if (height > 957) long.push(`${id} ${height}`)
+      }
+      return long
+    }, sims.map((sim) => sim.id))
+    expect(tooLong, lang).toEqual([])
+  }
+})
+
+test('a lesson plan leads to homework with its simulation chosen', async ({ page }) => {
+  await page.goto('/teachers/#ph-scale/plan')
+  await page.click('text=share it as a link')
+  await expect(page.locator('#summary')).toHaveText('pH Scale')
 })

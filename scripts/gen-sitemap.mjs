@@ -8,6 +8,7 @@ const urls = [
   '/',
   '/teachers/',
   '/browse/',
+  '/learn/',
   '/progress/',
   '/teachers/homework/',
   '/teachers/test/',

@@ -1,0 +1,395 @@
+/** What a lesson plan needs beyond the worksheet and the guide. Texts are English, then Hindi. */
+export interface Plan {
+  /** A question from daily life to open the lesson. */
+  open: [string, string]
+  /** What students often get wrong, and how to put it right. */
+  mistakes: { wrong: [string, string]; right: [string, string] }[]
+}
+
+export const plans: Record<string, Plan> = {
+  'function-transformer': {
+    open: ['A photo can be moved, stretched or flipped on a phone. Can we do the same to a graph?', 'फ़ोन पर फ़ोटो को खिसका, खींच या पलट सकते हैं। क्या ग्राफ़ के साथ भी ऐसा हो सकता है?'],
+    mistakes: [
+      { wrong: ['f(x − 2) moves the graph to the left.', 'f(x − 2) ग्राफ़ को बाईं ओर ले जाता है।'], right: ['It moves right. The input must be 2 larger to give the same height.', 'वह दाईं ओर जाता है। वही ऊँचाई पाने के लिए इनपुट 2 बड़ा होना चाहिए।'] },
+      { wrong: ['A bigger b makes the graph wider.', 'बड़ा b ग्राफ़ को चौड़ा करता है।'], right: ['A bigger b squeezes it, because x is used up faster.', 'बड़ा b उसे सिकोड़ता है, क्योंकि x जल्दी पूरा हो जाता है।'] },
+    ],
+  },
+  'unit-circle': {
+    open: ['You sit on a giant wheel. How does your height change during one full turn?', 'आप बड़े झूले (जायंट व्हील) पर बैठे हैं। एक चक्कर में आपकी ऊँचाई कैसे बदलती है?'],
+    mistakes: [
+      { wrong: ['sin θ grows evenly with the angle.', 'sin θ कोण के साथ एक समान बढ़ता है।'], right: ['It grows fast at first, then slowly, and stops growing at 90°.', 'वह पहले तेज़, फिर धीरे बढ़ता है, और 90° पर रुक जाता है।'] },
+      { wrong: ['sin and cos can be larger than 1.', 'sin और cos 1 से बड़े हो सकते हैं।'], right: ['They are sides inside a circle of radius 1, so they stay between −1 and 1.', 'वे 1 त्रिज्या वाले वृत्त के भीतर की भुजाएँ हैं, इसलिए −1 और 1 के बीच रहते हैं।'] },
+    ],
+  },
+  'fractions-lab': {
+    open: ['One pizza is shared by 4 people and another by 6 people. Who gets the bigger piece?', 'एक रोटी 4 लोगों में और दूसरी 6 लोगों में बँटती है। बड़ा टुकड़ा किसे मिलेगा?'],
+    mistakes: [
+      { wrong: ['1/6 is bigger than 1/4, because 6 is bigger than 4.', '1/6, 1/4 से बड़ा है, क्योंकि 6, 4 से बड़ा है।'], right: ['More parts means smaller parts. Compare the two bars.', 'अधिक भाग यानी छोटे भाग। दोनों पट्टियों की तुलना करें।'] },
+      { wrong: ['To add fractions, add the tops and add the bottoms.', 'भिन्न जोड़ने के लिए अंश से अंश और हर से हर जोड़ें।'], right: ['The parts must be the same size first, so use a common denominator.', 'पहले भाग समान आकार के होने चाहिए, इसलिए समान हर बनाएँ।'] },
+    ],
+  },
+  'area-under-curve': {
+    open: ['How could you find the area of a pond with a curved edge, using only rectangular tiles?', 'केवल आयताकार टाइलों से टेढ़े किनारे वाले तालाब का क्षेत्रफल कैसे निकालेंगे?'],
+    mistakes: [
+      { wrong: ['More rectangles always give the exact area.', 'अधिक आयत हमेशा सही क्षेत्रफल देते हैं।'], right: ['They get closer and closer. The exact area is the limit.', 'वे और पास पहुँचते हैं। सही क्षेत्रफल सीमा (limit) है।'] },
+      { wrong: ['The left rule is always too small.', 'बायाँ नियम हमेशा कम देता है।'], right: ['Only on a rising curve. On a falling curve it is too large.', 'केवल बढ़ते वक्र पर। घटते वक्र पर वह अधिक देता है।'] },
+    ],
+  },
+  'projectile-motion': {
+    open: ['Which hits the ground first: a ball thrown sideways or one dropped at the same moment?', 'कौन पहले ज़मीन पर गिरेगी: आड़ी फेंकी गेंद या उसी क्षण छोड़ी गई गेंद?'],
+    mistakes: [
+      { wrong: ['A force pushes the ball forward while it flies.', 'उड़ते समय कोई बल गेंद को आगे धकेलता है।'], right: ['Without air, only gravity acts. The sideways speed just stays.', 'वायु न हो तो केवल गुरुत्व लगता है। क्षैतिज चाल वैसी ही रहती है।'] },
+      { wrong: ['At the top the ball has no speed.', 'सबसे ऊपर गेंद की चाल शून्य होती है।'], right: ['Only the upward speed is 0. It still moves sideways.', 'केवल ऊपर की चाल 0 होती है। वह आड़ी चलती रहती है।'] },
+    ],
+  },
+  'wave-interference': {
+    open: ['Drop two stones into still water. What happens where the ripples meet?', 'शांत पानी में दो पत्थर डालें। जहाँ लहरें मिलती हैं, वहाँ क्या होता है?'],
+    mistakes: [
+      { wrong: ['Waves bounce off each other.', 'तरंगें एक-दूसरे से टकराकर लौटती हैं।'], right: ['They pass through each other and add up for a moment.', 'वे एक-दूसरे के आर-पार जाती हैं और पल भर के लिए जुड़ती हैं।'] },
+      { wrong: ['Dark bands have no waves at all.', 'अँधेरी पट्टियों में कोई तरंग नहीं होती।'], right: ['Two waves arrive there and cancel each other.', 'वहाँ दो तरंगें पहुँचकर एक-दूसरे को मिटा देती हैं।'] },
+    ],
+  },
+  'circuit-builder': {
+    open: ['One bulb in a string of lights breaks and all go dark. Why does this not happen at home?', 'झालर का एक बल्ब ख़राब हो तो कभी-कभी सब बुझ जाते हैं। घर में ऐसा क्यों नहीं होता?'],
+    mistakes: [
+      { wrong: ['Current is used up by the first resistor.', 'पहला प्रतिरोधक धारा को खर्च कर देता है।'], right: ['The same current flows all the way round a series circuit.', 'श्रेणी परिपथ में हर जगह वही धारा बहती है।'] },
+      { wrong: ['Adding a resistor always lowers the current.', 'प्रतिरोधक जोड़ने से धारा हमेशा घटती है।'], right: ['Not in parallel: a new path lets more current flow.', 'समांतर में नहीं: नया मार्ग अधिक धारा बहने देता है।'] },
+    ],
+  },
+  'force-ramp': {
+    open: ['Why is it easier to push a heavy box up a long ramp than to lift it?', 'भारी डिब्बा उठाने से लंबे ढलान पर धकेलना आसान क्यों है?'],
+    mistakes: [
+      { wrong: ['Heavy blocks slide faster.', 'भारी ब्लॉक तेज़ फिसलते हैं।'], right: ['Without friction the mass cancels, so all slide alike.', 'घर्षण न हो तो द्रव्यमान कट जाता है, सब एक जैसे फिसलते हैं।'] },
+      { wrong: ['A resting block has no forces on it.', 'स्थिर ब्लॉक पर कोई बल नहीं होता।'], right: ['The forces are there, but they balance.', 'बल होते हैं, पर वे संतुलित होते हैं।'] },
+    ],
+  },
+  'balance-equations': {
+    open: ['Two bags of rice and 3 kg balance 9 kg on a scale. How heavy is one bag?', 'तराजू पर चावल की दो थैलियाँ और 3 kg मिलकर 9 kg के बराबर हैं। एक थैली कितनी भारी है?'],
+    mistakes: [
+      { wrong: ['You can take 3 away from one side only.', 'केवल एक पक्ष से 3 घटा सकते हैं।'], right: ['Then the scale tips. Do the same to both sides.', 'तब तराजू झुक जाएगा। दोनों पक्षों पर एक ही काम करें।'] },
+      { wrong: ['"=" means "write the answer here".', '"=" का अर्थ है "यहाँ उत्तर लिखें"।'], right: ['"=" means that both sides are worth the same.', '"=" का अर्थ है कि दोनों पक्षों का मान बराबर है।'] },
+    ],
+  },
+  'coordinate-plane': {
+    open: ['How would you tell a friend how steep a ramp is, using only numbers?', 'केवल संख्याओं से मित्र को कैसे बताएँगे कि ढलान कितनी खड़ी है?'],
+    mistakes: [
+      { wrong: ['A bigger b makes the line steeper.', 'बड़ा b रेखा को अधिक खड़ी करता है।'], right: ['b only slides the line up or down. m sets the steepness.', 'b रेखा को केवल ऊपर-नीचे सरकाता है। खड़ापन m तय करता है।'] },
+      { wrong: ['Slope is run divided by rise.', 'ढाल, क्षैतिज दूरी ÷ चढ़ाव है।'], right: ['It is rise divided by run: up first, then across.', 'वह चढ़ाव ÷ क्षैतिज दूरी है: पहले ऊपर, फिर आड़ा।'] },
+    ],
+  },
+  'quadratic-explorer': {
+    open: ['Throw a ball to a friend. What shape does its path make?', 'मित्र की ओर गेंद फेंकें। उसका रास्ता कौन सा आकार बनाता है?'],
+    mistakes: [
+      { wrong: ['Every parabola crosses the x-axis twice.', 'हर परवलय x-अक्ष को दो बार काटता है।'], right: ['It can also touch it once or miss it. Check D.', 'वह एक बार छू भी सकता है या बिल्कुल नहीं। D देखें।'] },
+      { wrong: ['The vertex is always at x = 0.', 'शीर्ष हमेशा x = 0 पर होता है।'], right: ['Only when b = 0. In general it is at x = −b/(2a).', 'केवल b = 0 होने पर। सामान्यतः वह x = −b/(2a) पर होता है।'] },
+    ],
+  },
+  'ratio-percent': {
+    open: ['One shop says "20% off" and another says "50 off". Which is better?', 'एक दुकान "20% छूट" और दूसरी "50 की छूट" देती है। कौन सी बेहतर है?'],
+    mistakes: [
+      { wrong: ['20% is always the same amount.', '20% हमेशा एक ही राशि है।'], right: ['It depends on the whole: 20% of 50 is 10, but 20% of 500 is 100.', 'यह पूर्ण पर निर्भर है: 50 का 20%, 10 है, पर 500 का 20%, 100 है।'] },
+      { wrong: ['Up 10% and then down 10% brings you back.', '10% बढ़ाकर 10% घटाने से पहले जितना हो जाता है।'], right: ['The second 10% is of a larger number, so you end lower.', 'दूसरा 10% बड़ी संख्या का है, इसलिए अंत में कम मिलता है।'] },
+    ],
+  },
+  'circle-pi': {
+    open: ['Wrap a string around a cup, then lay it across the top. How many times does it fit across?', 'कप के चारों ओर धागा लपेटें, फिर उसे कप के मुँह पर आर-पार रखें। वह कितनी बार आता है?'],
+    mistakes: [
+      { wrong: ['π is larger for bigger circles.', 'बड़े वृत्तों में π बड़ा होता है।'], right: ['It is the same for every circle: around ÷ across.', 'वह हर वृत्त के लिए समान है: परिधि ÷ व्यास।'] },
+      { wrong: ['Double the radius gives double the area.', 'त्रिज्या दोगुनी तो क्षेत्रफल दोगुना।'], right: ['The area becomes 4 times as large, because r is squared.', 'क्षेत्रफल 4 गुना होता है, क्योंकि r का वर्ग होता है।'] },
+    ],
+  },
+  'derivative-visualizer': {
+    open: ['A car travels 60 km in one hour. Was it always going at 60 km/h?', 'एक कार एक घंटे में 60 km चलती है। क्या वह हर समय 60 km/h पर थी?'],
+    mistakes: [
+      { wrong: ['The derivative is the height of the curve.', 'अवकलज वक्र की ऊँचाई है।'], right: ['It is the steepness of the curve at that point.', 'वह उस बिंदु पर वक्र की ढाल है।'] },
+      { wrong: ['h can be set to 0 straight away.', 'h को सीधे 0 रख सकते हैं।'], right: ['Then we divide by 0. We let h get closer and closer to 0 instead.', 'तब 0 से भाग देना पड़ता है। इसलिए h को 0 के और पास ले जाते हैं।'] },
+    ],
+  },
+  'geometry-transformations': {
+    open: ['Look at a rangoli or a floor pattern. Which shapes are moved, turned or mirrored?', 'रंगोली या फ़र्श का नमूना देखें। कौन सी आकृतियाँ खिसकी, घूमी या प्रतिबिंबित हैं?'],
+    mistakes: [
+      { wrong: ['Reflecting in the x-axis changes the x value.', 'x-अक्ष में प्रतिबिंब x का मान बदलता है।'], right: ['It changes the sign of y. The point goes to the other side of the x-axis.', 'वह y का चिह्न बदलता है। बिंदु x-अक्ष की दूसरी ओर जाता है।'] },
+      { wrong: ['A scale of 2 doubles the area.', 'मापक 2 क्षेत्रफल दोगुना करता है।'], right: ['It doubles the sides, so the area becomes 4 times as large.', 'वह भुजाएँ दोगुनी करता है, इसलिए क्षेत्रफल 4 गुना होता है।'] },
+    ],
+  },
+  'probability-lab': {
+    open: ['You toss a coin and get heads 5 times in a row. What comes next?', 'सिक्के पर लगातार 5 बार चित आता है। अगली बार क्या आएगा?'],
+    mistakes: [
+      { wrong: ['After many lefts, a right is "due".', 'कई बार बाएँ के बाद अब दाएँ की "बारी" है।'], right: ['Each peg is a new, separate chance. It has no memory.', 'हर खूँटी एक नया, अलग संयोग है। उसे पिछला याद नहीं रहता।'] },
+      { wrong: ['With p = 0.5, half the balls must land in the middle bin.', 'p = 0.5 पर आधी गेंदें बीच के बिन में ही गिरेंगी।'], right: ['Most land near the middle, but only about 27% land in bin 4 of 8 rows.', 'अधिकतर बीच के पास गिरती हैं, पर 8 पंक्तियों में बिन 4 में केवल लगभग 27%।'] },
+    ],
+  },
+  'data-distributions': {
+    open: ['Five friends have 10 each. Then a very rich person joins them. Is the average still fair?', 'पाँच मित्रों के पास 10-10 हैं। फिर एक बहुत अमीर व्यक्ति आता है। क्या औसत अब भी सही तस्वीर देता है?'],
+    mistakes: [
+      { wrong: ['The mean must be one of the values.', 'माध्य आँकड़ों में से ही कोई मान होता है।'], right: ['It is a balance point and can lie between values.', 'वह संतुलन बिंदु है और मानों के बीच हो सकता है।'] },
+      { wrong: ['The median is the average of the largest and the smallest.', 'माध्यिका सबसे बड़े और सबसे छोटे का औसत है।'], right: ['It is the middle value after sorting.', 'वह क्रम में लगाने के बाद बीच का मान है।'] },
+    ],
+  },
+  'optics-bench': {
+    open: ['Look at a page through a magnifying glass, then hold it far away. What changes?', 'आवर्धक काँच से पन्ना देखें, फिर काँच को दूर ले जाएँ। क्या बदलता है?'],
+    mistakes: [
+      { wrong: ['Half a lens gives half an image.', 'आधा लेंस आधा प्रतिबिंब बनाता है।'], right: ['The whole image is still there, only dimmer.', 'पूरा प्रतिबिंब बनता है, केवल धुंधला।'] },
+      { wrong: ['A virtual image can be caught on a screen.', 'आभासी प्रतिबिंब पर्दे पर लिया जा सकता है।'], right: ['The rays only seem to come from it, so nothing appears on a screen.', 'किरणें केवल वहाँ से आती लगती हैं, इसलिए पर्दे पर कुछ नहीं दिखता।'] },
+    ],
+  },
+  'energy-skate-park': {
+    open: ['A swing never goes higher than where you let it go. Why?', 'झूला छोड़ी गई ऊँचाई से अधिक ऊपर कभी नहीं जाता। क्यों?'],
+    mistakes: [
+      { wrong: ['Energy is lost for ever because of friction.', 'घर्षण से ऊर्जा हमेशा के लिए खो जाती है।'], right: ['It turns into heat. The total stays the same.', 'वह ऊष्मा में बदलती है। कुल ऊर्जा वही रहती है।'] },
+      { wrong: ['A heavier skater is faster at the bottom.', 'भारी स्केटर नीचे अधिक तेज़ होता है।'], right: ['The mass cancels, so the speed is the same.', 'द्रव्यमान कट जाता है, इसलिए चाल वही रहती है।'] },
+    ],
+  },
+  'collisions-lab': {
+    open: ['In carrom or pool, one piece hits another and nearly stops. Where did its motion go?', 'कैरम में स्ट्राइकर गोटी से टकराकर लगभग रुक जाता है। उसकी गति कहाँ गई?'],
+    mistakes: [
+      { wrong: ['Momentum is lost when things stick together.', 'चिपकने पर संवेग कम हो जाता है।'], right: ['The total momentum stays. Only kinetic energy is lost.', 'कुल संवेग वही रहता है। केवल गतिज ऊर्जा घटती है।'] },
+      { wrong: ['The bigger cart always pushes harder.', 'बड़ी गाड़ी हमेशा अधिक ज़ोर से धकेलती है।'], right: ['Both carts feel the same force. The lighter one changes speed more.', 'दोनों पर बराबर बल लगता है। हल्की गाड़ी की चाल अधिक बदलती है।'] },
+    ],
+  },
+  'pendulum-springs': {
+    open: ['Does a child on a swing move faster than an adult on the same swing?', 'क्या एक ही झूले पर बच्चा बड़े व्यक्ति से जल्दी झूलता है?'],
+    mistakes: [
+      { wrong: ['Heavier things swing more slowly.', 'भारी चीज़ें धीरे झूलती हैं।'], right: ["The mass does not change the pendulum's period, only the length does.", 'द्रव्यमान लोलक का आवर्तकाल नहीं बदलता, केवल लंबाई बदलती है।'] },
+      { wrong: ['A bigger push gives a longer period.', 'ज़ोर से धकेलने पर आवर्तकाल बढ़ता है।'], right: ['For small swings the period stays the same.', 'छोटे दोलनों में आवर्तकाल वही रहता है।'] },
+    ],
+  },
+  'sound-harmonics': {
+    open: ['Why does a guitar string sound higher when you press it near the middle?', 'गिटार के तार को बीच के पास दबाने पर स्वर ऊँचा क्यों होता है?'],
+    mistakes: [
+      { wrong: ['Plucking harder gives a higher note.', 'ज़ोर से छेड़ने पर स्वर ऊँचा होता है।'], right: ['It gives a louder note. The pitch stays the same.', 'स्वर तेज़ (प्रबल) होता है। ऊँचाई वही रहती है।'] },
+      { wrong: ['The nodes move along the string.', 'निस्पंद तार पर चलते हैं।'], right: ['They stay in place. Only the parts between them swing.', 'वे अपनी जगह रहते हैं। केवल बीच के भाग हिलते हैं।'] },
+    ],
+  },
+  'ph-scale': {
+    open: ['Turmeric stains turn red when you wash them with soap. Why?', 'हल्दी का दाग साबुन से धोने पर लाल हो जाता है। क्यों?'],
+    mistakes: [
+      { wrong: ['pH 4 is twice as acidic as pH 8.', 'pH 4, pH 8 से दोगुना अम्लीय है।'], right: ['Each step is 10 times. pH 4 has 10,000 times more H⁺ than pH 8.', 'हर कदम 10 गुना है। pH 4 में pH 8 से 10,000 गुना अधिक H⁺ हैं।'] },
+      { wrong: ['A base is not dangerous.', 'क्षार ख़तरनाक नहीं होता।'], right: ['Strong bases such as caustic soda burn the skin too.', 'कास्टिक सोडा जैसे प्रबल क्षार भी त्वचा जला देते हैं।'] },
+    ],
+  },
+  'balancing-equations': {
+    open: ['You have 10 slices of bread and 3 pieces of cheese. How many sandwiches can you make?', 'आपके पास ब्रेड की 10 स्लाइस और पनीर के 3 टुकड़े हैं। कितने सैंडविच बनेंगे?'],
+    mistakes: [
+      { wrong: ['You may change the small numbers.', 'नीचे की छोटी संख्याएँ बदल सकते हैं।'], right: ['That makes a different substance. Change only the big numbers in front.', 'उससे दूसरा पदार्थ बन जाता है। केवल आगे की संख्याएँ बदलें।'] },
+      { wrong: ['The number of molecules must be equal on both sides.', 'दोनों ओर अणुओं की संख्या बराबर होनी चाहिए।'], right: ['The number of atoms of each kind must be equal.', 'हर प्रकार के परमाणुओं की संख्या बराबर होनी चाहिए।'] },
+    ],
+  },
+  'atomic-explorer': {
+    open: ['If you cut a gold wire again and again, when do you stop having gold?', 'सोने के तार को बार-बार काटें, तो वह कब सोना नहीं रहेगा?'],
+    mistakes: [
+      { wrong: ['Electrons go round like planets on fixed tracks.', 'इलेक्ट्रॉन ग्रहों की तरह तय मार्ग पर घूमते हैं।'], right: ['The rings only show energy levels. Electrons have no exact path.', 'वलय केवल ऊर्जा स्तर दिखाते हैं। इलेक्ट्रॉन का निश्चित मार्ग नहीं होता।'] },
+      { wrong: ['More neutrons make a new element.', 'अधिक न्यूट्रॉन नया तत्व बनाते हैं।'], right: ['Only protons decide the element. Neutrons make isotopes.', 'तत्व केवल प्रोटॉन तय करते हैं। न्यूट्रॉन समस्थानिक बनाते हैं।'] },
+    ],
+  },
+  'periodic-trends': {
+    open: ['Which is bigger, an atom with 3 electrons or one with 9?', 'कौन बड़ा है, 3 इलेक्ट्रॉन वाला परमाणु या 9 वाला?'],
+    mistakes: [
+      { wrong: ['More electrons always make a bigger atom.', 'अधिक इलेक्ट्रॉन यानी हमेशा बड़ा परमाणु।'], right: ['In one period the stronger nucleus pulls the shell in.', 'एक ही आवर्त में अधिक प्रबल नाभिक कोश को भीतर खींचता है।'] },
+      { wrong: ['A heavier atom is always bigger.', 'भारी परमाणु हमेशा बड़ा होता है।'], right: ['Sodium is lighter than argon, but much larger.', 'सोडियम आर्गन से हल्का है, पर बहुत बड़ा है।'] },
+    ],
+  },
+  'gas-laws': {
+    open: ['Why does a bag of chips puff up on a mountain?', 'पहाड़ पर चिप्स का पैकेट क्यों फूल जाता है?'],
+    mistakes: [
+      { wrong: ['Double the °C gives double the volume.', '°C दोगुना तो आयतन दोगुना।'], right: ['Use kelvin: 20 °C to 40 °C is only 293 K to 313 K.', 'केल्विन लें: 20 °C से 40 °C केवल 293 K से 313 K है।'] },
+      { wrong: ['Gas particles get bigger when heated.', 'गर्म करने पर गैस के कण बड़े हो जाते हैं।'], right: ['They stay the same size but move faster and spread out.', 'उनका आकार वही रहता है, पर वे तेज़ चलते और फैलते हैं।'] },
+    ],
+  },
+  'titration-lab': {
+    open: ['How could you find out how sour a lemon really is?', 'नींबू वास्तव में कितना खट्टा है, यह कैसे पता करेंगे?'],
+    mistakes: [
+      { wrong: ['The pH rises evenly as base is added.', 'क्षार मिलाने पर pH एक समान बढ़ता है।'], right: ['It is slow, then it jumps, then it is slow again.', 'वह धीरे, फिर अचानक, फिर धीरे बदलता है।'] },
+      { wrong: ['The end point is always at pH 7.', 'अंतिम बिंदु हमेशा pH 7 पर होता है।'], right: ['Only for a strong acid with a strong base.', 'केवल प्रबल अम्ल और प्रबल क्षार के लिए।'] },
+    ],
+  },
+  'solutions-concentration': {
+    open: ['Two glasses of lemonade have the same sugar, but one is larger. Which tastes sweeter?', 'शरबत के दो गिलासों में चीनी बराबर है, पर एक बड़ा है। कौन अधिक मीठा है?'],
+    mistakes: [
+      { wrong: ['Adding water removes some of the solute.', 'जल मिलाने से विलेय कम हो जाता है।'], right: ['The moles stay the same. Only the volume grows.', 'मोल वही रहते हैं। केवल आयतन बढ़ता है।'] },
+      { wrong: ['The same mass means the same number of moles.', 'समान द्रव्यमान यानी समान मोल।'], right: ['It depends on the molar mass.', 'यह मोलर द्रव्यमान पर निर्भर है।'] },
+    ],
+  },
+  'electrolysis-water': {
+    open: ['Can we make fuel for a rocket from water?', 'क्या हम जल से रॉकेट का ईंधन बना सकते हैं?'],
+    mistakes: [
+      { wrong: ['Boiling and electrolysis both split water.', 'उबालना और विद्युत अपघटन दोनों जल को तोड़ते हैं।'], right: ['Boiling only makes steam, which is still H₂O.', 'उबालने से केवल भाप बनती है, जो H₂O ही है।'] },
+      { wrong: ['Any battery can split water.', 'कोई भी बैटरी जल को तोड़ सकती है।'], right: ['It needs more than about 1.23 V.', 'उसे लगभग 1.23 V से अधिक चाहिए।'] },
+    ],
+  },
+  'carbon-compounds': {
+    open: ['What do cooking gas, petrol and candles have in common?', 'रसोई गैस, पेट्रोल और मोमबत्ती में क्या समान है?'],
+    mistakes: [
+      { wrong: ['Carbon can have any number of bonds.', 'कार्बन के कितने भी आबंध हो सकते हैं।'], right: ['It always has 4 in these compounds. Count them.', 'इन यौगिकों में हमेशा 4 होते हैं। गिनकर देखें।'] },
+      { wrong: ['One formula means one substance.', 'एक सूत्र यानी एक ही पदार्थ।'], right: ['Butane has two structures with the same formula.', 'ब्यूटेन की एक ही सूत्र वाली दो संरचनाएँ हैं।'] },
+    ],
+  },
+  'mole-concept': {
+    open: ['Shopkeepers count eggs in dozens. How would you count grains of rice?', 'दुकानदार अंडे दर्जन में गिनते हैं। चावल के दाने कैसे गिनेंगे?'],
+    mistakes: [
+      { wrong: ['One mole of anything has the same mass.', 'किसी भी चीज़ के एक मोल का द्रव्यमान समान होता है।'], right: ['It has the same number of particles, not the same mass.', 'कणों की संख्या समान होती है, द्रव्यमान नहीं।'] },
+      { wrong: ['A mole is a very small amount.', 'मोल बहुत छोटी मात्रा है।'], right: ['It is a huge number, 6 × 10²³, of very small things.', 'यह बहुत छोटी चीज़ों की बहुत बड़ी संख्या है, 6 × 10²³।'] },
+    ],
+  },
+  'fourier-series': {
+    open: ['How can one speaker play drums, a flute and a voice at the same time?', 'एक ही स्पीकर ढोल, बाँसुरी और आवाज़ एक साथ कैसे बजाता है?'],
+    mistakes: [
+      { wrong: ['Adding enough terms removes the overshoot.', 'पर्याप्त पद जोड़ने से उछाल मिट जाता है।'], right: ['It gets thinner, but it stays about 9% high.', 'वह पतला होता जाता है, पर लगभग 9% ऊँचा रहता है।'] },
+      { wrong: ['A square wave needs all harmonics.', 'वर्ग तरंग को सभी हार्मोनिक चाहिए।'], right: ['It uses only the odd ones: 1, 3, 5 and so on.', 'वह केवल विषम लेती है: 1, 3, 5 और आगे।'] },
+    ],
+  },
+  'cell-explorer': {
+    open: ['If a cell were a factory, who would be the manager, the power station and the packing room?', 'यदि कोशिका एक कारखाना हो, तो प्रबंधक, बिजलीघर और पैकिंग कक्ष कौन होंगे?'],
+    mistakes: [
+      { wrong: ['Plant cells have chloroplasts instead of mitochondria.', 'पादप कोशिकाओं में सूत्रकणिका की जगह हरितलवक होते हैं।'], right: ['They have both, because they need energy at night too.', 'उनमें दोनों होते हैं, क्योंकि रात में भी ऊर्जा चाहिए।'] },
+      { wrong: ['The cell wall and the membrane are the same.', 'कोशिका भित्ति और झिल्ली एक ही हैं।'], right: ['The wall is stiff and outside. The membrane decides what passes.', 'भित्ति कड़ी और बाहर होती है। झिल्ली तय करती है कि क्या गुज़रे।'] },
+    ],
+  },
+  'solar-system': {
+    open: ['If you lived on Mars, how often would you have a birthday?', 'यदि आप मंगल पर रहते, तो जन्मदिन कितने समय बाद आता?'],
+    mistakes: [
+      { wrong: ['All planets move at the same speed.', 'सभी ग्रह एक ही चाल से चलते हैं।'], right: ['The closer ones move faster.', 'सूर्य के पास वाले अधिक तेज़ चलते हैं।'] },
+      { wrong: ['A year is 365 days on every planet.', 'हर ग्रह पर वर्ष 365 दिन का होता है।'], right: ['A year is one trip around the Sun, so each planet has its own.', 'वर्ष सूर्य का एक चक्कर है, इसलिए हर ग्रह का अपना वर्ष है।'] },
+    ],
+  },
+  'dna-genetics': {
+    open: ['Can two tall parents have a short child?', 'क्या दो लंबे माता-पिता की संतान छोटी हो सकती है?'],
+    mistakes: [
+      { wrong: ['Dominant means more common.', 'प्रभावी का अर्थ है अधिक आम।'], right: ['It only means that one copy is enough to show.', 'इसका अर्थ केवल यह है कि दिखने के लिए एक प्रति काफ़ी है।'] },
+      { wrong: ['A 3 : 1 ratio means exactly 1 of every 4 is short.', '3 : 1 का अर्थ है हर 4 में ठीक 1 बौना।'], right: ['It is a chance for each one, like tossing coins.', 'यह हर एक के लिए संभावना है, सिक्का उछालने जैसी।'] },
+    ],
+  },
+  'neural-network': {
+    open: ['How could a machine learn to tell spam from real messages?', 'मशीन स्पैम और असली संदेश में अंतर करना कैसे सीख सकती है?'],
+    mistakes: [
+      { wrong: ['One neuron can learn anything with enough training.', 'पर्याप्त प्रशिक्षण से एक न्यूरॉन सब सीख सकता है।'], right: ['It can only draw one straight line. XOR needs more.', 'वह केवल एक सीधी रेखा खींच सकता है। XOR को अधिक चाहिए।'] },
+      { wrong: ['The bias is an error.', 'बायस एक गलती है।'], right: ['It is a setting that slides the line.', 'वह रेखा को सरकाने वाली सेटिंग है।'] },
+    ],
+  },
+  'sorting-visualizer': {
+    open: ['How do you put a hand of playing cards in order?', 'आप हाथ के ताश के पत्तों को क्रम में कैसे लगाते हैं?'],
+    mistakes: [
+      { wrong: ['The method does not matter, the work is the same.', 'तरीका मायने नहीं रखता, काम उतना ही है।'], right: ['Watch the counters: they differ a lot.', 'गिनती देखें: उनमें बहुत अंतर है।'] },
+      { wrong: ['Twice as many items take twice the time.', 'दोगुनी चीज़ों में दोगुना समय लगता है।'], right: ['For these methods it is about 4 times as long.', 'इन तरीकों में लगभग 4 गुना समय लगता है।'] },
+    ],
+  },
+  'ac-circuits': {
+    open: ['How does a radio pick one station out of hundreds in the air?', 'रेडियो हवा में मौजूद सैकड़ों में से एक स्टेशन कैसे चुनता है?'],
+    mistakes: [
+      { wrong: ['X_L and X_C simply add up.', 'X_L और X_C सीधे जुड़ जाते हैं।'], right: ['They work against each other: Z² = R² + (X_L − X_C)².', 'वे एक-दूसरे के विरुद्ध काम करते हैं: Z² = R² + (X_L − X_C)²।'] },
+      { wrong: ['At resonance there is no resistance.', 'अनुनाद पर कोई प्रतिरोध नहीं रहता।'], right: ['R is still there. Only X_L and X_C cancel.', 'R बना रहता है। केवल X_L और X_C कटते हैं।'] },
+    ],
+  },
+  'rotational-motion': {
+    open: ['Why is a door handle far from the hinge?', 'दरवाज़े का हत्था कब्ज़े से दूर क्यों होता है?'],
+    mistakes: [
+      { wrong: ['Only the mass matters for turning.', 'घुमाने में केवल द्रव्यमान मायने रखता है।'], right: ['It also matters where the mass is. Far from the axis counts more.', 'यह भी मायने रखता है कि द्रव्यमान कहाँ है। अक्ष से दूर का असर अधिक है।'] },
+      { wrong: ['Torque is the same as force.', 'बल आघूर्ण और बल एक ही हैं।'], right: ['It is force times distance from the axis.', 'वह बल × अक्ष से दूरी है।'] },
+    ],
+  },
+  'molecular-viewer': {
+    open: ['Tie 4 balloons together at their ends. Which way do they point?', '4 गुब्बारों के सिरे एक साथ बाँधें। वे किन दिशाओं में जाते हैं?'],
+    mistakes: [
+      { wrong: ['Molecules are flat, as drawn on paper.', 'अणु काग़ज़ की तरह समतल होते हैं।'], right: ['Methane points in four directions in space. Turn it and see.', 'मीथेन अंतरिक्ष में चार दिशाओं में फैलता है। घुमाकर देखें।'] },
+      { wrong: ['Polar bonds always make a polar molecule.', 'ध्रुवीय आबंध हमेशा ध्रुवीय अणु बनाते हैं।'], right: ['In CO₂ the two pulls are opposite and cancel.', 'CO₂ में दोनों खिंचाव विपरीत हैं और कट जाते हैं।'] },
+    ],
+  },
+  'ecosystem': {
+    open: ['What would happen to a village if all the snakes disappeared?', 'यदि गाँव से सभी साँप गायब हो जाएँ तो क्या होगा?'],
+    mistakes: [
+      { wrong: ['Predators are bad for nature.', 'परभक्षी प्रकृति के लिए बुरे हैं।'], right: ['They keep the prey from eating all the plants.', 'वे शिकार को सारे पौधे खाने से रोकते हैं।'] },
+      { wrong: ['Both numbers go up and down together.', 'दोनों संख्याएँ एक साथ बढ़ती-घटती हैं।'], right: ['The predators follow later, after their food has increased.', 'परभक्षी बाद में बढ़ते हैं, जब उनका भोजन बढ़ चुका होता है।'] },
+    ],
+  },
+  'electromagnetic-induction': {
+    open: ['A bicycle lamp can shine without a battery. How?', 'साइकिल की बत्ती बिना बैटरी के जल सकती है। कैसे?'],
+    mistakes: [
+      { wrong: ['A strong magnet resting in the coil makes current.', 'कुंडली में रखा शक्तिशाली चुंबक धारा बनाता है।'], right: ['The flux must change. A magnet at rest gives nothing.', 'फ्लक्स बदलना चाहिए। स्थिर चुंबक से कुछ नहीं मिलता।'] },
+      { wrong: ['More turns make the magnet stronger.', 'अधिक फेरे चुंबक को शक्तिशाली बनाते हैं।'], right: ['The magnet is the same. Each turn adds its own EMF.', 'चुंबक वही है। हर फेरा अपना EMF जोड़ता है।'] },
+    ],
+  },
+  'half-life': {
+    open: ['Everyone tosses a coin, and heads sit down. How many are still standing after 3 rounds?', 'सब सिक्का उछालते हैं और चित वाले बैठ जाते हैं। 3 दौर बाद कितने खड़े रहेंगे?'],
+    mistakes: [
+      { wrong: ['After two half-lives everything is gone.', 'दो अर्ध-आयु के बाद सब समाप्त हो जाता है।'], right: ['Half of the half is left: a quarter.', 'आधे का आधा बचता है: एक चौथाई।'] },
+      { wrong: ['Each nucleus gets old before it decays.', 'क्षय से पहले हर नाभिक बूढ़ा होता है।'], right: ['A nucleus does not age. The chance is the same at every moment.', 'नाभिक बूढ़ा नहीं होता। हर क्षण संभावना समान रहती है।'] },
+    ],
+  },
+  'photosynthesis': {
+    open: ['Where does a tree get the material to grow so big?', 'पेड़ को इतना बड़ा होने के लिए सामग्री कहाँ से मिलती है?'],
+    mistakes: [
+      { wrong: ['Plants get their food from the soil.', 'पौधे भोजन मिट्टी से लेते हैं।'], right: ['They make sugar from CO₂ and water. Soil gives water and minerals.', 'वे CO₂ और जल से शर्करा बनाते हैं। मिट्टी जल और खनिज देती है।'] },
+      { wrong: ['Plants respire only at night.', 'पौधे केवल रात में श्वसन करते हैं।'], right: ['They respire all the time. By day photosynthesis hides it.', 'वे हर समय श्वसन करते हैं। दिन में प्रकाश संश्लेषण उसे छिपा देता है।'] },
+    ],
+  },
+  'photoelectric-effect': {
+    open: ['How does an automatic door or a solar panel notice light?', 'अपने आप खुलने वाला दरवाज़ा या सौर पैनल प्रकाश को कैसे पहचानता है?'],
+    mistakes: [
+      { wrong: ['Brighter light gives faster electrons.', 'तेज़ प्रकाश से तेज़ इलेक्ट्रॉन निकलते हैं।'], right: ['It gives more electrons. Only a higher frequency makes them faster.', 'उससे अधिक इलेक्ट्रॉन निकलते हैं। वे केवल अधिक आवृत्ति से तेज़ होते हैं।'] },
+      { wrong: ['Any light works if you wait long enough.', 'देर तक प्रतीक्षा करने पर कोई भी प्रकाश काम करता है।'], right: ['Below the threshold frequency no electron ever comes out.', 'देहली आवृत्ति से नीचे कभी कोई इलेक्ट्रॉन नहीं निकलता।'] },
+    ],
+  },
+  'chemical-equilibrium': {
+    open: ['People enter and leave a shop at the same rate. Does the number inside change?', 'दुकान में लोग जितनी तेज़ी से आते हैं, उतनी तेज़ी से जाते हैं। क्या भीतर की संख्या बदलती है?'],
+    mistakes: [
+      { wrong: ['At equilibrium the reaction has stopped.', 'साम्य पर अभिक्रिया रुक जाती है।'], right: ['Both directions go on at equal speed.', 'दोनों दिशाएँ समान चाल से चलती रहती हैं।'] },
+      { wrong: ['At equilibrium there are equal amounts of A and B.', 'साम्य पर A और B की मात्रा बराबर होती है।'], right: ['The rates are equal. The amounts depend on K.', 'दरें बराबर होती हैं। मात्राएँ K पर निर्भर हैं।'] },
+    ],
+  },
+  'osmosis': {
+    open: ['Raisins swell in water, but cucumbers with salt go soft. Why?', 'किशमिश पानी में फूलती है, पर नमक लगा खीरा नरम हो जाता है। क्यों?'],
+    mistakes: [
+      { wrong: ['The salt moves into the cell.', 'नमक कोशिका के भीतर जाता है।'], right: ['Mostly water moves. The membrane lets hardly any salt through.', 'अधिकतर जल चलता है। झिल्ली नमक को लगभग नहीं जाने देती।'] },
+      { wrong: ['In an isotonic solution water stops moving.', 'समपरासरी विलयन में जल चलना बंद कर देता है।'], right: ['It moves both ways equally, so nothing changes overall.', 'वह दोनों ओर बराबर चलता है, इसलिए कुल बदलाव नहीं होता।'] },
+    ],
+  },
+  'logic-gates': {
+    open: ['A lift moves only if the door is closed AND a button is pressed. What if just one is true?', 'लिफ़्ट तभी चलती है जब दरवाज़ा बंद हो और बटन दबे। यदि केवल एक बात सही हो तो?'],
+    mistakes: [
+      { wrong: ['OR means one or the other, but not both.', 'OR का अर्थ है एक या दूसरा, पर दोनों नहीं।'], right: ['That is XOR. OR also gives 1 when both are 1.', 'वह XOR है। OR दोनों 1 होने पर भी 1 देता है।'] },
+      { wrong: ['Binary 10 is ten.', 'द्विआधारी 10 का मान दस है।'], right: ['It is 2: one 2 and no 1.', 'वह 2 है: एक 2 और शून्य 1।'] },
+    ],
+  },
+  'normal-distribution': {
+    open: ['Measure the height of everyone in class. Which heights will be common and which rare?', 'कक्षा में सबकी लंबाई नापें। कौन सी लंबाइयाँ आम होंगी और कौन सी दुर्लभ?'],
+    mistakes: [
+      { wrong: ['A p-value of 0.05 means H₀ is 5% likely.', 'p-मान 0.05 का अर्थ है कि H₀ की संभावना 5% है।'], right: ['It is the chance of such a result if H₀ is true.', 'यह H₀ सत्य होने पर ऐसा परिणाम मिलने की संभावना है।'] },
+      { wrong: ['A larger σ makes the curve taller.', 'बड़ा σ वक्र को ऊँचा करता है।'], right: ['It makes the curve wider and lower. The area stays 1.', 'वह वक्र को चौड़ा और नीचा करता है। क्षेत्रफल 1 ही रहता है।'] },
+    ],
+  },
+  'vectors-matrices': {
+    open: ['How does a computer game turn and stretch a picture?', 'कंप्यूटर गेम चित्र को कैसे घुमाता और खींचता है?'],
+    mistakes: [
+      { wrong: ['The rows show where the unit vectors go.', 'पंक्तियाँ बताती हैं कि इकाई सदिश कहाँ जाते हैं।'], right: ['The columns do. (1, 0) goes to the first column.', 'यह स्तंभ बताते हैं। (1, 0) पहले स्तंभ पर जाता है।'] },
+      { wrong: ['A determinant of 0 means that nothing happens.', 'सारणिक 0 का अर्थ है कि कुछ नहीं होता।'], right: ['It means that the shape is squashed flat.', 'इसका अर्थ है कि आकृति चपटी हो जाती है।'] },
+    ],
+  },
+  'number-line': {
+    open: ['You are on step 8 of the stairs and climb 3 more. On which step are you?', 'आप सीढ़ी के 8वें पायदान पर हैं और 3 और चढ़ते हैं। अब किस पर हैं?'],
+    mistakes: [
+      { wrong: ['Counting starts on the number you stand on.', 'जहाँ खड़े हैं, वहीं से 1 गिनना शुरू करते हैं।'], right: ['Start counting with the first jump, not with the place you are.', 'पहली छलाँग से गिनें, अपनी जगह से नहीं।'] },
+      { wrong: ['Taking away can also go right.', 'घटाने में भी दाईं ओर जा सकते हैं।'], right: ['Adding goes right and taking away goes left.', 'जोड़ना दाईं ओर और घटाना बाईं ओर ले जाता है।'] },
+    ],
+  },
+  'place-value': {
+    open: ['You have 3 notes of 100, 4 notes of 10 and 5 coins of 1. How much is that?', 'आपके पास 100 के 3 नोट, 10 के 4 नोट और 1 के 5 सिक्के हैं। कुल कितना हुआ?'],
+    mistakes: [
+      { wrong: ['305 and 35 are the same.', '305 और 35 एक ही हैं।'], right: ['The 0 holds the tens place. 305 has 3 hundreds.', '0 दहाई की जगह रखता है। 305 में 3 सैकड़े हैं।'] },
+      { wrong: ['The number with the bigger last digit is larger.', 'जिसका अंतिम अंक बड़ा, वह संख्या बड़ी।'], right: ['Compare hundreds first, then tens, then ones.', 'पहले सैकड़े, फिर दहाई, फिर इकाई की तुलना करें।'] },
+    ],
+  },
+  'plate-tectonics': {
+    open: ['On a map, South America and Africa fit together like a puzzle. Why?', 'नक्शे पर दक्षिण अमेरिका और अफ़्रीका पहेली के टुकड़ों जैसे जुड़ते हैं। क्यों?'],
+    mistakes: [
+      { wrong: ['The continents float on water.', 'महाद्वीप पानी पर तैरते हैं।'], right: ['The plates are solid rock and move over hot, slowly flowing mantle.', 'प्लेटें ठोस चट्टान हैं और गर्म, धीरे बहते मैंटल पर चलती हैं।'] },
+      { wrong: ['Earthquakes can happen equally anywhere.', 'भूकंप हर जगह बराबर आते हैं।'], right: ['Most happen along the edges of the plates.', 'अधिकतर प्लेटों के किनारों पर आते हैं।'] },
+    ],
+  },
+  'shapes': {
+    open: ['Look around the room. Which shapes can you find?', 'कमरे में चारों ओर देखें। कौन सी आकृतियाँ दिखती हैं?'],
+    mistakes: [
+      { wrong: ['A turned square is not a square any more.', 'घुमाया हुआ वर्ग अब वर्ग नहीं रहता।'], right: ['Turning does not change the sides or corners.', 'घुमाने से भुजाएँ और कोने नहीं बदलते।'] },
+      { wrong: ['A bigger shape has more corners.', 'बड़ी आकृति में अधिक कोने होते हैं।'], right: ['Only the size changes. Count again to check.', 'केवल आकार बदलता है। फिर से गिनकर देखें।'] },
+    ],
+  },
+}

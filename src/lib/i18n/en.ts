@@ -155,7 +155,7 @@ export const en: Record<string, string> = {
     'home.footer': 'Runs fully in your browser · No accounts · No tracking',
     'home.teacherMaterials': 'Teacher materials',
     'teachers.title': 'Teacher materials',
-    'teachers.lede': 'A worksheet for every simulation: learning goals, a guided activity and 10 questions. Print a copy for your students and one with the answers for yourself.',
+    'teachers.lede': 'A worksheet for every simulation: learning goals, a guided activity and 10 questions. Print a copy for your students, one with the answers, or a 40-minute lesson plan.',
     'ws.objectives': 'Learning objectives',
     'ws.activity': 'Guided activity',
     'ws.questions': 'Practice questions',

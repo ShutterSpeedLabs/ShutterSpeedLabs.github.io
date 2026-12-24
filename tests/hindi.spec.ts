@@ -63,11 +63,15 @@ test.describe('Hindi mode', () => {
     })
   }
 
-  for (const path of ['/', '/browse/', '/class/8/', '/subject/physics/', '/topic/algebra/', '/teachers/', '/teachers/#circuit-builder', '/teachers/test/', '/teachers/test/#s=circuit-builder&n=5', '/teachers/homework/', '/homework/#s=circuit-builder&do=gpc', '/progress/']) {
+  for (const path of ['/', '/browse/', '/class/8/', '/subject/physics/', '/topic/algebra/', '/teachers/', '/teachers/#circuit-builder', '/teachers/test/', '/teachers/test/#s=circuit-builder&n=5', '/teachers/homework/', '/homework/#s=circuit-builder&do=gpc', '/progress/', '/learn/#india/10', '/learn/#india/12', '/teachers/#optics-bench/plan']) {
     test(`page ${path} is in Hindi`, async ({ page }) => {
       await page.goto(path.replace(/(#.*)?$/, '?lang=hi$1'))
       await expect(page.locator('main')).toBeVisible()
-      const texts = await page.evaluate(() => [document.body.innerText, document.title])
+      const texts = await page.evaluate(() => {
+        // American and British courses keep their official names.
+        for (const table of document.querySelectorAll('.ws table')) table.remove()
+        return [document.body.innerText, document.title]
+      })
       // Addresses are printed on worksheets.
       expect(englishWords(texts.map((text) => text.replace(/\S+\/\S*/g, '')))).toEqual([])
     })

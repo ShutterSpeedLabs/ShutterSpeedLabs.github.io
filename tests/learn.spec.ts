@@ -175,3 +175,35 @@ test('damaged saved progress does not break the pages', async ({ page }) => {
   await page.goto('/progress/')
   await expect(page.locator('.total')).toContainText('0')
 })
+
+test('every simulation is on a learning path in all three curricula', async ({ page }) => {
+  await page.goto('/learn/')
+  for (const country of ['india', 'us', 'uk']) {
+    await page.selectOption('#country', country)
+    const onPath = await page.evaluate(() => {
+      const stage = document.querySelector<HTMLSelectElement>('#stage')!
+      return [...stage.options].map(({ value }) => value).flatMap((value) => {
+        stage.value = value
+        stage.dispatchEvent(new Event('change'))
+        return [...document.querySelectorAll('.path a')].map((link) => link.getAttribute('href'))
+      })
+    })
+    expect(sims.filter(({ href }) => !onPath.includes(href)).map(({ id }) => id), country).toEqual([])
+  }
+})
+
+test('My class shows the next step and remembers the class', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('k12.progress', '{"coordinate-plane":{"guide":true,"quiz":5,"challenge":true}}'))
+  await page.goto('/learn/')
+  await page.selectOption('#country', 'india')
+  await page.selectOption('#stage', '10')
+  const maths = page.locator('.path').first()
+  await expect(maths.locator('li').first()).toContainText('Coordinate Plane')
+  await expect(maths.locator('[aria-current=step]')).toContainText('Circle & Pi')
+  await page.goto('/')
+  await page.goto('/learn/')
+  await expect(page.locator('#stage')).toHaveValue('10')
+  await page.selectOption('#country', 'uk')
+  await expect(page.locator('#stage')).toHaveValue('KS1')
+  await expect(page.locator('.path li').first()).toContainText('Geometry')
+})

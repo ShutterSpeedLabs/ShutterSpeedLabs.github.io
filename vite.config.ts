@@ -26,6 +26,7 @@ export default defineConfig({
         browse: page('./browse/index.html'),
         progress: page('./progress/index.html'),
         homework: page('./homework/index.html'),
+        learn: page('./learn/index.html'),
         'set-homework': page('./teachers/homework/index.html'),
         'test-paper': page('./teachers/test/index.html'),
         ...simInputs,

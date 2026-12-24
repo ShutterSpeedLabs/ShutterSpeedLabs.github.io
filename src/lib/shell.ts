@@ -3,6 +3,7 @@ import { currentHomework, homeworkHash, isDone, recordHomework, taskLabel } from
 import { esc } from './html'
 import { getLocale, L, t } from './i18n'
 import { CHALLENGE_PASS, record, starCount, starsHtml, type SimProgress } from './progress'
+import { maskValues } from './mask'
 import { renderLatex } from './render'
 import { onThemeChange, themeContext } from './theme'
 
@@ -204,6 +205,8 @@ export class SimShell {
   private readonly simId: string | null
   /** The visitor has done something since the challenge target appeared, so a good score is their own. */
   private tried = false
+  /** Set while a teacher hides the results. */
+  private masked = false
 
   constructor(options: ShellOptions) {
     this.options = options
@@ -279,6 +282,11 @@ export class SimShell {
     this.canvas = app.querySelector<HTMLCanvasElement>('canvas')!
     const context = options.customRender ? null : this.canvas.getContext('2d')
     this.ctx = context && themeContext(context)
+    if (this.ctx) {
+      const { ctx } = this
+      const fillText = ctx.fillText
+      ctx.fillText = (text, ...rest) => fillText.call(ctx, this.masked ? maskValues(String(text), Object.values(this.values).map(Number)) : text, ...rest)
+    }
     this.equationEl = app.querySelector<HTMLDivElement>('.equation')!
     this.scoreEl = app.querySelector<HTMLDivElement>('.score')!
     this.scoreFill = app.querySelector<HTMLDivElement>('.score-fill')!
@@ -518,6 +526,8 @@ export class SimShell {
       root.toggleAttribute('data-projector', on)
       button.setAttribute('aria-pressed', String(on))
       label.textContent = on ? L('Exit fullscreen', 'पूर्ण स्क्रीन से बाहर') : L('Fullscreen', 'पूर्ण स्क्रीन')
+      if (on) void this.addBoard()
+      else this.hideValues(false)
     }
     set(false)
     button.addEventListener('click', () => {
@@ -532,6 +542,20 @@ export class SimShell {
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !document.fullscreenElement) set(false)
     })
+  }
+
+  private async addBoard(): Promise<void> {
+    const { addBoard } = await import('./board')
+    const toolbar = document.querySelector<HTMLElement>('.sim-tools')!
+    if (!toolbar.querySelector('.board')) {
+      addBoard(this.stage, toolbar, { hideValues: (hide) => this.hideValues(hide) })
+    } else if (toolbar.querySelector('[data-tool=hide][aria-pressed=true]')) this.hideValues(true)
+  }
+
+  private hideValues(hide: boolean): void {
+    this.masked = hide
+    document.documentElement.toggleAttribute('data-values-hidden', hide)
+    this.requestDraw()
   }
 
   private bindDrag(): void {

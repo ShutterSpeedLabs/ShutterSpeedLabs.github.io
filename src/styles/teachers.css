@@ -64,6 +64,18 @@
 .ws li::marker { font-weight: 700; }
 .line { display: block; height: 29px; border-bottom: 1px solid #a9b4c2; }
 .answer { margin: 2px 0 0; padding-left: 10px; border-left: 3px solid #15803d; color: #14532d; }
+/* Lesson plan: minutes on the left, what to do on the right */
+.plan-part { display: grid; grid-template-columns: 74px 1fr; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #d3dce9; }
+.plan-part h2 { margin: 0 0 4px; padding: 0; border: 0; }
+.plan-part p { margin: 0 0 6px; }
+.minutes { font-size: 19px; font-weight: 700; color: #0b6f9e; line-height: 1.1; }
+.minutes small { display: block; font-size: 12px; font-weight: 400; color: #4f5f77; }
+.plan-part .big { font-size: 1.08em; font-weight: 600; }
+.plan-part .answer { margin: 1px 0 4px; }
+.ws .plain { padding: 0; list-style: none; }
+.ws .plain li { padding: 0; }
+.mistake { color: #b3261e; }
+.ws .need { margin: 10px 0 0; }
 /* Small children need bigger letters and more room to write */
 .young { font-size: 19px; }
 .young .line { height: 40px; }
@@ -99,6 +111,18 @@
   .with-answers table { font-size: 9pt; }
   .with-answers th, .with-answers td { padding-block: 0.6mm; }
   .with-answers .ws-picture { width: 38mm; }
+  /* A lesson plan fits on one page. */
+  .plan { font-size: 9.3pt; line-height: 1.3; }
+  .plan h1 { font-size: 16pt; }
+  .plan h2 { font-size: 11pt; margin-top: 2mm; border-bottom-width: 1px; }
+  .plan .ws-key { margin-top: 1mm; }
+  .plan .ws-picture { width: 30mm; }
+  .plan li { margin-bottom: 0.5mm; }
+  .plan .need { margin-top: 1.5mm; }
+  .plan-part { grid-template-columns: 17mm 1fr; gap: 0; margin-top: 1.6mm; padding-top: 1.6mm; break-inside: avoid; }
+  .plan .plan-part h2 { margin: 0 0 0.5mm; }
+  .plan-part p { margin-bottom: 0.8mm; }
+  .plan-part .answer { margin: 0 0 0.6mm; }
   .young { font-size: 14pt; }
   .young .line { height: 11mm; }
 }
