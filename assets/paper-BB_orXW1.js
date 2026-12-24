@@ -1,0 +1,1 @@
+import{t as e}from"./i18n-CpPTeIMc.js";var t=e=>e.length<15?1:e.length<60?2:3,n=e=>`<span class="line"></span>`.repeat(e),r=()=>`<p class="ws-who"><span>${e(`Name`,`नाम`)}</span><span>${e(`Class`,`कक्षा`)}</span><span>${e(`Date`,`दिनांक`)}</span></p>`;export{n,r,t};
