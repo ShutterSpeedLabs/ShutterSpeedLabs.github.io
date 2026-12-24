@@ -1,6 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { createPlot, drawAxes } from '../../lib/draw'
+import { createPlot, drawAxes, type Plot } from '../../lib/draw'
 import { t, L } from '../../lib/i18n'
 
 type Reflect = 'none' | 'x' | 'y' | 'diag'
@@ -22,6 +22,8 @@ const SHAPE: [number, number][] = [
 const state: Params = { dx: 0, dy: 0, angle: 0, scale: 1, reflect: 'none' }
 let challenge = false
 let target: [number, number][] | null = null
+let view: Plot | null = null
+let start: { x: number; y: number; dx: number; dy: number } | null = null
 
 function applyTo(point: [number, number], p: Params): [number, number] {
   let [x, y] = point
@@ -49,6 +51,7 @@ const image = () => SHAPE.map((pt) => applyTo(pt, state))
 function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.clearRect(0, 0, w, h)
   const plot = createPlot(w, h, -8, 8, -8, 8, 28)
+  view = plot
   drawAxes(ctx, plot, 1)
 
   const poly = (pts: [number, number][], stroke: string, fill: string | null, dash: number[] = []) => {
@@ -132,6 +135,27 @@ const shell = new SimShell({
     else if (id === 'scale') state.scale = Number(value)
     else if (id === 'reflect') state.reflect = value as Reflect
     update()
+  },
+  dragHint: L('Drag the blue shape', 'नीली आकृति को खींचें'),
+  grab: (px, py) => {
+    if (!view) return null
+    const [x, y] = [view.fromX(px), view.fromY(py)]
+    // Inside the triangle, the point is on the same side of all three edges.
+    const sides = image().map(([ax, ay], i, pts) => {
+      const [bx, by] = pts[(i + 1) % 3]
+      return Math.sign((bx - ax) * (y - ay) - (by - ay) * (x - ax))
+    })
+    return Math.abs(sides[0] + sides[1] + sides[2]) === 3 ? 'shape' : null
+  },
+  drag: (_handle, px, py) => {
+    if (!view) return
+    const [x, y] = [view.fromX(px), view.fromY(py)]
+    start ??= { x, y, dx: state.dx, dy: state.dy }
+    shell.input('dx', start.dx + x - start.x)
+    shell.input('dy', start.dy + y - start.y)
+  },
+  drop: () => {
+    start = null
   },
   onButton: (id) => {
     if (id === 'challenge') {

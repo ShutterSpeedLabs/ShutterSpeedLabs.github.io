@@ -1,169 +1,133 @@
 import '../styles/global.css'
 import '../styles/browse.css'
-import { descriptionsHi, sims, type SimMeta } from '../lib/registry'
-import { getLocale, L, t } from '../lib/i18n'
+import { card, CLASSES, classLabel, simCount, simDescription, simTitle, siteFooter, SUBJECTS, subjectLabel, suitsClass, thumbnail, TOPICS } from '../lib/cards'
+import { bindHeader, headerHtml } from '../lib/header'
+import { L, t } from '../lib/i18n'
+import { sims, type SimMeta } from '../lib/registry'
+
+const FEATURED = ['wave-interference', 'solar-system', 'cell-explorer', 'unit-circle']
 
 const app = document.querySelector<HTMLDivElement>('#app')!
-
-type SubjectFilter = SimMeta['subject'] | 'all'
-
-const state = { query: '', subject: 'all' as SubjectFilter, cls: 0, topic: 'all' }
-
-const classRange = (sim: SimMeta): [number, number] => {
-  const parse = (v: string) => (v.trim() === 'K' ? 0 : Number(v))
-  const [a, b] = sim.grades.split('–').map(parse)
-  return [a, b ?? a]
-}
-
-const subjectLabel = (subject: SimMeta['subject']) =>
-  subject === 'math'
-    ? t('home.math')
-    : subject === 'physics'
-      ? t('home.physics')
-      : subject === 'chemistry'
-        ? t('home.chemistry')
-        : subject === 'biology'
-          ? t('home.biology')
-          : t('home.computerScience')
-
-const thumbSymbol = (subject: SimMeta['subject']) =>
-  subject === 'math' ? '∫' : subject === 'physics' ? '⚛' : subject === 'chemistry' ? 'pH' : subject === 'biology' ? '🧬' : '{}'
-
-const topics = [...new Set(sims.map((s) => s.topic))]
-
-function matches(sim: SimMeta): boolean {
-  if (state.subject !== 'all' && sim.subject !== state.subject) return false
-  if (state.topic !== 'all' && sim.topic !== state.topic) return false
-  if (state.cls) {
-    const [a, b] = classRange(sim)
-    if (state.cls < a || state.cls > b) return false
-  }
-  if (state.query) {
-    const haystack = [
-      sim.title,
-      t(`title.${sim.id}`),
-      sim.description,
-      descriptionsHi[sim.id] ?? '',
-      subjectLabel(sim.subject),
-      t(`topic.${sim.topic}`),
-      sim.grades,
-    ]
-      .join(' ')
-      .toLowerCase()
-    if (!haystack.includes(state.query)) return false
-  }
-  return true
-}
-
-function card(sim: SimMeta): string {
-  const description = getLocale() === 'hi' ? (descriptionsHi[sim.id] ?? sim.description) : sim.description
-  return `
-    <a class="card" href="${sim.href}">
-      <div class="card-thumb ${sim.subject}" aria-hidden="true">${thumbSymbol(sim.subject)}</div>
-      <div class="card-body">
-        <div class="chips">
-          <span class="chip">${subjectLabel(sim.subject)}</span>
-          <span class="chip ghost">${t('home.grades')} ${sim.grades}</span>
-          <span class="chip ghost">${t(`topic.${sim.topic}`)}</span>
-        </div>
-        <h2>${t(`title.${sim.id}`)}</h2>
-        <p>${description}</p>
-      </div>
-    </a>`
-}
+const featured = FEATURED.map((id) => sims.find((sim) => sim.id === id)!)
 
 app.innerHTML = `
-  <header class="site-header">
-    <a class="brand" href="/">
-      <img class="brand-owl" src="/owl.svg" alt="" width="30" height="30" />
-      <span>Kautuhal</span>
-    </a>
-    <nav class="top-nav" aria-label="Browse">
-      <a href="/browse/">${t('browse.title')}</a>
-      <a href="/teachers/">${t('home.teacherMaterials')}</a>
-    </nav>
-  </header>
+  ${headerHtml('home')}
   <main class="home">
-    <section class="hero">
-      <p class="eyebrow">${t('home.eyebrow')}</p>
-      <h1>${t('home.title')}</h1>
-      <p class="tagline">${t('home.tagline')}</p>
-      <p class="lede">${t('home.lede')}</p>
+    <section class="hero home-hero">
+      <div>
+        <p class="eyebrow">${t('home.eyebrow')}</p>
+        <h1>${t('home.title')}</h1>
+        <p class="lede">${t('home.lede')}</p>
+        <ul class="facts">
+          <li><strong>${sims.length}</strong> ${L('simulations', 'सिमुलेशन')}</li>
+          <li><strong>${SUBJECTS.length}</strong> ${L('subjects', 'विषय')}</li>
+          <li>${L('English and Hindi', 'अंग्रेज़ी और हिंदी')}</li>
+          <li>${L('Free, no login', 'मुफ़्त, बिना लॉगिन')}</li>
+        </ul>
+      </div>
+      <div class="showcase">
+        ${featured
+          .map((sim) => `<a href="${sim.href}" class="${sim.subject}">${thumbnail(sim, false)}<span>${simTitle(sim)}</span></a>`)
+          .join('')}
+      </div>
     </section>
-    <div class="filters">
+    <section class="filters" aria-label="${L('Find a simulation', 'सिमुलेशन खोजें')}">
       <input class="search" id="sim-search" type="search" placeholder="${t('home.searchPlaceholder')}" aria-label="${t('home.searchPlaceholder')}" />
-      <button type="button" class="filter-chip active" data-subject="all">${t('home.allSubjects')}</button>
-      <button type="button" class="filter-chip" data-subject="math">${t('home.math')}</button>
-      <button type="button" class="filter-chip" data-subject="physics">${t('home.physics')}</button>
-      <button type="button" class="filter-chip" data-subject="chemistry">${t('home.chemistry')}</button>
-      <button type="button" class="filter-chip" data-subject="biology">${t('home.biology')}</button>
-      <button type="button" class="filter-chip" data-subject="computer-science">${t('home.computerScience')}</button>
       <select id="class-filter" aria-label="${t('home.allClasses')}">
-        <option value="0">${t('home.allClasses')}</option>
-        ${Array.from({ length: 12 }, (_, i) => {
-          const n = i + 1
-          return `<option value="${n}">${L(`Class ${n}`, `कक्षा ${n}`)}</option>`
-        }).join('')}
+        <option value="">${t('home.allClasses')}</option>
+        ${CLASSES.map((n) => `<option value="${n}">${classLabel(n)}</option>`).join('')}
       </select>
       <select id="topic-filter" aria-label="${t('home.allTopics')}">
-        <option value="all">${t('home.allTopics')}</option>
-        ${topics.map((topic) => `<option value="${topic}">${t(`topic.${topic}`)}</option>`).join('')}
+        <option value="">${t('home.allTopics')}</option>
+        ${TOPICS.map((topic) => `<option value="${topic}">${t(`topic.${topic}`)}</option>`).join('')}
       </select>
-    </div>
-    <p class="results-count" id="results-count"></p>
+      <div class="subjects">
+        ${['', ...SUBJECTS]
+          .map((subject) => {
+            const label = subject ? subjectLabel(subject as SimMeta['subject']) : t('home.allSubjects')
+            return `<button type="button" class="filter-chip ${subject}" data-subject="${subject}">${label} <span></span></button>`
+          })
+          .join('')}
+      </div>
+    </section>
+    <p class="results-count">
+      <span id="results-count" role="status"></span>
+      <button type="button" id="clear-filters">${L('Clear filters', 'फ़िल्टर हटाएँ')}</button>
+    </p>
     <section class="cards" id="cards-grid" aria-label="${t('home.simulations')}"></section>
+    <p class="empty-state" hidden>${t('home.noResults')}</p>
   </main>
-  <footer class="site-footer">${t('home.tagline')} · ${t('home.footer')} · <a href="/teachers/">${t('home.teacherMaterials')}</a></footer>
+  ${siteFooter()}
 `
+bindHeader()
 
-const grid = document.querySelector<HTMLElement>('#cards-grid')!
-const countEl = document.querySelector<HTMLElement>('#results-count')!
+const search = document.querySelector<HTMLInputElement>('#sim-search')!
+const classFilter = document.querySelector<HTMLSelectElement>('#class-filter')!
+const topicFilter = document.querySelector<HTMLSelectElement>('#topic-filter')!
+const subjectChips = [...document.querySelectorAll<HTMLButtonElement>('.filter-chip')]
+let subject = ''
+
+// Filters live in the address, so a filtered list can be bookmarked or shared.
+const params = new URLSearchParams(location.search)
+search.value = params.get('q') ?? ''
+classFilter.value = params.get('class') ?? ''
+topicFilter.value = params.get('topic') ?? ''
+if (subjectChips.some((chip) => chip.dataset.subject === params.get('subject'))) subject = params.get('subject')!
+// An unknown value leaves a dropdown blank; show everything instead.
+for (const filter of [classFilter, topicFilter]) if (filter.selectedIndex < 0) filter.value = ''
+
+const searchText = new Map(
+  sims.map((sim) => [
+    sim.id,
+    [sim.title, simTitle(sim), sim.description, simDescription(sim), subjectLabel(sim.subject), t(`topic.${sim.topic}`)]
+      .join(' ')
+      .toLowerCase(),
+  ]),
+)
 
 function render(): void {
-  document.querySelector('.empty-state')?.remove()
-  const filtered = sims.filter(matches)
-  countEl.textContent = `${filtered.length} ${L('simulations', 'सिमुलेशन')}`
-  grid.innerHTML =
-    filtered.map(card).join('') +
-    `
-      <div class="card card-soon">
-        <div class="card-thumb soon" aria-hidden="true">＋</div>
-        <div class="card-body">
-          <div class="chips"><span class="chip ghost">${t('home.comingSoon')}</span></div>
-          <h2>${t('home.more')}</h2>
-          <p>${t('home.moreText')}</p>
-        </div>
-      </div>`
-  if (!filtered.length) {
-    const empty = document.createElement('p')
-    empty.className = 'empty-state'
-    empty.textContent = t('home.noResults')
-    grid.after(empty)
+  const words = search.value.trim().toLowerCase().split(/\s+/)
+  // Everything except the subject, so each subject button can say how many it would show.
+  const matching = sims.filter(
+    (sim) =>
+      (!topicFilter.value || sim.topic === topicFilter.value) &&
+      (!classFilter.value || suitsClass(sim, Number(classFilter.value))) &&
+      words.every((word) => searchText.get(sim.id)!.includes(word)),
+  )
+  const shown = matching.filter((sim) => !subject || sim.subject === subject)
+
+  for (const chip of subjectChips) {
+    const own = chip.dataset.subject!
+    chip.setAttribute('aria-pressed', String(own === subject))
+    chip.querySelector('span')!.textContent = String(own ? matching.filter((sim) => sim.subject === own).length : matching.length)
   }
+  document.querySelector('#results-count')!.textContent = simCount(shown.length)
+  document.querySelector('#cards-grid')!.innerHTML = shown.map(card).join('')
+  document.querySelector<HTMLElement>('.empty-state')!.hidden = shown.length > 0
+
+  const url = new URL(location.href)
+  const filters = { q: search.value.trim(), subject, class: classFilter.value, topic: topicFilter.value }
+  for (const [key, value] of Object.entries(filters)) {
+    if (value) url.searchParams.set(key, value)
+    else url.searchParams.delete(key)
+  }
+  document.querySelector<HTMLElement>('#clear-filters')!.hidden = !Object.values(filters).some(Boolean)
+  history.replaceState(null, '', url)
 }
 
-document.querySelector<HTMLInputElement>('#sim-search')!.addEventListener('input', (e) => {
-  state.query = (e.target as HTMLInputElement).value.trim().toLowerCase()
-  render()
-})
-
-document.querySelector<HTMLSelectElement>('#class-filter')!.addEventListener('change', (e) => {
-  state.cls = Number((e.target as HTMLSelectElement).value)
-  render()
-})
-
-document.querySelector<HTMLSelectElement>('#topic-filter')!.addEventListener('change', (e) => {
-  state.topic = (e.target as HTMLSelectElement).value
-  render()
-})
-
-for (const chip of document.querySelectorAll<HTMLButtonElement>('.filter-chip')) {
+search.addEventListener('input', render)
+classFilter.addEventListener('change', render)
+topicFilter.addEventListener('change', render)
+for (const chip of subjectChips) {
   chip.addEventListener('click', () => {
-    document.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'))
-    chip.classList.add('active')
-    state.subject = chip.dataset.subject as SubjectFilter
+    subject = chip.dataset.subject!
     render()
   })
 }
+document.querySelector('#clear-filters')!.addEventListener('click', () => {
+  search.value = classFilter.value = topicFilter.value = subject = ''
+  render()
+  search.focus()
+})
 
 render()

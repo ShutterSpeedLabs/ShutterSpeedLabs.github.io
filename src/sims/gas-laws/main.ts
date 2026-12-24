@@ -1,5 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
+import { readouts } from '../../lib/draw'
 import { L, t } from '../../lib/i18n'
 
 const R = 8.314
@@ -55,15 +56,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ['n', `${state.amount} mol`],
     ['V = nRT/P', `${v.toFixed(1)} L`],
   ]
-  rows.forEach(([label, value], i) => {
-    const y = h * 0.3 + i * 34
-    ctx.fillStyle = 'rgba(160, 190, 230, 0.75)'
-    ctx.font = '600 12px system-ui, sans-serif'
-    ctx.fillText(label, bx, y)
-    ctx.fillStyle = 'rgba(232, 238, 247, 0.92)'
-    ctx.font = '700 15px system-ui, sans-serif'
-    ctx.fillText(value, bx + 110, y)
-  })
+  readouts(ctx, rows, bx, h * 0.3, 36, Math.min(110, w * 0.13), w)
 
   if (challenge && target !== null) {
     ctx.fillStyle = 'rgba(247, 178, 103, 0.14)'

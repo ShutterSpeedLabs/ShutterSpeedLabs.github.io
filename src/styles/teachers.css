@@ -10,9 +10,10 @@
   font-size: 12px; color: var(--muted); border: 1px solid var(--line);
   border-radius: 99px; padding: 4px 10px;
 }
-.toc a:hover { color: var(--accent); border-color: #35507a; }
+.toc a:hover { color: var(--accent); border-color: var(--line-strong); }
 .ws {
-  background: linear-gradient(180deg, var(--bg-card), #0f1621);
+  scroll-margin-top: 76px;
+  background: linear-gradient(180deg, var(--bg-card), var(--bg-card-2));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 22px 24px;

@@ -9,7 +9,8 @@ export interface Point {
 export interface Frame {
   width: number
   height: number
-  texts: (Point & { text: string })[]
+  /** `overflow` is how far a text runs past the edge of the canvas, in screen pixels. */
+  texts: (Point & { text: string; overflow: number })[]
   strokes: { color: string; points: Point[] }[]
   rects: (Point & { w: number; h: number; color: string })[]
   arcs: (Point & { r: number; start: number; end: number })[]
@@ -55,7 +56,11 @@ function recordCanvas(): void {
     return (stroke as () => void).call(this)
   }
   proto.fillText = function (text, x, y) {
-    window.__frame.texts.push({ text: String(text), x, y })
+    const at = this.getTransform().transformPoint({ x, y })
+    const wide = this.measureText(String(text)).width * this.getTransform().a
+    const left = at.x - (this.textAlign === 'center' ? wide / 2 : this.textAlign === 'right' ? wide : 0)
+    const overflow = Math.max(-left, left + wide - this.canvas.width, -at.y, at.y - this.canvas.height)
+    window.__frame.texts.push({ text: String(text), x, y, overflow })
     return fillText.call(this, text, x, y)
   }
   proto.fillRect = function (x, y, w, h) {
@@ -72,8 +77,12 @@ function recordCanvas(): void {
   }
 }
 
+const recorded = new WeakSet<Page>()
+
 export async function openSim(page: Page, id: string): Promise<void> {
-  await page.addInitScript(recordCanvas)
+  // Init scripts add up, and a second recorder would list everything twice.
+  if (!recorded.has(page)) await page.addInitScript(recordCanvas)
+  recorded.add(page)
   await page.goto(`/sims/${id}/`)
 }
 
@@ -118,8 +127,8 @@ export function driveToExtremes(): string[] {
     const tex = panel.querySelector('annotation')?.textContent ?? ''
     if (/NaN|Infinity|undefined/.test(tex) || panel.querySelector('.katex-error')) broken.add(`${when}: ${tex}`)
     for (const slider of sliders) {
-      const shown = parseFloat(slider.closest('.control')!.querySelector('output')!.textContent!)
-      if (shown > Number(slider.max) + 1e-6) broken.add(`${when}: ${slider.id} shows ${shown}, above its maximum`)
+      const shown = slider.closest('.control')!.querySelector<HTMLInputElement>('.number')!.valueAsNumber
+      if (Math.abs(shown - Number(slider.value)) > 0.01) broken.add(`${when}: ${slider.id} shows ${shown}, slider at ${slider.value}`)
     }
   }
   const settings = selects.length
@@ -127,13 +136,18 @@ export function driveToExtremes(): string[] {
     : [() => {}]
   settings.forEach((choose, i) => {
     choose()
-    for (let mask = 0; mask < Math.min(32, 2 ** sliders.length); mask++) {
-      sliders.forEach((slider, bit) => set(slider, mask & (1 << bit) ? slider.max : slider.min))
-      check(`option ${i}, limits ${mask}`)
+    sliders.forEach((slider) => set(slider, slider.min))
+    check(`option ${i}, all at minimum`)
+    // Gray code: each step moves one slider, yet every combination of limits comes up once.
+    for (let n = 1; n < 2 ** sliders.length; n++) {
+      const slider = sliders[Math.log2(n & -n)]
+      set(slider, slider.value === slider.max ? slider.min : slider.max)
+      check(`option ${i}, combination ${n}`)
     }
   })
   for (const button of document.querySelectorAll<HTMLButtonElement>('.actions button')) {
-    for (let i = 0; i < 8; i++) {
+    // New target is random, so press it more often than the rest.
+    for (let i = 0; i < (button.textContent === 'New target' ? 8 : 2); i++) {
       button.click()
       check(`button "${button.textContent}"`)
     }

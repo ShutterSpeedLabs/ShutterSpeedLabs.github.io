@@ -1,5 +1,7 @@
-import { getLocale, setLocale, t, type Locale } from './i18n'
+import { bindHeader, headerHtml, ICONS } from './header'
+import { getLocale, L, t } from './i18n'
 import { renderLatex } from './render'
+import { onThemeChange, themeContext } from './theme'
 
 export type ControlValue = number | string
 
@@ -39,10 +41,143 @@ export interface ShellOptions {
   onResize?: (canvas: HTMLCanvasElement, width: number, height: number) => void
   onInput?: (id: string, value: ControlValue) => void
   onButton?: (id: string) => void
+  onTheme?: () => void
+  /** Names what can be dragged or clicked at a point on the canvas, or null for nothing. */
+  grab?: (x: number, y: number) => string | null
+  /** Moves what grab() named. `start` is true for the first call, when it is pressed. */
+  drag?: (handle: string, x: number, y: number, start: boolean) => void
+  /** Called when the visitor lets go. */
+  drop?: () => void
+  /** Tells visitors what they can drag. */
+  dragHint?: string
 }
+
+/** Simulations are laid out for about this size. Bigger stages are drawn enlarged, text included. */
+const DESIGN = { width: 760, height: 475 }
 
 const defaultFormat = (step: number) => (value: number) =>
   step < 1 ? value.toFixed(1) : String(Math.round(value))
+
+const tidy = (value: number): number => Number(value.toFixed(6))
+
+class Slider {
+  value: number
+  private readonly range: HTMLInputElement
+  private readonly number: HTMLInputElement
+  private readonly unit: HTMLElement
+  private readonly format: (value: number) => string
+  private min: number
+  private max: number
+
+  constructor(
+    private readonly spec: SliderSpec,
+    parent: HTMLElement,
+    private readonly onChange: (value: number) => void,
+  ) {
+    this.format = spec.format ?? defaultFormat(spec.step)
+    this.min = spec.min
+    this.max = spec.max
+    this.value = spec.value
+
+    const row = document.createElement('div')
+    row.className = 'control'
+    row.innerHTML = `
+      <div class="control-head">
+        <label for="ctl-${spec.id}">${spec.label}</label>
+        <span class="stepper">
+          <button type="button" class="step" aria-label="${L('Decrease', 'घटाएँ')}: ${spec.label}">−</button>
+          <input class="number" id="num-${spec.id}" type="number" step="any" aria-label="${spec.label}" />
+          <span class="unit"></span>
+          <button type="button" class="step" aria-label="${L('Increase', 'बढ़ाएँ')}: ${spec.label}">+</button>
+        </span>
+      </div>
+      <input id="ctl-${spec.id}" type="range" min="${spec.min}" max="${spec.max}" step="${spec.step}" />
+    `
+    this.range = row.querySelector<HTMLInputElement>('input[type="range"]')!
+    this.number = row.querySelector<HTMLInputElement>('.number')!
+    this.unit = row.querySelector<HTMLElement>('.unit')!
+    this.show()
+
+    this.range.addEventListener('input', () => this.change(Number(this.range.value)))
+    this.number.addEventListener('change', () => {
+      const typed = this.number.valueAsNumber
+      if (Number.isFinite(typed)) this.change(this.exact(typed))
+      this.show()
+    })
+    row.querySelectorAll<HTMLButtonElement>('.step').forEach((button, i) => this.bindStep(button, i === 0 ? -1 : 1))
+    parent.appendChild(row)
+  }
+
+  /** Keep a typed value as it is, except where only whole numbers make sense. */
+  exact(value: number): number {
+    const whole = Number.isInteger(this.spec.step) && Number.isInteger(this.spec.min)
+    return this.clamp(whole ? Math.round(value) : tidy(value))
+  }
+
+  /** Round to the nearest slider step, so dragging lands on tidy values. */
+  snap(value: number): number {
+    const { step, min } = this.spec
+    return this.clamp(tidy(Math.round((value - min) / step) * step + min))
+  }
+
+  change(value: number): void {
+    if (value === this.value) return
+    this.set(value)
+    this.onChange(value)
+  }
+
+  set(value: number): void {
+    this.value = value
+    this.show()
+  }
+
+  setBounds(min: number, max: number): void {
+    this.min = min
+    this.max = max
+    this.range.min = String(min)
+    this.range.max = String(max)
+    this.set(this.clamp(this.value))
+  }
+
+  private clamp(value: number): number {
+    return Math.min(this.max, Math.max(this.min, value))
+  }
+
+  private show(): void {
+    this.range.value = String(this.value)
+    const text = this.format(this.value)
+    const [digits = ''] = text.match(/^-?[\d.]+/) ?? []
+    // Show the usual rounding, unless it would hide part of a typed value.
+    this.number.value = this.snap(this.value) === this.value && digits ? digits : String(tidy(this.value))
+    this.number.min = String(this.min)
+    this.number.max = String(this.max)
+    this.unit.textContent = text.slice(digits.length).trim()
+    this.range.setAttribute('aria-valuetext', text)
+  }
+
+  /** Click once for one step, or hold to keep going. */
+  private bindStep(button: HTMLButtonElement, direction: 1 | -1): void {
+    let timer = 0
+    let held = false
+    const step = () => this.change(this.snap(this.value + direction * this.spec.step))
+    const stop = () => window.clearTimeout(timer)
+    const repeat = () => {
+      held = true
+      step()
+      timer = window.setTimeout(repeat, 60)
+    }
+    button.addEventListener('pointerdown', () => {
+      held = false
+      stop()
+      timer = window.setTimeout(repeat, 400)
+    })
+    for (const end of ['pointerup', 'pointerleave', 'pointercancel']) button.addEventListener(end, stop)
+    button.addEventListener('click', () => {
+      if (!held) step()
+      held = false
+    })
+  }
+}
 
 export class SimShell {
   readonly values: Record<string, ControlValue> = {}
@@ -56,10 +191,12 @@ export class SimShell {
   private readonly scoreFill: HTMLDivElement
   private readonly scoreOutput: HTMLOutputElement
   private readonly buttonEls = new Map<string, HTMLButtonElement>()
-  private readonly formatters = new Map<string, (value: number) => string>()
-  private readonly inputs = new Map<string, HTMLInputElement | HTMLSelectElement>()
+  private readonly sliders = new Map<string, Slider>()
+  private readonly selects = new Map<string, HTMLSelectElement>()
+  private readonly defaults: Record<string, ControlValue> = {}
   private width = 0
   private height = 0
+  private zoom = 1
   private raf = 0
 
   constructor(options: ShellOptions) {
@@ -75,32 +212,25 @@ export class SimShell {
     const notesHtml = options.notesKey ? t(options.notesKey) : options.notes
 
     app.innerHTML = `
-      <header class="site-header">
-        <a class="brand" href="/">
-          <img class="brand-owl" src="/owl.svg" alt="" width="30" height="30" />
-          <span>Kautuhal</span>
-        </a>
-        <nav class="top-nav" aria-label="Browse">
-          <a href="/browse/">${t('browse.title')}</a>
-          <a href="/teachers/">${t('home.teacherMaterials')}</a>
-        </nav>
-        <label class="lang" for="lang-select">
-          <span class="sr-only">${t('shell.language')}</span>
-          <select id="lang-select">
-            <option value="en">English</option>
-            <option value="hi">हिन्दी</option>
-          </select>
-        </label>
-      </header>
+      ${headerHtml()}
       <main class="sim-main">
         <div class="sim-head">
-          <a class="crumb" href="/">← ${t('shell.allSims')}</a>
-          <h1>${options.title}</h1>
-          ${options.subtitle ? `<p>${options.subtitle}</p>` : ''}
+          <div>
+            <a class="crumb" href="/">← ${t('shell.allSims')}</a>
+            <h1>${options.title}</h1>
+            ${options.subtitle ? `<p>${options.subtitle}</p>` : ''}
+          </div>
+          <div class="sim-tools">
+            <button type="button" id="share">${ICONS.share}<span>${L('Share', 'साझा करें')}</span></button>
+            <button type="button" id="projector">${ICONS.expand}<span></span></button>
+          </div>
         </div>
-        <div class="stage"><canvas role="img" aria-label="${options.title} ${t('shell.visualization')}"></canvas></div>
+        <div class="stage">
+          <canvas role="img" aria-label="${options.title} ${t('shell.visualization')}"></canvas>
+        </div>
         <aside class="side">
           <div class="equation" aria-live="polite"></div>
+          ${options.dragHint ? `<p class="drag-hint">${options.dragHint}</p>` : ''}
           <div class="score" hidden>
             <span>${t('shell.score')}</span>
             <div class="score-bar"><div class="score-fill"></div></div>
@@ -115,76 +245,26 @@ export class SimShell {
           }
           ${materials}
         </aside>
+        <p class="toast" role="status" hidden></p>
       </main>
     `
+    bindHeader()
 
     this.stage = app.querySelector<HTMLDivElement>('.stage')!
     this.canvas = app.querySelector<HTMLCanvasElement>('canvas')!
-    this.ctx = options.customRender ? null : this.canvas.getContext('2d')
+    const context = options.customRender ? null : this.canvas.getContext('2d')
+    this.ctx = context && themeContext(context)
     this.equationEl = app.querySelector<HTMLDivElement>('.equation')!
     this.scoreEl = app.querySelector<HTMLDivElement>('.score')!
     this.scoreFill = app.querySelector<HTMLDivElement>('.score-fill')!
     this.scoreOutput = this.scoreEl.querySelector<HTMLOutputElement>('output')!
 
-    const lang = app.querySelector<HTMLSelectElement>('#lang-select')!
-    lang.value = getLocale()
-    lang.addEventListener('change', () => {
-      setLocale(lang.value as Locale)
-      location.reload()
-    })
-
     const controls = app.querySelector<HTMLDivElement>('.controls')!
     for (const spec of options.sliders ?? []) {
-      this.values[spec.id] = spec.value
-      const format = spec.format ?? defaultFormat(spec.step)
-      this.formatters.set(spec.id, format)
-      const row = document.createElement('div')
-      row.className = 'control'
-      row.innerHTML = `
-        <div class="control-head"><label for="ctl-${spec.id}">${spec.label}</label><output></output></div>
-        <input id="ctl-${spec.id}" type="range" min="${spec.min}" max="${spec.max}" step="${spec.step}" value="${spec.value}" />
-      `
-      const input = row.querySelector<HTMLInputElement>('input')!
-      const out = row.querySelector<HTMLOutputElement>('output')!
-      this.inputs.set(spec.id, input)
-      const sync = () => {
-        out.textContent = format(Number(input.value))
-      }
-      sync()
-      input.addEventListener('input', () => {
-        const value = Number(input.value)
-        this.values[spec.id] = value
-        sync()
-        options.onInput?.(spec.id, value)
-        this.requestDraw()
-      })
-      controls.appendChild(row)
+      this.values[spec.id] = this.defaults[spec.id] = spec.value
+      this.sliders.set(spec.id, new Slider(spec, controls, (value) => this.changed(spec.id, value)))
     }
-
-    for (const spec of options.selects ?? []) {
-      this.values[spec.id] = spec.value
-      const row = document.createElement('div')
-      row.className = 'control'
-      row.innerHTML = `
-        <div class="control-head"><label for="ctl-${spec.id}">${spec.label}</label></div>
-        <select id="ctl-${spec.id}" class="control-select"></select>
-      `
-      const select = row.querySelector<HTMLSelectElement>('select')!
-      this.inputs.set(spec.id, select)
-      for (const option of spec.options) {
-        const el = document.createElement('option')
-        el.value = option.value
-        el.textContent = option.label
-        select.appendChild(el)
-      }
-      select.value = spec.value
-      select.addEventListener('change', () => {
-        this.values[spec.id] = select.value
-        options.onInput?.(spec.id, select.value)
-        this.requestDraw()
-      })
-      controls.appendChild(row)
-    }
+    for (const spec of options.selects ?? []) this.addSelect(spec, controls)
 
     const actions = app.querySelector<HTMLDivElement>('.actions')!
     for (const spec of options.buttons ?? []) {
@@ -198,9 +278,20 @@ export class SimShell {
     }
     if (!(options.buttons ?? []).length) actions.hidden = true
 
+    app.querySelector('#share')!.addEventListener('click', () => void this.share())
+    this.bindProjector(app.querySelector<HTMLButtonElement>('#projector')!)
+    if (options.grab) this.bindDrag()
+    onThemeChange(() => {
+      options.onTheme?.()
+      this.requestDraw()
+    })
+
     const observer = new ResizeObserver(() => this.resize())
     observer.observe(this.stage)
     this.resize()
+
+    // Wait until the simulation has finished setting itself up, then open any shared settings.
+    if (location.search) queueMicrotask(() => this.applySharedSettings())
   }
 
   setEquation(latex: string): void {
@@ -212,38 +303,35 @@ export class SimShell {
     if (btn) btn.textContent = label
   }
 
+  /** Show a value the simulation has already applied itself. */
   setValue(id: string, value: ControlValue): void {
     this.values[id] = value
-    const el = this.inputs.get(id)
-    if (!el) return
-    el.value = String(value)
-    const out = el.closest('.control')?.querySelector('output')
-    const format = this.formatters.get(id)
-    if (out && format) out.textContent = format(Number(value))
+    const select = this.selects.get(id)
+    if (select) select.value = String(value)
+    else this.sliders.get(id)?.set(Number(value))
   }
 
-  setSliderBounds(id: string, min: number, max: number): void {    const el = this.inputs.get(id)
-    if (!(el instanceof HTMLInputElement)) return
-    el.min = String(min)
-    el.max = String(max)
-    const value = Math.min(max, Math.max(min, Number(el.value)))
-    el.value = String(value)
-    this.values[id] = value
-    const out = el.closest('.control')?.querySelector('output')
-    const format = this.formatters.get(id)
-    if (out && format) out.textContent = format(value)
+  /** Change a control as if the visitor had used it. Slider values are rounded to a step. */
+  input(id: string, value: ControlValue): void {
+    const slider = this.sliders.get(id)
+    if (slider) slider.change(slider.snap(Number(value)))
+    else if (this.selects.has(id) && this.values[id] !== value) {
+      this.selects.get(id)!.value = String(value)
+      this.changed(id, value)
+    }
+  }
+
+  setSliderBounds(id: string, min: number, max: number): void {
+    const slider = this.sliders.get(id)
+    if (!slider) return
+    slider.setBounds(min, max)
+    this.values[id] = slider.value
   }
 
   setOptions(id: string, options: { value: string; label: string }[]): void {
-    const el = this.inputs.get(id)
-    if (!(el instanceof HTMLSelectElement)) return
-    el.innerHTML = ''
-    for (const option of options) {
-      const item = document.createElement('option')
-      item.value = option.value
-      item.textContent = option.label
-      el.appendChild(item)
-    }
+    const select = this.selects.get(id)
+    if (!select) return
+    select.replaceChildren(...options.map(({ value, label }) => new Option(label, value)))
   }
 
   showScore(show: boolean, value = 0): void {
@@ -262,22 +350,158 @@ export class SimShell {
     })
   }
 
-  private resize(): void {
-    const rect = this.stage.getBoundingClientRect()
-    if (!rect.width || !rect.height) return
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    this.width = Math.max(1, Math.floor(rect.width))
-    this.height = Math.max(1, Math.floor(rect.height))
-    this.canvas.style.width = `${this.width}px`
-    this.canvas.style.height = `${this.height}px`
-    if (this.options.customRender) {
-      this.options.onResize?.(this.canvas, this.width, this.height)
+  private changed(id: string, value: ControlValue): void {
+    this.values[id] = value
+    this.options.onInput?.(id, value)
+    this.requestDraw()
+  }
+
+  private addSelect(spec: SelectSpec, parent: HTMLElement): void {
+    this.values[spec.id] = this.defaults[spec.id] = spec.value
+    const row = document.createElement('div')
+    row.className = 'control'
+    row.innerHTML = `
+      <div class="control-head"><label for="ctl-${spec.id}">${spec.label}</label></div>
+      <select id="ctl-${spec.id}" class="control-select"></select>
+    `
+    const select = row.querySelector<HTMLSelectElement>('select')!
+    this.selects.set(spec.id, select)
+    this.setOptions(spec.id, spec.options)
+    select.value = spec.value
+    select.addEventListener('change', () => this.changed(spec.id, select.value))
+    parent.appendChild(row)
+  }
+
+  /** A link that reopens this simulation with the settings on screen. */
+  private shareUrl(): string {
+    const url = new URL(location.pathname, location.origin)
+    for (const id of [...this.selects.keys(), ...this.sliders.keys()]) {
+      if (this.values[id] !== this.defaults[id]) url.searchParams.set(id, String(this.values[id]))
+    }
+    if (getLocale() !== 'en') url.searchParams.set('lang', getLocale())
+    return url.href
+  }
+
+  private applySharedSettings(): void {
+    const params = new URLSearchParams(location.search)
+    // Dropdowns first: some of them decide what the sliders allow.
+    for (const [id, select] of this.selects) {
+      const value = params.get(id)
+      if (value === null || ![...select.options].some((option) => option.value === value)) continue
+      select.value = value
+      this.changed(id, value)
+    }
+    for (const [id, slider] of this.sliders) {
+      const value = params.get(id)
+      if (value && Number.isFinite(Number(value))) slider.change(slider.exact(Number(value)))
+    }
+  }
+
+  private async share(): Promise<void> {
+    const url = this.shareUrl()
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      // Closing the share sheet rejects; there is nothing to report.
+      await navigator.share({ title: this.options.title, url }).catch(() => {})
       return
     }
-    this.canvas.width = Math.floor(this.width * dpr)
-    this.canvas.height = Math.floor(this.height * dpr)
+    try {
+      await navigator.clipboard.writeText(url)
+      this.toast(L('Link copied. It opens with these settings.', 'लिंक कॉपी हुआ। यह इन्हीं सेटिंग्स के साथ खुलेगा।'))
+    } catch {
+      window.prompt(L('Copy this link:', 'यह लिंक कॉपी करें:'), url)
+    }
+  }
+
+  private toastTimer = 0
+  private toast(message: string): void {
+    const el = document.querySelector<HTMLElement>('.toast')!
+    el.textContent = message
+    el.hidden = false
+    window.clearTimeout(this.toastTimer)
+    this.toastTimer = window.setTimeout(() => (el.hidden = true), 3500)
+  }
+
+  /** Fullscreen for classrooms. Where the browser has no fullscreen, it still fills the page. */
+  private bindProjector(button: HTMLButtonElement): void {
+    const root = document.documentElement
+    const label = button.querySelector('span')!
+    const set = (on: boolean) => {
+      root.toggleAttribute('data-projector', on)
+      button.setAttribute('aria-pressed', String(on))
+      label.textContent = on ? L('Exit fullscreen', 'पूर्ण स्क्रीन से बाहर') : L('Fullscreen', 'पूर्ण स्क्रीन')
+    }
+    set(false)
+    button.addEventListener('click', () => {
+      const on = !root.hasAttribute('data-projector')
+      set(on)
+      if (on) root.requestFullscreen?.().catch(() => {})
+      else if (document.fullscreenElement) void document.exitFullscreen()
+    })
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) set(false)
+    })
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !document.fullscreenElement) set(false)
+    })
+  }
+
+  private bindDrag(): void {
+    const { canvas, options } = this
+    let held: string | null = null
+    const point = (event: { clientX: number; clientY: number }): [number, number] => {
+      const box = canvas.getBoundingClientRect()
+      return [(event.clientX - box.left) / this.zoom, (event.clientY - box.top) / this.zoom]
+    }
+    // Stop the page scrolling only when a finger lands on something that can be dragged.
+    canvas.addEventListener(
+      'touchstart',
+      (event) => {
+        if (event.touches.length === 1 && options.grab!(...point(event.touches[0]))) event.preventDefault()
+      },
+      { passive: false },
+    )
+    canvas.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return
+      const at = point(event)
+      held = options.grab!(...at)
+      if (!held) return
+      canvas.setPointerCapture(event.pointerId)
+      canvas.style.cursor = 'grabbing'
+      options.drag?.(held, ...at, true)
+    })
+    canvas.addEventListener('pointermove', (event) => {
+      const at = point(event)
+      if (held) options.drag?.(held, ...at, false)
+      else canvas.style.cursor = options.grab!(...at) ? 'grab' : ''
+    })
+    for (const end of ['pointerup', 'pointercancel'] as const) {
+      canvas.addEventListener(end, () => {
+        if (held) {
+          options.drop?.()
+          this.requestDraw()
+        }
+        held = null
+        canvas.style.cursor = ''
+      })
+    }
+  }
+
+  private resize(): void {
+    const width = this.stage.clientWidth
+    const height = this.stage.clientHeight
+    if (!width || !height) return
+    if (this.options.customRender) {
+      this.options.onResize?.(this.canvas, width, height)
+      return
+    }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    this.zoom = Math.max(1, Math.min(width / DESIGN.width, height / DESIGN.height))
+    this.width = width / this.zoom
+    this.height = height / this.zoom
+    this.canvas.width = Math.round(width * dpr)
+    this.canvas.height = Math.round(height * dpr)
     if (this.ctx) {
-      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      this.ctx.setTransform(dpr * this.zoom, 0, 0, dpr * this.zoom, 0, 0)
       this.options.draw?.(this.ctx, this.width, this.height)
     }
   }

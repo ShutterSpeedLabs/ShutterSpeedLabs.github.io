@@ -1,10 +1,12 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
+import { raw } from '../../lib/theme'
 import { L, t } from '../../lib/i18n'
 
 const state = { ph: 7 }
 let challenge = false
 let target: number | null = null
+const view = { x0: 0, x1: 1, barY: 0 }
 
 const SUBSTANCES: Record<string, { label: string; hi: string; ph: number }> = {
   lemon: { label: 'Lemon juice', hi: 'नींबू का रस', ph: 2 },
@@ -24,11 +26,12 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const x1 = w - 30
   const barY = h * 0.42
   const barH = 34
+  Object.assign(view, { x0, x1, barY })
   // Fifteen colour blocks, 0 to 14: a whole-number pH points at the middle of its block.
   const at = (ph: number) => x0 + ((ph + 0.5) / 15) * (x1 - x0)
 
   for (let i = 0; i < 15; i++) {
-    ctx.fillStyle = COLORS[i]
+    ctx.fillStyle = raw(COLORS[i])
     ctx.fillRect(x0 + (i / 15) * (x1 - x0), barY, (x1 - x0) / 15 + 1, barH)
   }
   ctx.strokeStyle = 'rgba(160, 190, 230, 0.45)'
@@ -85,7 +88,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     const y = Math.max(h * 0.66, barY + barH + 36) + i * 30
     ctx.beginPath()
     ctx.arc(x0 + 10, y - 4, 9, 0, Math.PI * 2)
-    ctx.fillStyle = ind.color
+    ctx.fillStyle = raw(ind.color)
     ctx.fill()
     ctx.fillStyle = 'rgba(232, 238, 247, 0.85)'
     ctx.font = '600 13px system-ui, sans-serif'
@@ -138,6 +141,9 @@ const shell = new SimShell({
     }
     update()
   },
+  dragHint: L('Drag along the colour scale', 'रंग पैमाने पर खींचें'),
+  grab: (x, y) => (x > view.x0 - 10 && x < view.x1 + 10 && y > view.barY - 50 && y < view.barY + 40 ? 'ph' : null),
+  drag: (id, x) => shell.input(id, ((x - view.x0) / (view.x1 - view.x0)) * 15 - 0.5),
   onButton: (id) => {
     if (id === 'challenge') {
       challenge = !challenge

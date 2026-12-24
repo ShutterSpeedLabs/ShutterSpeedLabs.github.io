@@ -1,6 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { createPlot, drawAxes, plotCurve, plotDot } from '../../lib/draw'
+import { createPlot, drawAxes, handle, near, plotCurve, plotDot, type Plot } from '../../lib/draw'
 import { t, L } from '../../lib/i18n'
 
 type FnKey = 'square' | 'sin' | 'cube'
@@ -14,10 +14,12 @@ const functions: Record<FnKey, { label: string; latex: string; fn: (x: number) =
 const state = { fn: 'square' as FnKey, a: 1, h: 1 }
 let challenge = false
 let target: number | null = null
+let view: Plot | null = null
 
 function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.clearRect(0, 0, w, h)
   const plot = createPlot(w, h, -5, 5, -5, 5, 26)
+  view = plot
   drawAxes(ctx, plot)
   const f = functions[state.fn]
 
@@ -45,6 +47,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.font = '600 12px system-ui, sans-serif'
   ctx.fillText(`h = ${state.h.toFixed(1)}`, (plot.toX(state.a) + plot.toX(x2)) / 2 - 18, plot.toY(f.fn(state.a)) + 16)
 
+  handle(ctx, plot.toX(state.a), plot.toY(f.fn(state.a)), '#f7b267')
+  handle(ctx, plot.toX(x2), plot.toY(f.fn(x2)), '#f7b267')
   plotDot(ctx, plot, state.a, f.fn(state.a), '#f7b267', `(${state.a.toFixed(2)}, ${f.fn(state.a).toFixed(2)})`)
   plotDot(ctx, plot, x2, f.fn(x2), '#f7b267')
 
@@ -88,6 +92,17 @@ const shell = new SimShell({
     else if (id === 'h') state.h = Number(value)
     else if (id === 'fn') state.fn = value as FnKey
     update()
+  },
+  dragHint: L('Drag either point along the curve', 'किसी भी बिंदु को वक्र पर खींचें'),
+  grab: (x, y) => {
+    if (!view) return null
+    const { fn } = functions[state.fn]
+    const second = state.a + state.h
+    if (near(x, y, view.toX(second), view.toY(fn(second)))) return 'h'
+    return near(x, y, view.toX(state.a), view.toY(fn(state.a))) ? 'a' : null
+  },
+  drag: (id, x) => {
+    if (view) shell.input(id, id === 'a' ? view.fromX(x) : view.fromX(x) - state.a)
   },
   onButton: (id) => {
     if (id === 'challenge') {

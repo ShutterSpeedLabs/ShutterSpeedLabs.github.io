@@ -1,6 +1,7 @@
 import '../../styles/global.css'
 import { arrow } from '../../lib/draw'
 import { SimShell } from '../../lib/shell'
+import { pick } from '../../lib/theme'
 import { L, t } from '../../lib/i18n'
 
 const METALS: Record<string, { name: string; hi: string; work: number }> = {
@@ -34,7 +35,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 
   // 4 × 10¹⁴ Hz is red light and 7.5 × 10¹⁴ Hz is violet; anything above is ultraviolet.
   const hue = Math.min(275, Math.max(0, ((state.frequency - 4) / 3.5) * 270))
-  const color = `hsl(${hue}, 90%, 65%)`
+  const color = pick(`hsl(${hue}, 90%, 65%)`, `hsl(${hue}, 85%, 42%)`)
   const photonCount = state.intensity === 0 ? 0 : Math.max(1, Math.round(state.intensity / 14))
   for (let i = 0; i < photonCount; i++) {
     const y = cy - plateH / 2 + 18 + ((i * 37) % (plateH - 36))

@@ -1,5 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
+import { pick } from '../../lib/theme'
 import { L, t } from '../../lib/i18n'
 
 const state = { acidVol: 25, baseVol: 0 }
@@ -43,7 +44,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.save()
   flask()
   ctx.clip()
-  ctx.fillStyle = pink ? 'rgba(244, 114, 182, 0.75)' : 'rgba(180, 200, 220, 0.16)'
+  ctx.fillStyle = pink ? pick('rgba(244, 114, 182, 0.75)', 'rgba(236, 72, 153, 0.5)') : 'rgba(180, 200, 220, 0.16)'
   ctx.fillRect(cx - halfW, surface, halfW * 2, botY - surface)
   ctx.restore()
   flask()

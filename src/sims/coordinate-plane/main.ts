@@ -1,11 +1,12 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { createPlot, drawAxes, plotCurve, plotDot } from '../../lib/draw'
+import { createPlot, drawAxes, handle, near, plotCurve, plotDot, type Plot } from '../../lib/draw'
 import { t, L } from '../../lib/i18n'
 
 const state = { m: 1, b: 2, px: 4 }
 let challenge = false
 let target: { m: number; b: number } | null = null
+let view: Plot | null = null
 
 function fractionLatex(v: number): string {
   for (let den = 1; den <= 8; den++) {
@@ -27,6 +28,7 @@ function lineLatex(m: number, b: number): string {
 function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.clearRect(0, 0, w, h)
   const plot = createPlot(w, h, -10, 10, -10, 10, 26)
+  view = plot
   drawAxes(ctx, plot)
 
   if (challenge && target) {
@@ -55,6 +57,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillText(`${L('run', 'क्षैतिज')} = ${x1}`, (plot.toX(x0) + plot.toX(x1)) / 2 - 20, plot.toY(y0) + 16)
   ctx.fillText(`${L('rise', 'ऊर्ध्वाधर')} = ${(y1 - y0).toFixed(1)}`, plot.toX(x1) + 6, (plot.toY(y0) + plot.toY(y1)) / 2)
 
+  handle(ctx, plot.toX(x0), plot.toY(y0), '#f7b267')
+  handle(ctx, plot.toX(x1), plot.toY(y1), '#4cc9f0')
   plotDot(ctx, plot, x0, y0, '#f7b267', `(0, ${y0})`)
   plotDot(ctx, plot, x1, y1, '#4cc9f0', `(${x1}, ${y1.toFixed(1)})`)
 }
@@ -78,6 +82,16 @@ const shell = new SimShell({
     else if (id === 'b') state.b = Number(value)
     else if (id === 'px') state.px = Number(value)
     update()
+  },
+  dragHint: L('Drag the two dots on the line', 'रेखा के दोनों बिंदु खींचें'),
+  grab: (x, y) => {
+    if (!view) return null
+    if (near(x, y, view.toX(state.px), view.toY(state.m * state.px + state.b))) return 'm'
+    return near(x, y, view.toX(0), view.toY(state.b)) ? 'b' : null
+  },
+  drag: (id, _x, y) => {
+    if (!view) return
+    shell.input(id, id === 'b' ? view.fromY(y) : (view.fromY(y) - state.b) / state.px)
   },
   onButton: (id) => {
     if (id === 'challenge') {

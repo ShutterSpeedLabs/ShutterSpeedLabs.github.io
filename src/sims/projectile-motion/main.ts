@@ -1,6 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { arrow } from '../../lib/draw'
+import { arrow, handle, near } from '../../lib/draw'
 import { L, t } from '../../lib/i18n'
 
 const GRAVITIES = { earth: 9.8, moon: 1.6 } as const
@@ -13,6 +13,10 @@ let playing = false
 let elapsed = 0
 let lastTime = 0
 let lastEq = 0
+/** Pixels of arrow for each metre per second. */
+const ARROW = 2.4
+// Hold the scale still while the launch arrow is being dragged.
+const view = { x: 0, y: 0, scale: 1, held: false }
 
 const rad = () => (state.angle * Math.PI) / 180
 const g = () => GRAVITIES[state.gravity]
@@ -36,7 +40,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const yMax = Math.max(apex() * 1.2, 5)
   const xMax = Math.max(range() * 1.12, challenge && targetX !== null ? targetX * 1.1 : 0, 10)
   // One scale for both axes, so 45° looks like 45° and the velocity arrow follows the path.
-  const scale = Math.min((right - left) / xMax, (groundY - 30) / yMax)
+  const scale = view.held ? view.scale : Math.min((right - left) / xMax, (groundY - 30) / yMax)
   const toX = (x: number) => left + x * scale
   const toY = (y: number) => groundY - y * scale
 
@@ -145,7 +149,11 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 
   const vx = vx0()
   const vy = vy0() - g() * elapsed
-  arrow(ctx, px, py, px + vx * 2.2, py - vy * 2.2, 'rgba(247, 178, 103, 0.9)')
+  if (elapsed === 0) {
+    Object.assign(view, { x: px, y: py, scale })
+    handle(ctx, px + vx * ARROW, py - vy * ARROW, '#f7b267')
+  }
+  arrow(ctx, px, py, px + vx * ARROW, py - vy * ARROW, 'rgba(247, 178, 103, 0.9)')
 }
 
 function tick(now: number): void {
@@ -205,6 +213,18 @@ const shell = new SimShell({
     lastTime = 0
     shell.setButtonLabel('launch', t('proj.launch'))
     update()
+  },
+  dragHint: L('Drag the arrow to aim', 'निशाना लगाने के लिए तीर खींचें'),
+  grab: (x, y) =>
+    elapsed === 0 && near(x, y, view.x + vx0() * ARROW, view.y - vy0() * ARROW) ? 'aim' : null,
+  drag: (_handle, x, y) => {
+    view.held = true
+    const [dx, dy] = [(x - view.x) / ARROW, (view.y - y) / ARROW]
+    shell.input('speed', Math.hypot(dx, dy))
+    shell.input('angle', (Math.atan2(dy, dx) * 180) / Math.PI)
+  },
+  drop: () => {
+    view.held = false
   },
   onButton: (id) => {
     if (id === 'launch') {

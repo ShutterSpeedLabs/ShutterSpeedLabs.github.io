@@ -20,6 +20,7 @@ for (const id of readdirSync(simsDir)) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b0f14" />
+    <script vite-ignore src="/theme.js"></script>
     <title>${title} · Kautuhal</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />

@@ -1,11 +1,13 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { handle } from '../../lib/draw'
+import { L, t } from '../../lib/i18n'
 
 const N0 = 120
 const state = { halfLife: 4, time: 8 }
 let challenge = false
 let target: number | null = null
+const view = { gx0: 0, gx1: 1, gy0: 0, gy1: 0 }
 
 const remaining = () => N0 * Math.pow(0.5, state.time / state.halfLife)
 const percent = () => 100 * Math.pow(0.5, state.time / state.halfLife)
@@ -34,6 +36,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const gx1 = w - 40
   const gy0 = h * 0.18
   const gy1 = h * 0.68
+  Object.assign(view, { gx0, gx1, gy0, gy1 })
   const toX = (tt: number) => gx0 + (tt / 40) * (gx1 - gx0)
   const toY = (nn: number) => gy1 - (nn / N0) * (gy1 - gy0)
 
@@ -65,6 +68,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 
   const px = toX(state.time)
   const py = toY(remaining())
+  handle(ctx, px, py, '#f7b267')
   ctx.beginPath()
   ctx.arc(px, py, 6, 0, Math.PI * 2)
   ctx.fillStyle = '#f7b267'
@@ -118,6 +122,9 @@ const shell = new SimShell({
     else if (id === 'time') state.time = Number(value)
     update()
   },
+  dragHint: L('Drag along the curve to move time', 'समय बदलने के लिए वक्र पर खींचें'),
+  grab: (x, y) => (x > view.gx0 - 12 && x < view.gx1 + 12 && y > view.gy0 && y < view.gy1 + 24 ? 'time' : null),
+  drag: (id, x) => shell.input(id, ((x - view.gx0) / (view.gx1 - view.gx0)) * 40),
   onButton: (id) => {
     if (id === 'challenge') {
       challenge = !challenge

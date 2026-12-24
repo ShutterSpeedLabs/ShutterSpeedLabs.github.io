@@ -1,10 +1,13 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
+import { handle, near } from '../../lib/draw'
 import { t, L } from '../../lib/i18n'
 
 const state = { v: [3, 7, 7, 12, 18] }
 let challenge = false
 let target: number | null = null
+const view = { left: 0, right: 1 }
+let dots: { id: string; x: number; y: number }[] = []
 
 function stats() {
   const v = state.v
@@ -27,6 +30,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const lineY = h * 0.62
   const max = 20
   const toX = (x: number) => left + (x / max) * (right - left)
+  Object.assign(view, { left, right })
+  dots = []
 
   ctx.strokeStyle = 'rgba(160, 190, 230, 0.45)'
   ctx.lineWidth = 1.5
@@ -50,14 +55,17 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.textAlign = 'left'
 
   const seen = new Map<number, number>()
-  for (const value of state.v) {
+  state.v.forEach((value, i) => {
     const row = seen.get(value) ?? 0
     seen.set(value, row + 1)
+    const dot = { id: `v${i + 1}`, x: toX(value), y: lineY - 18 - row * 24 }
+    dots.push(dot)
+    handle(ctx, dot.x, dot.y, '#4cc9f0', 12)
     ctx.beginPath()
-    ctx.arc(toX(value), lineY - 16 - row * 18, 7, 0, Math.PI * 2)
+    ctx.arc(dot.x, dot.y, 8, 0, Math.PI * 2)
     ctx.fillStyle = 'rgba(76, 201, 240, 0.85)'
     ctx.fill()
-  }
+  })
 
   const s = stats()
   const marker = (value: number, color: string, label: string, dy: number) => {
@@ -117,6 +125,9 @@ const shell = new SimShell({
     if (i >= 0 && i < state.v.length) state.v[i] = Number(value)
     update()
   },
+  dragHint: L('Drag the dots along the line', 'बिंदुओं को रेखा पर खींचें'),
+  grab: (x, y) => dots.find((dot) => near(x, y, dot.x, dot.y, 14))?.id ?? null,
+  drag: (id, x) => shell.input(id, ((x - view.left) / (view.right - view.left)) * 20),
   onButton: (id) => {
     if (id === 'challenge') {
       challenge = !challenge

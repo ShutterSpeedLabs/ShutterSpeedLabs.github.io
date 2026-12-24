@@ -141,7 +141,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
       ctx.fillText(label, bx, y)
       ctx.fillStyle = 'rgba(232, 238, 247, 0.92)'
       ctx.font = '700 15px system-ui, sans-serif'
-      ctx.fillText(value, bx + 150, y)
+      ctx.fillText(value, bx + Math.min(150, w * 0.14), y)
     })
   }
 

@@ -61,7 +61,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const info = SHAPES[n]
   const bx = w * 0.68
   ctx.fillStyle = 'rgba(232, 238, 247, 0.95)'
-  ctx.font = '700 26px system-ui, sans-serif'
+  ctx.font = `700 ${w < 560 ? 19 : 26}px system-ui, sans-serif`
   ctx.fillText(L(info.en, info.hi), bx, h * 0.34)
   ctx.font = '600 15px system-ui, sans-serif'
   ctx.fillStyle = `hsla(${hue}, 80%, 65%, 0.95)`

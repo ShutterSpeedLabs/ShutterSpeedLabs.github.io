@@ -23,6 +23,43 @@ export function arrow(
   ctx.fill()
 }
 
+/** A soft ring that marks something the visitor can drag. */
+export function handle(ctx: CanvasRenderingContext2D, x: number, y: number, color: string, r = 13): void {
+  ctx.save()
+  ctx.globalAlpha = 0.28
+  ctx.beginPath()
+  ctx.arc(x, y, r, 0, Math.PI * 2)
+  ctx.fillStyle = color
+  ctx.fill()
+  ctx.restore()
+}
+
+/** True when two points are within reach of a fingertip. */
+export const near = (x1: number, y1: number, x2: number, y2: number, reach = 24): boolean =>
+  Math.hypot(x1 - x2, y1 - y2) <= reach
+
+/** Label and value pairs: side by side, or stacked where the canvas is phone-sized. */
+export function readouts(
+  ctx: CanvasRenderingContext2D,
+  rows: [label: string, value: string][],
+  x: number,
+  y: number,
+  gap: number,
+  column: number,
+  width: number,
+): void {
+  const narrow = width < 560
+  rows.forEach(([label, value], i) => {
+    const rowY = y + i * gap
+    ctx.fillStyle = 'rgba(160, 190, 230, 0.75)'
+    ctx.font = `600 ${narrow ? 11 : 12}px system-ui, sans-serif`
+    ctx.fillText(label, x, rowY)
+    ctx.fillStyle = 'rgba(232, 238, 247, 0.92)'
+    ctx.font = `700 ${narrow ? 14 : 15}px system-ui, sans-serif`
+    ctx.fillText(value, narrow ? x : x + column, narrow ? rowY + 15 : rowY)
+  })
+}
+
 export interface Plot {
   xMin: number
   xMax: number
@@ -31,6 +68,7 @@ export interface Plot {
   toX: (x: number) => number
   toY: (y: number) => number
   fromX: (px: number) => number
+  fromY: (py: number) => number
 }
 
 export function createPlot(
@@ -55,6 +93,7 @@ export function createPlot(
     toX: (x) => cx + (x - xMid) * scale,
     toY: (y) => cy - (y - yMid) * scale,
     fromX: (px) => xMid + (px - cx) / scale,
+    fromY: (py) => yMid - (py - cy) / scale,
   }
 }
 

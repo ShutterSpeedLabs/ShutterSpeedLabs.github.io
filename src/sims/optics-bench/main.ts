@@ -1,10 +1,13 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
+import { handle, near } from '../../lib/draw'
 import { t, L } from '../../lib/i18n'
 
 const state = { f: 15, d0: 30, h0: 4 }
 let challenge = false
 let target: number | null = null
+// The bench rescales to fit the image. Hold the scale still while something is being dragged.
+const bench = { cx: 0, cy: 0, scale: 1, held: false }
 
 const di = () => (state.d0 === state.f ? Infinity : (state.f * state.d0) / (state.d0 - state.f))
 const mag = () => (Number.isFinite(di()) ? -di() / state.d0 : Infinity)
@@ -15,7 +18,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const cy = h * 0.55
   const d = di()
   const maxDist = Math.max(state.d0, Math.min(Math.abs(d), 120), state.f) * 1.2
-  const scale = (w / 2 - 50) / maxDist
+  const scale = bench.held ? bench.scale : (w / 2 - 50) / maxDist
+  Object.assign(bench, { cx, cy, scale })
   const toX = (x: number) => cx + x * scale
   const toY = (y: number) => cy - y * scale
 
@@ -44,6 +48,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 
   const fPx = state.f * scale
   for (const x of [-fPx, fPx]) {
+    handle(ctx, cx + x, cy, '#f7b267', 11)
     ctx.beginPath()
     ctx.arc(cx + x, cy, 4, 0, Math.PI * 2)
     ctx.fillStyle = 'rgba(247, 178, 103, 0.9)'
@@ -55,6 +60,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 
   const objX = toX(-state.d0)
   const objTop = toY(state.h0)
+  handle(ctx, objX, objTop, '#f7b267')
   ctx.strokeStyle = '#f7b267'
   ctx.fillStyle = '#f7b267'
   ctx.lineWidth = 2.5
@@ -154,6 +160,23 @@ const shell = new SimShell({
     else if (id === 'd0') state.d0 = Number(value)
     else if (id === 'h0') state.h0 = Number(value)
     update()
+  },
+  dragHint: L('Drag the object or a focal point', 'वस्तु या फोकस बिंदु को खींचें'),
+  grab: (x, y) => {
+    const { cx, cy, scale } = bench
+    if (near(x, y, cx - state.d0 * scale, cy - state.h0 * scale)) return 'object'
+    return near(Math.abs(x - cx), y, state.f * scale, cy, 18) ? 'focus' : null
+  },
+  drag: (what, x, y) => {
+    bench.held = true
+    if (what === 'focus') shell.input('f', Math.abs(x - bench.cx) / bench.scale)
+    else {
+      shell.input('d0', (bench.cx - x) / bench.scale)
+      shell.input('h0', (bench.cy - y) / bench.scale)
+    }
+  },
+  drop: () => {
+    bench.held = false
   },
   onButton: (id) => {
     if (id === 'challenge') {

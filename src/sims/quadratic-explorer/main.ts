@@ -1,11 +1,12 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { createPlot, drawAxes, plotCurve, plotDot } from '../../lib/draw'
-import { t } from '../../lib/i18n'
+import { createPlot, drawAxes, handle, near, plotCurve, plotDot, type Plot } from '../../lib/draw'
+import { L, t } from '../../lib/i18n'
 
 const state = { a: 1, b: 0, c: -4 }
 let challenge = false
 let target: { a: number; b: number; c: number } | null = null
+let view: Plot | null = null
 
 const f = (p: { a: number; b: number; c: number }, x: number) => p.a * x * x + p.b * x + p.c
 
@@ -30,6 +31,7 @@ function cTerm(c: number): string {
 function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.clearRect(0, 0, w, h)
   const plot = createPlot(w, h, -10, 10, -10, 10, 26)
+  view = plot
   drawAxes(ctx, plot)
 
   if (challenge && target) {
@@ -48,6 +50,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.lineTo(plot.toX(vx), plot.toY(plot.yMax))
     ctx.stroke()
     ctx.restore()
+    handle(ctx, plot.toX(vx), plot.toY(vy), '#f7b267')
     plotDot(ctx, plot, vx, vy, '#f7b267', `(${vx.toFixed(1)}, ${vy.toFixed(1)})`)
   }
 
@@ -79,6 +82,18 @@ const shell = new SimShell({
     else if (id === 'b') state.b = Number(value)
     else if (id === 'c') state.c = Number(value)
     update()
+  },
+  dragHint: L('Drag the vertex', 'शीर्ष को खींचें'),
+  grab: (x, y) => {
+    if (!view || state.a === 0) return null
+    const vx = -state.b / (2 * state.a)
+    return near(x, y, view.toX(vx), view.toY(f(state, vx))) ? 'vertex' : null
+  },
+  drag: (_handle, x, y) => {
+    if (!view) return
+    // Keep a fixed and solve y = a(x − vx)² + vy for b and c.
+    shell.input('b', -2 * state.a * view.fromX(x))
+    shell.input('c', view.fromY(y) + (state.b * state.b) / (4 * state.a))
   },
   onButton: (id) => {
     if (id === 'challenge') {

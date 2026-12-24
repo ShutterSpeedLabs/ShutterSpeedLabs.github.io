@@ -1,5 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
+import { raw } from '../../lib/theme'
 import { L, t } from '../../lib/i18n'
 
 const state = { carbons: 2 }
@@ -30,7 +31,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.strokeStyle = 'rgba(11, 15, 20, 0.55)'
     ctx.lineWidth = 1.5
     ctx.stroke()
-    ctx.fillStyle = dark ? '#e8eef7' : '#04121a'
+    ctx.fillStyle = dark ? raw('#e8eef7') : '#04121a'
     ctx.font = `700 ${r * 0.95}px system-ui, sans-serif`
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
@@ -70,7 +71,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
       bond(p.x, p.y, p.x + 34, p.y)
       atom(p.x + 44, p.y, 9, '#e8eef7', 'H')
     }
-    atom(p.x, p.y, 17, '#5b6b82', 'C', true)
+    atom(p.x, p.y, 17, raw('#5b6b82'), 'C', true)
   })
 
   const formula = `C${sub(n)}H${sub(hydrogens(n))}`

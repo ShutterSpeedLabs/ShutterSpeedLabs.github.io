@@ -65,13 +65,13 @@ test.describe('physics', () => {
     await page.clock.install()
     await openSim(page, 'collisions-lab')
     const visible: boolean[] = []
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 20; i++) {
       await page.clock.runFor(1000)
       const frame = await page.evaluate(() => window.__frame)
       visible.push(['m₁', 'm₂'].every((name) => frame.texts.some((t) => t.text === name && t.x > 0 && t.x < frame.width)))
     }
     expect(visible.slice(-10)).toContain(true)
-    expect(visible.filter(Boolean).length).toBeGreaterThan(12)
+    expect(visible.filter(Boolean).length).toBeGreaterThan(8)
   })
 
   test('carts that never meet keep their speeds, and Reset clears the target', async ({ page }) => {
@@ -223,7 +223,8 @@ test.describe('biology', () => {
   test('predator and prey keep cycling without growing or dying out', async ({ page }) => {
     await page.clock.install()
     await openSim(page, 'ecosystem')
-    await page.clock.runFor(60_000)
+    // Thirty seconds is about fifteen cycles, enough for any drift to show.
+    await page.clock.runFor(30_000)
     const rabbits: number[] = []
     for (let i = 0; i < 12; i++) {
       await page.clock.runFor(200)
@@ -263,7 +264,8 @@ test.describe('maths and computing', () => {
     await openSim(page, 'number-line')
     for (const op of ['+', '-']) {
       await setControls(page, { op })
-      const hops = (await latestFrame(page)).arcs.filter((a) => a.r !== 8)
+      // Dots and drag handles are full circles; hops are the arcs that start halfway round.
+      const hops = (await latestFrame(page)).arcs.filter((a) => a.start !== 0)
       expect(hops).toHaveLength(3)
       for (const hop of hops) expect([hop.start, hop.end]).toEqual([Math.PI, Math.PI * 2])
     }

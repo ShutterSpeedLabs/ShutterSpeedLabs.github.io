@@ -44,14 +44,17 @@ function groupLatex({ col }: El): string {
 const state = { z: 6 }
 let challenge = false
 let target: El | null = null
+const view = { ox: 0, oy: 0, cell: 1 }
 
 const el = () => ELEMENTS[state.z - 1]
 
 function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.clearRect(0, 0, w, h)
   const cell = Math.min((w - 80) / 8, (h * 0.52) / 4)
-  const ox = 40
-  const oy = 36
+  const narrow = w < 560
+  const ox = narrow ? 14 : 40
+  const oy = narrow ? 12 : 36
+  Object.assign(view, { ox, oy, cell })
   ELEMENTS.forEach((e, i) => {
     const x = ox + e.col * cell
     const y = oy + e.row * cell
@@ -73,7 +76,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.textAlign = 'left'
   })
 
-  const infoY = oy + 4 * cell + 34
+  const infoY = oy + 4 * cell + (narrow ? 24 : 34)
   const cur = el()
   ctx.fillStyle = 'rgba(232, 238, 247, 0.92)'
   ctx.font = '700 16px system-ui, sans-serif'
@@ -123,6 +126,16 @@ const shell = new SimShell({
   onInput: (id, value) => {
     if (id === 'z') state.z = Number(value)
     update()
+  },
+  dragHint: L('Tap an element', 'किसी तत्व पर टैप करें'),
+  grab: (x, y) => {
+    const col = Math.floor((x - view.ox) / view.cell)
+    const row = Math.floor((y - view.oy) / view.cell)
+    const i = ELEMENTS.findIndex((e) => e.col === col && e.row === row)
+    return i < 0 ? null : String(i + 1)
+  },
+  drag: (z, _x, _y, start) => {
+    if (start) shell.input('z', Number(z))
   },
   onButton: (id) => {
     if (id === 'challenge') {

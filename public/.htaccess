@@ -23,3 +23,10 @@ Options -Indexes
 </IfModule>
 
 ErrorDocument 404 /404.html
+
+# theme.js keeps its name between releases, so browsers must check for a new copy.
+<IfModule mod_headers.c>
+  <Files "theme.js">
+    Header set Cache-Control "no-cache"
+  </Files>
+</IfModule>

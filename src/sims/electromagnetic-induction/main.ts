@@ -1,6 +1,7 @@
 import '../../styles/global.css'
 import { arrow } from '../../lib/draw'
 import { SimShell } from '../../lib/shell'
+import { raw } from '../../lib/theme'
 import { L, t } from '../../lib/i18n'
 
 const state = { speed: 2, turns: 20, strength: 1 }
@@ -52,7 +53,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.roundRect(mx, cy - 13, half, 26, 6)
   ctx.fillStyle = '#4c6fd6'
   ctx.fill()
-  ctx.fillStyle = '#fff'
+  ctx.fillStyle = raw('#fff')
   ctx.font = '700 12px system-ui, sans-serif'
   ctx.textAlign = 'center'
   ctx.fillText('N', mx - half / 2, cy + 4)

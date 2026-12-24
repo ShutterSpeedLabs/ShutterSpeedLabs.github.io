@@ -2,6 +2,7 @@ import '../../styles/global.css'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { SimShell } from '../../lib/shell'
+import { getTheme } from '../../lib/theme'
 import { L, t } from '../../lib/i18n'
 
 type El = 'H' | 'C' | 'O' | 'N'
@@ -103,12 +104,16 @@ let group: THREE.Group | null = null
 let pendingSize = { width: 0, height: 0 }
 let lastTime = 0
 
+const background = () => new THREE.Color(getTheme() === 'light' ? 0xe6ecf5 : 0x0a0f1a)
 const current = () => MOLECULES.find((m) => m.id === state.molecule) ?? MOLECULES[0]
 
 const shell = new SimShell({
   title: t('title.molecular-viewer'),
   subtitle: t('sub.molecular-viewer'),
   customRender: true,
+  onTheme: () => {
+    if (scene) scene.background = background()
+  },
   onResize: (_canvas, width, height) => {
     pendingSize = { width, height }
     if (renderer && camera) resizeScene(width, height)
@@ -163,7 +168,7 @@ requestAnimationFrame(animate)
 
 function setupScene(canvas: HTMLCanvasElement): void {
   scene = new THREE.Scene()
-  scene.background = new THREE.Color(0x0a0f1a)
+  scene.background = background()
   camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200)
   camera.position.set(0, 1.8, 7)
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true })

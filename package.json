@@ -12,7 +12,8 @@
     "postbuild": "node scripts/gen-sitemap.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "playwright test"
+    "test": "playwright test",
+    "thumbs": "node scripts/render-thumbs.mjs"
   },
   "engines": {
     "node": ">=20.19"

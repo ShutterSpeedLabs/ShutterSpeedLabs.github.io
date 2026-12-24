@@ -1,6 +1,7 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { handle, near } from '../../lib/draw'
+import { L, t } from '../../lib/i18n'
 
 type BaseKey = 'square' | 'abs' | 'sqrt' | 'sin' | 'inv'
 
@@ -23,6 +24,7 @@ const bases: Record<BaseKey, { label: string; latex: string; fn: (x: number) => 
 const state: Params = { base: 'square', a: 1, b: 1, h: 0, k: 0 }
 let target: Params | null = null
 let challenge = false
+const view = { cx: 0, cy: 0, scale: 1 }
 
 const RANGE = 10
 
@@ -100,6 +102,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const toX = (x: number) => cx + x * scale
   const toY = (y: number) => cy - y * scale
   const fromX = (px: number) => (px - cx) / scale
+  Object.assign(view, { cx, cy, scale })
 
   const gridStep = scale < 18 ? 2 : 1
   ctx.lineWidth = 1
@@ -181,21 +184,28 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.shadowBlur = 14
   plot((x) => g(state, x), '#4cc9f0', 2.5)
   ctx.restore()
+
+  // The parent function's origin lands on (h, k), whatever the function is.
+  handle(ctx, toX(state.h), toY(state.k), '#f7b267')
+  ctx.beginPath()
+  ctx.arc(toX(state.h), toY(state.k), 5, 0, Math.PI * 2)
+  ctx.fillStyle = '#f7b267'
+  ctx.fill()
 }
 
 const shell = new SimShell({
   title: t('title.function-transformer'),
   subtitle: t('sub.function-transformer'),
   sliders: [
-    { id: 'a', label: 'a · vertical stretch / flip', min: -3, max: 3, step: 0.1, value: state.a, format: fmt },
-    { id: 'b', label: 'b · horizontal stretch / flip', min: -2, max: 2, step: 0.1, value: state.b, format: fmt },
-    { id: 'h', label: 'h · horizontal shift', min: -5, max: 5, step: 0.1, value: state.h, format: fmt },
-    { id: 'k', label: 'k · vertical shift', min: -5, max: 5, step: 0.1, value: state.k, format: fmt },
+    { id: 'a', label: L('a · vertical stretch / flip', 'a · ऊर्ध्वाधर खिंचाव / पलटना'), min: -3, max: 3, step: 0.1, value: state.a, format: fmt },
+    { id: 'b', label: L('b · horizontal stretch / flip', 'b · क्षैतिज खिंचाव / पलटना'), min: -2, max: 2, step: 0.1, value: state.b, format: fmt },
+    { id: 'h', label: L('h · horizontal shift', 'h · क्षैतिज खिसकाव'), min: -5, max: 5, step: 0.1, value: state.h, format: fmt },
+    { id: 'k', label: L('k · vertical shift', 'k · ऊर्ध्वाधर खिसकाव'), min: -5, max: 5, step: 0.1, value: state.k, format: fmt },
   ],
   selects: [
     {
       id: 'base',
-      label: 'Parent function',
+      label: L('Parent function', 'मूल फलन'),
       options: (Object.keys(bases) as BaseKey[]).map((key) => ({ value: key, label: bases[key].label })),
       value: state.base,
     },
@@ -210,6 +220,12 @@ const shell = new SimShell({
     if (id === 'base') state.base = value as BaseKey
     else state[id as 'a' | 'b' | 'h' | 'k'] = Number(value)
     update()
+  },
+  dragHint: L('Drag the orange dot to shift the graph', 'ग्राफ़ खिसकाने के लिए नारंगी बिंदु खींचें'),
+  grab: (x, y) => (near(x, y, view.cx + state.h * view.scale, view.cy - state.k * view.scale) ? 'origin' : null),
+  drag: (_handle, x, y) => {
+    shell.input('h', (x - view.cx) / view.scale)
+    shell.input('k', (view.cy - y) / view.scale)
   },
   onButton: (id) => {
     if (id === 'challenge') {

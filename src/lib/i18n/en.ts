@@ -143,7 +143,7 @@ export const en: Record<string, string> = {
     'home.headerNote': 'Math & physics, made visible',
     'home.eyebrow': 'Interactive simulations',
     'home.title': 'See the idea. Then play with it.',
-    'home.lede': 'Hands-on math and physics simulations for grades 5–12, built to make the invisible visible. Every tool runs entirely in your browser.',
+    'home.lede': 'Hands-on simulations in math, physics, chemistry, biology and computer science, from kindergarten to Class 12. Move something, and watch the idea change with it.',
     'home.tagline': 'Curiosity, made visible',
     'home.simulations': 'Simulations',
     'home.math': 'Math',

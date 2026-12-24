@@ -1,10 +1,12 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { handle } from '../../lib/draw'
+import { L, t } from '../../lib/i18n'
 
 const state = { mean: 0, sd: 1, x: 2 }
 let challenge = false
 let target: number | null = null
+const view = { x0: 0, x1: 1, topY: 0, baseY: 0 }
 
 function erf(x: number): number {
   const sign = x < 0 ? -1 : 1
@@ -33,6 +35,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const topY = h * 0.16
   const lo = state.mean - 4 * state.sd
   const hi = state.mean + 4 * state.sd
+  Object.assign(view, { x0, x1, topY, baseY })
   const toX = (x: number) => x0 + ((x - lo) / (hi - lo)) * (x1 - x0)
   const pdf = (x: number) => Math.exp(-((x - state.mean) ** 2) / (2 * state.sd * state.sd)) / (state.sd * Math.sqrt(2 * Math.PI))
   const peak = pdf(state.mean)
@@ -85,6 +88,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   vline(state.mean - 1.96 * state.sd, 'rgba(242, 95, 92, 0.5)', [4, 4])
   vline(state.mean + 1.96 * state.sd, 'rgba(242, 95, 92, 0.5)', [4, 4])
   vline(state.x, '#f7b267')
+  handle(ctx, toX(state.x), (topY + baseY) / 2, '#f7b267')
 
   ctx.fillStyle = 'rgba(247, 178, 103, 0.95)'
   ctx.font = '600 12px system-ui, sans-serif'
@@ -129,6 +133,15 @@ const shell = new SimShell({
     else if (id === 'sd') state.sd = Number(value)
     else if (id === 'x') state.x = Number(value)
     update()
+  },
+  dragHint: L('Drag the orange line', 'नारंगी रेखा को खींचें'),
+  grab: (px, py) => {
+    const line = view.x0 + ((zScore() + 4) / 8) * (view.x1 - view.x0)
+    return Math.abs(px - line) < 18 && py > view.topY - 20 && py < view.baseY + 10 ? 'x' : null
+  },
+  drag: (id, px) => {
+    const z = ((px - view.x0) / (view.x1 - view.x0)) * 8 - 4
+    shell.input(id, state.mean + z * state.sd)
   },
   onButton: (id) => {
     if (id === 'challenge') {

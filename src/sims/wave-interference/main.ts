@@ -1,8 +1,15 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
+import { getTheme } from '../../lib/theme'
 import { t, L } from '../../lib/i18n'
 
 const VIEW = 12
+
+// Pixel colours for still water, crests, troughs and the target pattern.
+const WATER = {
+  dark: { still: [10, 18, 32], crest: [76, 201, 240], trough: [124, 92, 255], target: [247, 178, 103] },
+  light: { still: [247, 249, 252], crest: [11, 111, 158], trough: [101, 71, 217], target: [168, 85, 4] },
+}
 
 const state = { separation: 3, wavelength: 1.2 }
 let challenge = false
@@ -37,37 +44,23 @@ function renderField(
   const k = (Math.PI * 2) / lambda
   const viewW = VIEW
   const viewH = VIEW * (h / w)
+  const { still, crest, trough, target: goal } = WATER[getTheme()]
   for (let py = 0; py < h; py++) {
     const y = (py / h - 0.5) * viewH
     for (let px = 0; px < w; px++) {
       const x = (px / w - 0.5) * viewW
       const r1 = Math.hypot(x + d / 2, y)
       const r2 = Math.hypot(x - d / 2, y)
-      let r = 10
-      let g = 18
-      let b = 32
-      if (mode === 'wave') {
-        const v = (Math.sin(k * r1 - ph) + Math.sin(k * r2 - ph)) / 2
-        if (v >= 0) {
-          r += (76 - r) * v
-          g += (201 - g) * v
-          b += (240 - b) * v
-        } else {
-          const a = -v
-          r += (124 - r) * a
-          g += (92 - g) * a
-          b += (255 - b) * a
-        }
-      } else {
-        const v = Math.abs(Math.cos((k * (r1 - r2)) / 2))
-        r += (247 - r) * v
-        g += (178 - g) * v
-        b += (103 - b) * v
-      }
+      const v =
+        mode === 'wave'
+          ? (Math.sin(k * r1 - ph) + Math.sin(k * r2 - ph)) / 2
+          : Math.abs(Math.cos((k * (r1 - r2)) / 2))
+      const peak = mode === 'envelope' ? goal : v >= 0 ? crest : trough
+      const strength = Math.abs(v)
       const i = (py * w + px) * 4
-      data[i] = r
-      data[i + 1] = g
-      data[i + 2] = b
+      data[i] = still[0] + (peak[0] - still[0]) * strength
+      data[i + 1] = still[1] + (peak[1] - still[1]) * strength
+      data[i + 2] = still[2] + (peak[2] - still[2]) * strength
       data[i + 3] = 255
     }
   }

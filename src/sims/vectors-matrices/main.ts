@@ -1,11 +1,12 @@
 import '../../styles/global.css'
-import { arrow } from '../../lib/draw'
+import { arrow, handle, near } from '../../lib/draw'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { L, t } from '../../lib/i18n'
 
 const state = { a: 1, b: 0, c: 0, d: 1 }
 let challenge = false
 let target: { a: number; b: number; c: number; d: number } | null = null
+const view = { cx: 0, cy: 0, scale: 1 }
 
 const det = () => state.a * state.d - state.b * state.c
 const apply = (m: { a: number; b: number; c: number; d: number }, x: number, y: number): [number, number] => [
@@ -25,6 +26,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const cx = w / 2
   const cy = h / 2
   const scale = Math.min(w, h) / 8
+  Object.assign(view, { cx, cy, scale })
   const toX = (x: number) => cx + x * scale
   const toY = (y: number) => cy - y * scale
 
@@ -70,6 +72,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 
   const [e1x, e1y] = apply(state, 1, 0)
   const [e2x, e2y] = apply(state, 0, 1)
+  handle(ctx, toX(e1x), toY(e1y), '#f7b267')
+  handle(ctx, toX(e2x), toY(e2y), '#a78bfa')
   arrow(ctx, toX(0), toY(0), toX(e1x), toY(e1y), '#f7b267', 2.5)
   arrow(ctx, toX(0), toY(0), toX(e2x), toY(e2y), '#a78bfa', 2.5)
 
@@ -117,6 +121,16 @@ const shell = new SimShell({
   onInput: (id, value) => {
     if (id === 'a' || id === 'b' || id === 'c' || id === 'd') state[id] = Number(value)
     update()
+  },
+  dragHint: L('Drag the tip of either arrow', 'किसी भी तीर की नोक खींचें'),
+  grab: (x, y) => {
+    const { cx, cy, scale } = view
+    if (near(x, y, cx + state.a * scale, cy - state.c * scale)) return 'ac'
+    return near(x, y, cx + state.b * scale, cy - state.d * scale) ? 'bd' : null
+  },
+  drag: (column, x, y) => {
+    shell.input(column[0], (x - view.cx) / view.scale)
+    shell.input(column[1], (view.cy - y) / view.scale)
   },
   onButton: (id) => {
     if (id === 'challenge') {

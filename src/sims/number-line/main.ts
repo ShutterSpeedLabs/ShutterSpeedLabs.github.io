@@ -1,10 +1,12 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
+import { handle, near } from '../../lib/draw'
 import { L, t } from '../../lib/i18n'
 
 const state = { start: 8, jump: 3, op: '+' as '+' | '-' }
 let challenge = false
 let target: number | null = null
+const view = { x0: 0, spacing: 1, y: 0 }
 
 const result = () => (state.op === '+' ? state.start + state.jump : state.start - state.jump)
 
@@ -15,6 +17,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const y = h * 0.62
   const toX = (n: number) => x0 + (n / 20) * (x1 - x0)
   const spacing = toX(1) - toX(0)
+  Object.assign(view, { x0, spacing, y })
 
   ctx.strokeStyle = 'rgba(160, 190, 230, 0.5)'
   ctx.lineWidth = 3
@@ -63,6 +66,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 
   const dot = (n: number, color: string, label: string, dy: number) => {
     const px = toX(n)
+    handle(ctx, px, y, color, 14)
     ctx.beginPath()
     ctx.arc(px, y, 8, 0, Math.PI * 2)
     ctx.fillStyle = color
@@ -133,6 +137,19 @@ const shell = new SimShell({
     else if (id === 'jump') state.jump = Number(value)
     else if (id === 'op') state.op = value as '+' | '-'
     update()
+  },
+  dragHint: L('Drag the blue or the orange dot', 'नीले या नारंगी बिंदु को खींचें'),
+  grab: (x, y) => {
+    if (near(x, y, view.x0 + result() * view.spacing, view.y)) return 'land'
+    return near(x, y, view.x0 + state.start * view.spacing, view.y) ? 'start' : null
+  },
+  drag: (what, x) => {
+    const n = Math.round((x - view.x0) / view.spacing)
+    if (what === 'start') shell.input('start', n)
+    else if (n !== state.start) {
+      shell.input('op', n > state.start ? '+' : '-')
+      shell.input('jump', Math.abs(n - state.start))
+    }
   },
   onButton: (id) => {
     if (id === 'challenge') {

@@ -74,7 +74,15 @@ for (const id of sims) {
     await expect(page.locator('.controls input, .controls select').first()).toBeVisible()
     await expect(page.locator('.materials')).toHaveAttribute('href', `/teachers/#${id}`)
 
-    // Draw a frame with each dropdown option: a crash while drawing only shows up there.
+    if (id !== 'molecular-viewer' && id !== 'solar-system') {
+      await page.setViewportSize({ width: 390, height: 844 })
+      const { texts } = await latestFrame(page)
+      expect(texts.filter((text) => text.overflow > 2), 'text cut off on a phone').toEqual([])
+      await page.setViewportSize({ width: 1280, height: 720 })
+    }
+
+    // Draw a frame with each dropdown option
+    // because a crash while drawing only shows up there.
     for (const select of await page.locator('.controls select').all()) {
       for (const option of await select.locator('option').all()) {
         await select.selectOption((await option.getAttribute('value'))!)

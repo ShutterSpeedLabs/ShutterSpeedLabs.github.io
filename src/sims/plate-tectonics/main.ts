@@ -1,6 +1,7 @@
 import '../../styles/global.css'
 import { arrow } from '../../lib/draw'
 import { SimShell } from '../../lib/shell'
+import { pick } from '../../lib/theme'
 import { L, t } from '../../lib/i18n'
 
 type Boundary = 'divergent' | 'convergent' | 'transform'
@@ -142,9 +143,9 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     // Seen from above: the plates slide past each other and offset anything built across them.
     const offset = 8 + state.speed * 4
     const roadY = h * 0.62
-    ctx.fillStyle = 'rgb(74, 63, 54)'
+    ctx.fillStyle = pick('rgb(74, 63, 54)', 'rgb(234, 224, 210)')
     ctx.fillRect(0, 0, cx, h)
-    ctx.fillStyle = 'rgb(96, 80, 66)'
+    ctx.fillStyle = pick('rgb(96, 80, 66)', 'rgb(219, 204, 184)')
     ctx.fillRect(cx, 0, w - cx, h)
     ctx.fillStyle = 'rgba(232, 238, 247, 0.6)'
     ctx.fillRect(0, roadY - offset, cx, 12)

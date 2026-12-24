@@ -1,6 +1,7 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { handle, near } from '../../lib/draw'
+import { L, t } from '../../lib/i18n'
 
 type Gate = 'AND' | 'OR' | 'NOT' | 'NAND' | 'NOR' | 'XOR' | 'XNOR'
 
@@ -8,6 +9,7 @@ const GATES: Gate[] = ['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR', 'XNOR']
 const state = { gate: 'AND' as Gate, a: 1, b: 0 }
 let challenge = false
 let targetGate: Gate | null = null
+let switches: { id: 'a' | 'b'; x: number; y: number }[] = []
 
 function evaluate(gate: Gate, a: number, b: number): number {
   const A = a === 1
@@ -88,10 +90,10 @@ function drawTable(
   gate: Gate,
   highlight: number,
   color: string,
+  rowH: number,
 ): void {
   const rows = gate === 'NOT' ? 2 : 4
   const widths = [36, 36, 52]
-  const rowH = 26
   ctx.font = '600 12px system-ui, sans-serif'
   ctx.fillStyle = color
   ctx.fillText(gate, x, y - 8)
@@ -119,8 +121,10 @@ function drawTable(
 
 function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.clearRect(0, 0, w, h)
-  const x = w * 0.18
-  const y = h * 0.4
+  // On phones the truth table goes below the gate instead of beside it.
+  const narrow = w < 560
+  const x = Math.max(134, w * 0.18)
+  const y = h * (narrow ? 0.24 : 0.4)
   const out = evaluate(state.gate, state.a, state.b)
   const hasB = state.gate !== 'NOT'
   const inputA = hasB ? y - 20 : y
@@ -136,7 +140,10 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   }
   ctx.stroke()
 
+  switches = []
   const inputDot = (px: number, py: number, value: number, label: string) => {
+    switches.push({ id: label === 'A' ? 'a' : 'b', x: px, y: py })
+    handle(ctx, px, py, '#4ade80', 15)
     ctx.beginPath()
     ctx.arc(px, py, 9, 0, Math.PI * 2)
     ctx.fillStyle = value ? 'rgba(74, 222, 128, 0.9)' : 'rgba(147, 164, 188, 0.5)'
@@ -179,19 +186,24 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillText(`Y = ${out}`, tip + 74, y + 30)
 
   const row = state.gate === 'NOT' ? state.a : state.a * 2 + state.b
-  drawTable(ctx, w * 0.46, h * 0.22, state.gate, row, 'rgba(76, 201, 240, 0.95)')
+  const rowH = narrow ? 21 : 26
+  const tableX = narrow ? 34 : w * 0.54
+  const tableY = h * (narrow ? 0.53 : 0.22)
+  drawTable(ctx, tableX, tableY, state.gate, row, 'rgba(76, 201, 240, 0.95)', rowH)
 
   const bits = state.gate === 'NOT' ? String(state.a) : `${state.a}${state.b}`
   const decimal = state.gate === 'NOT' ? state.a : state.a * 2 + state.b
   ctx.fillStyle = 'rgba(160, 190, 230, 0.8)'
   ctx.font = '600 13px system-ui, sans-serif'
-  ctx.fillText(`${bits}₂ = ${decimal}₁₀`, w * 0.46, h * 0.22 + 140)
+  if (!narrow) ctx.fillText(`${bits}₂ = ${decimal}₁₀`, tableX, tableY + 146)
+  else if (!challenge) ctx.fillText(`${bits}₂ = ${decimal}₁₀`, w * 0.6, h * 0.75)
 
   if (challenge && targetGate) {
-    drawTable(ctx, w * 0.7, h * 0.5, targetGate, -1, 'rgba(247, 178, 103, 0.95)')
+    const goalX = narrow ? w * 0.56 : w * 0.76
+    drawTable(ctx, goalX, tableY, targetGate, -1, 'rgba(247, 178, 103, 0.95)', rowH)
     ctx.fillStyle = 'rgba(247, 178, 103, 0.9)'
     ctx.font = '600 12px system-ui, sans-serif'
-    ctx.fillText(t('logic.target'), w * 0.7, h * 0.5 - 24)
+    ctx.fillText(t('logic.target'), goalX, tableY - 24)
   }
 }
 
@@ -221,6 +233,11 @@ const shell = new SimShell({
     else if (id === 'a') state.a = Number(value)
     else if (id === 'b') state.b = Number(value)
     update()
+  },
+  dragHint: L('Tap A or B to switch it', 'A या B बदलने के लिए उस पर टैप करें'),
+  grab: (x, y) => switches.find((s) => near(x, y, s.x, s.y, 18))?.id ?? null,
+  drag: (id, _x, _y, start) => {
+    if (start) shell.input(id, 1 - state[id as 'a' | 'b'])
   },
   onButton: (id) => {
     if (id === 'challenge') {

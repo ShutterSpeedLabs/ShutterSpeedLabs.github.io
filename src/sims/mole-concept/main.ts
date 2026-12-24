@@ -1,5 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
+import { readouts } from '../../lib/draw'
 import { L, t } from '../../lib/i18n'
 
 const SUBSTANCES: Record<string, { name: string; hi: string; molarMass: number }> = {
@@ -49,15 +50,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     [`${L('Particles', 'कण')}`, `${(moles() * 6.022).toFixed(2)}×10²³`],
     [`${L('Molar mass', 'आण्विक द्रव्यमान')}`, `${SUBSTANCES[state.substance].molarMass} g/mol`],
   ]
-  rows.forEach(([label, value], i) => {
-    const y = h * 0.32 + i * 36
-    ctx.fillStyle = 'rgba(160, 190, 230, 0.75)'
-    ctx.font = '600 12px system-ui, sans-serif'
-    ctx.fillText(label, bx, y)
-    ctx.fillStyle = 'rgba(232, 238, 247, 0.92)'
-    ctx.font = '700 15px system-ui, sans-serif'
-    ctx.fillText(value, bx + 140, y)
-  })
+  readouts(ctx, rows, bx, h * 0.32, 38, Math.min(140, w * 0.14), w)
 
   if (challenge && target !== null) {
     ctx.fillStyle = 'rgba(247, 178, 103, 0.14)'

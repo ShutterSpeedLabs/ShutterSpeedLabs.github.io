@@ -1,6 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { L, t } from '../../lib/i18n'
 
 interface Dataset {
   id: string
@@ -24,7 +24,7 @@ const accuracy = () => data().points.filter(([x1, x2, y]) => predict(x1, x2) ===
 
 function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.clearRect(0, 0, w, h)
-  const size = Math.min(w * 0.62, h * 0.72)
+  const size = Math.min(w * 0.62, h * (w < 560 ? 0.6 : 0.72))
   const x0 = w * 0.08
   const y0 = h * 0.1
   const toX = (v: number) => x0 + (v / 1) * size
@@ -99,10 +99,10 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const acc = accuracy()
   ctx.fillStyle = 'rgba(232, 238, 247, 0.92)'
   ctx.font = '700 15px system-ui, sans-serif'
-  ctx.fillText(`accuracy = ${(acc * 100).toFixed(0)}%`, x0, y0 + size + 44)
+  ctx.fillText(`${L('accuracy', 'सटीकता')} = ${(acc * 100).toFixed(0)}%`, x0, y0 + size + 42)
   ctx.fillStyle = 'rgba(160, 190, 230, 0.7)'
   ctx.font = '12px system-ui, sans-serif'
-  ctx.fillText(`${data().label} · w₁x₁ + w₂x₂ + b ≥ 0 → 1`, x0, y0 + size + 64)
+  ctx.fillText(`${data().label} · w₁x₁ + w₂x₂ + b ≥ 0 → 1`, x0, y0 + size + 60)
 
   if (challenge) {
     ctx.fillStyle = 'rgba(247, 178, 103, 0.14)'

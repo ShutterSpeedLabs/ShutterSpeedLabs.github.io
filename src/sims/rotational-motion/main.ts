@@ -1,6 +1,7 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { readouts } from '../../lib/draw'
+import { L, t } from '../../lib/i18n'
 
 const state = { torque: 10, mass: 2, radius: 1 }
 let omega = 0
@@ -19,7 +20,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.clearRect(0, 0, w, h)
   const cx = w * 0.34
   const cy = h * 0.48
-  const R = 56 + ((state.radius - 0.3) / 1.7) * 96
+  const R = (56 + ((state.radius - 0.3) / 1.7) * 96) * Math.min(1, w / 640, h / 420)
 
   ctx.beginPath()
   ctx.arc(cx, cy, R, 0, Math.PI * 2)
@@ -77,15 +78,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ['ω', `${omega.toFixed(2)} rad/s`],
     ['KE = ½Iω²', `${ke().toFixed(1)} J`],
   ]
-  rows.forEach(([label, value], i) => {
-    const y = h * 0.28 + i * 40
-    ctx.fillStyle = 'rgba(160, 190, 230, 0.75)'
-    ctx.font = '600 12px system-ui, sans-serif'
-    ctx.fillText(label, bx, y)
-    ctx.fillStyle = 'rgba(232, 238, 247, 0.92)'
-    ctx.font = '700 16px system-ui, sans-serif'
-    ctx.fillText(value, bx + 110, y)
-  })
+  readouts(ctx, rows, bx, h * 0.28, 40, Math.min(110, w * 0.13), w)
 
   if (challenge && target !== null) {
     ctx.fillStyle = 'rgba(247, 178, 103, 0.14)'
@@ -97,7 +90,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.stroke()
     ctx.fillStyle = 'rgba(247, 178, 103, 0.95)'
     ctx.font = '600 12px system-ui, sans-serif'
-    ctx.fillText(`Target α = ${target.toFixed(1)} rad/s²`, w - 210, 33)
+    ctx.fillText(`${L('Target α', 'लक्ष्य α')} = ${target.toFixed(1)} rad/s²`, w - 210, 33)
   }
 }
 

@@ -1,5 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
+import { near } from '../../lib/draw'
 import { L, t } from '../../lib/i18n'
 
 interface Organelle {
@@ -35,6 +36,7 @@ const PLANT: Organelle[] = [
 const state = { cell: 'animal' as 'animal' | 'plant', organelle: 'nucleus' }
 let challenge = false
 let target: string | null = null
+const view = { w: 0, h: 0 }
 
 // Free ribosomes float in the cytoplasm. Animal: spread through the cell. Plant: [x, y] as a
 // fraction of the canvas, measured from the cell's top-left corner, around the vacuole.
@@ -78,6 +80,25 @@ function markerFor(id: string, w: number, h: number): [number, number, number] {
   }
 }
 
+/** The organelle at a point. Small ones win where they overlap a larger one. */
+function organelleAt(x: number, y: number): string | null {
+  const { w, h } = view
+  const spots = list().map((o): [string, number, number, number] => [o.id, ...markerFor(o.id, w, h)])
+  const more = (id: string, dx: number, dy: number, r: number) => spots.push([id, w / 2 + w * dx, h * (0.4 + dy), r])
+  if (state.cell === 'plant') {
+    more('chloroplast', -0.06, 0.22, 26)
+    more('chloroplast', 0.31, -0.16, 26)
+    more('vacuole', 0.11, -0.1, 60)
+    more('vacuole', 0.11, 0.1, 60)
+  } else {
+    more('mitochondria', 0.12, 0.1, 26)
+    more('mitochondria', 0.2, -0.02, 24)
+    more('lysosome', 0.25, 0.05, 14)
+  }
+  const hits = spots.filter(([, sx, sy, r]) => near(x, y, sx, sy, Math.max(r, 14)))
+  return hits.sort((a, b) => a[3] - b[3])[0]?.[0] ?? null
+}
+
 const list = () => (state.cell === 'plant' ? PLANT : ANIMAL)
 const selected = () => list().find((o) => o.id === state.organelle) ?? list()[0]
 
@@ -115,6 +136,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const bottom = cy + h * 0.28
   const r = Math.min(w, h) * 0.1
   const u = Math.min(1, w / 800)
+  Object.assign(view, { w, h })
 
   const hl = (id: string, color: string, fn: () => void) => {
     ctx.save()
@@ -350,6 +372,12 @@ const shell = new SimShell({
       state.organelle = value as string
     }
     update()
+  },
+  dragHint: L('Tap a part of the cell', 'कोशिका के किसी भाग पर टैप करें'),
+  // In a challenge the ring already marks the spot, so tapping it would give the answer away.
+  grab: (x, y) => (challenge ? null : organelleAt(x, y)),
+  drag: (id, _x, _y, start) => {
+    if (start) shell.input('organelle', id)
   },
   onButton: (id) => {
     if (id === 'challenge') {

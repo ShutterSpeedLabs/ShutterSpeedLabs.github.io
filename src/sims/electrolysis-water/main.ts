@@ -33,7 +33,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.fillStyle = color
     ctx.font = '700 14px system-ui, sans-serif'
     ctx.fillText(sign, ex - 5, topY + 48)
-    const tubeH = 110
+    const tubeH = Math.min(110, topY + 14)
     ctx.strokeStyle = 'rgba(160, 190, 230, 0.5)'
     ctx.strokeRect(ex - 17, topY - tubeH + 40, 34, tubeH)
     const fill = Math.min(1, vol / 100) * (tubeH - 6)
@@ -67,7 +67,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     }
   }
 
-  const bx = w * 0.72
+  const bx = Math.min(w * 0.72, w - 125)
   ctx.fillStyle = 'rgba(232, 238, 247, 0.92)'
   ctx.font = '700 15px system-ui, sans-serif'
   ctx.fillText(`${L('Voltage', 'विभवांतर')} = ${state.voltage.toFixed(1)} V`, bx, h * 0.3)
@@ -77,7 +77,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillText(`O₂ = ${o2().toFixed(1)} mL`, bx, h * 0.3 + 48)
   if (state.voltage <= 1.23) {
     ctx.fillStyle = '#f87171'
-    ctx.fillText(L('no reaction below 1.23 V', '1.23 V से नीचे अभिक्रिया नहीं'), bx, h * 0.3 + 74)
+    ctx.fillText(L('no reaction below 1.23 V', '1.23 V से नीचे अभिक्रिया नहीं'), Math.min(bx, w - 172), h * 0.3 + 74)
   }
 
   if (challenge && target !== null) {

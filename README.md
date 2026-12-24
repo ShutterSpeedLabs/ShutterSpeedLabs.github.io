@@ -1,10 +1,10 @@
 # Kautuhal
 
-Interactive math and physics simulations for grades 5–12 that run entirely in the
-browser. No accounts, no backend, no tracking.
+Interactive simulations for kindergarten to Class 12 that run entirely in the browser.
+No accounts, no backend, no tracking.
 
-The catalog has 34 simulations (math, physics, chemistry and biology), each with a
-worksheet and standards mapping at `/teachers/`.
+The catalog has 55 simulations (math, physics, chemistry, biology and computer science)
+in English and Hindi, each with a worksheet and standards mapping at `/teachers/`.
 
 ## Stack
 
@@ -20,6 +20,8 @@ npm install     # install dependencies
 npm run dev     # local dev server with hot reload
 npm run build   # type-check + build static files into dist/
 npm run preview # preview the production build
+npm test        # browser tests: every simulation, the science, and the page features
+npm run thumbs  # retake the catalog pictures (needs a build and a running preview)
 ```
 
 ## Structure
@@ -30,7 +32,10 @@ teachers/index.html            worksheets + standards mapping
 sims/<id>/index.html           one HTML entry per simulation
 src/
   lib/
-    shell.ts                   reusable sim layout (canvas, sliders, score, notes)
+    shell.ts                   the simulation page: layout, controls, dragging, share links, fullscreen
+    header.ts                  the header every page shares
+    cards.ts                   catalog cards, and class/subject/topic helpers
+    theme.ts                   light and dark mode, including canvas colours
     i18n.ts                    UI strings (en, hi)
     registry.ts                simulation catalog + curriculum tags
     worksheets.ts              teacher worksheet content
@@ -48,7 +53,13 @@ public/                        copied as-is (favicon, 404, .htaccess)
 1. Add `sims/<id>/index.html` pointing at `/src/sims/<id>/main.ts`.
 2. Build the sim in `src/sims/<id>/main.ts` with `SimShell` from `src/lib/shell.ts`.
 3. Register it in `src/lib/registry.ts` (title, grades, curriculum tags).
-4. Add the HTML entry to the `input` map in `vite.config.ts`.
+4. Add its id to the list in `tests/smoke.spec.ts`.
+5. Build, run the preview, and take its pictures: `npm run thumbs <id>`.
+
+Draw for a dark stage about 760 × 475 units in size. The shell enlarges the drawing on big
+screens and translates its colours for light mode. Wrap a colour in `raw()` from `theme.ts`
+when it must stay as it is, such as the colour of an indicator. To make something draggable,
+pass `grab`, `drag` and `dragHint` to `SimShell`.
 
 ## Curriculum mapping
 

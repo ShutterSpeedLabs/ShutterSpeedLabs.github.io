@@ -1,6 +1,7 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { handle } from '../../lib/draw'
+import { L as say, t } from '../../lib/i18n'
 
 const DEG = Math.PI / 180
 const SIN_COLOR = '#4cc9f0'
@@ -21,6 +22,8 @@ interface Layout {
   waveX: (deg: number) => number
   waveY: (value: number) => number
 }
+
+let view: Layout | null = null
 
 function layout(w: number, h: number): Layout {
   const pad = 20
@@ -159,6 +162,7 @@ function drawCircle(
   ctx.stroke()
   ctx.setLineDash([])
 
+  handle(ctx, px, py, SIN_COLOR)
   ctx.beginPath()
   ctx.arc(px, py, 6, 0, Math.PI * 2)
   ctx.fillStyle = '#fff'
@@ -256,6 +260,7 @@ function drawWave(ctx: CanvasRenderingContext2D, L: Layout, s: number): void {
 function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.clearRect(0, 0, w, h)
   const L = layout(w, h)
+  view = L
   const rad = state.angle * DEG
   const s = Math.sin(rad)
   const c = Math.cos(rad)
@@ -304,6 +309,11 @@ const shell = new SimShell({
   onInput: (id, value) => {
     if (id === 'angle') state.angle = Number(value)
     update()
+  },
+  dragHint: say('Drag the point around the circle', 'बिंदु को वृत्त पर घुमाएँ'),
+  grab: (x, y) => (view && Math.abs(Math.hypot(x - view.cx, y - view.cy) - view.R) < 26 ? 'angle' : null),
+  drag: (id, x, y) => {
+    if (view) shell.input(id, (Math.atan2(view.cy - y, x - view.cx) / DEG + 360) % 360)
   },
   onButton: (id) => {
     if (id === 'challenge') {

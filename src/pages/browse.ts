@@ -1,126 +1,57 @@
 import '../styles/global.css'
 import '../styles/browse.css'
-import { descriptionsHi, sims, type SimMeta } from '../lib/registry'
-import { getLocale, L, t } from '../lib/i18n'
+import { card, CLASSES, classLabel, simCount, siteFooter, SUBJECTS, subjectLabel, suitsClass, TOPICS, type Subject } from '../lib/cards'
+import { bindHeader, headerHtml } from '../lib/header'
+import { t } from '../lib/i18n'
+import { sims, type SimMeta } from '../lib/registry'
 
-const app = document.querySelector<HTMLDivElement>('#app')!
-const path = location.pathname
-
-const classRange = (sim: SimMeta): [number, number] => {
-  const parse = (v: string) => (v.trim() === 'K' ? 0 : Number(v))
-  const [a, b] = sim.grades.split('–').map(parse)
-  return [a, b ?? a]
+interface Group {
+  href: string
+  label: string
+  members: SimMeta[]
 }
 
-const subjectLabel = (subject: SimMeta['subject']) =>
-  subject === 'math'
-    ? t('home.math')
-    : subject === 'physics'
-      ? t('home.physics')
-      : subject === 'chemistry'
-        ? t('home.chemistry')
-        : subject === 'biology'
-          ? t('home.biology')
-          : t('home.computerScience')
-
-const thumbSymbol = (subject: SimMeta['subject']) =>
-  subject === 'math' ? '∫' : subject === 'physics' ? '⚛' : subject === 'chemistry' ? 'pH' : subject === 'biology' ? '🧬' : '{}'
-
-function card(sim: SimMeta): string {
-  const description = getLocale() === 'hi' ? (descriptionsHi[sim.id] ?? sim.description) : sim.description
-  return `
-    <a class="card" href="${sim.href}">
-      <div class="card-thumb ${sim.subject}" aria-hidden="true">${thumbSymbol(sim.subject)}</div>
-      <div class="card-body">
-        <div class="chips">
-          <span class="chip">${subjectLabel(sim.subject)}</span>
-          <span class="chip ghost">${t('home.grades')} ${sim.grades}</span>
-        </div>
-        <h2>${t(`title.${sim.id}`)}</h2>
-        <p>${description}</p>
-      </div>
-    </a>`
-}
-
-function linkList(items: { href: string; label: string; count: number }[]): string {
-  return `<div class="browse-links">${items
-    .map(
-      (item) =>
-        `<a href="${item.href}"><span>${item.label}</span><span class="browse-count">${item.count}</span></a>`,
-    )
-    .join('')}</div>`
-}
-
-const classes = Array.from({ length: 12 }, (_, i) => {
-  const n = i + 1
-  return {
-    href: `/class/${n}/`,
-    label: L(`Class ${n}`, `कक्षा ${n}`),
-    count: sims.filter((s) => { const [a, b] = classRange(s); return n >= a && n <= b }).length,
-  }
-})
-
-const subjects = (['math', 'physics', 'chemistry', 'biology', 'computer-science'] as const).map((subject) => ({
+const classes: Group[] = CLASSES.map((n) => ({
+  href: `/class/${n}/`,
+  label: classLabel(n),
+  members: sims.filter((sim) => suitsClass(sim, n)),
+}))
+const subjects: Group[] = SUBJECTS.map((subject: Subject) => ({
   href: `/subject/${subject}/`,
   label: subjectLabel(subject),
-  count: sims.filter((s) => s.subject === subject).length,
+  members: sims.filter((sim) => sim.subject === subject),
 }))
-
-const topics = [...new Set(sims.map((s) => s.topic))].map((topic) => ({
+const topics: Group[] = TOPICS.map((topic) => ({
   href: `/topic/${topic}/`,
   label: t(`topic.${topic}`),
-  count: sims.filter((s) => s.topic === topic).length,
+  members: sims.filter((sim) => sim.topic === topic),
 }))
 
-let heading = t('browse.explore')
-let selected: SimMeta[] = sims
-let body = ''
+const links = (title: string, groups: Group[]) => `
+  <h2 class="browse-h2">${title}</h2>
+  <div class="browse-links">
+    ${groups.map((g) => `<a href="${g.href}"><span>${g.label}</span><span class="browse-count">${g.members.length}</span></a>`).join('')}
+  </div>`
 
-const classMatch = path.match(/^\/class\/(\d+)\//)
-const subjectMatch = path.match(/^\/subject\/(math|physics|chemistry|biology|computer-science)\//)
-const topicMatch = path.match(/^\/topic\/([\w-]+)\//)
+// Each class, subject and topic page is this same page showing one group.
+const group = [...classes, ...subjects, ...topics].find((g) => location.pathname.startsWith(g.href))
+const heading = group ? group.label : t('browse.explore')
+if (group) document.title = `${heading} · Kautuhal`
 
-if (classMatch) {
-  const n = Number(classMatch[1])
-  heading = L(`Class ${n}`, `कक्षा ${n}`)
-  selected = sims.filter((s) => { const [a, b] = classRange(s); return n >= a && n <= b })
-} else if (subjectMatch) {
-  heading = subjectLabel(subjectMatch[1] as SimMeta['subject'])
-  selected = sims.filter((s) => s.subject === subjectMatch[1])
-} else if (topicMatch) {
-  heading = t(`topic.${topicMatch[1]}`)
-  selected = sims.filter((s) => s.topic === topicMatch[1])
-} else {
-  body = `
-    <h2 class="browse-h2">${t('browse.classes')}</h2>
-    ${linkList(classes)}
-    <h2 class="browse-h2">${t('browse.subjects')}</h2>
-    ${linkList(subjects)}
-    <h2 class="browse-h2">${t('browse.topics')}</h2>
-    ${linkList(topics)}`
-}
-
-app.innerHTML = `
-  <header class="site-header">
-    <a class="brand" href="/">
-      <img class="brand-owl" src="/owl.svg" alt="" width="30" height="30" />
-      <span>Kautuhal</span>
-    </a>
-    <nav class="top-nav" aria-label="Browse">
-      <a href="/">${t('home.simulations')}</a>
-      <a href="/teachers/">${t('home.teacherMaterials')}</a>
-    </nav>
-  </header>
+document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
+  ${headerHtml('browse')}
   <main class="home">
     <section class="hero">
       <p class="eyebrow">${t('browse.title')}</p>
       <h1>${heading}</h1>
     </section>
     ${
-      body ||
-      `<p class="results-count">${selected.length} ${L('simulations', 'सिमुलेशन')}</p>
-       <section class="cards" aria-label="${heading}">${selected.map(card).join('')}</section>`
+      group
+        ? `<p class="results-count">${simCount(group.members.length)}</p>
+           <section class="cards" aria-label="${heading}">${group.members.map(card).join('')}</section>`
+        : links(t('browse.classes'), classes) + links(t('browse.subjects'), subjects) + links(t('browse.topics'), topics)
     }
   </main>
-  <footer class="site-footer">${t('home.tagline')} · ${t('home.footer')} · <a href="/teachers/">${t('home.teacherMaterials')}</a></footer>
+  ${siteFooter()}
 `
+bindHeader()
