@@ -1,4 +1,5 @@
 import '../../styles/global.css'
+import { elementName } from '../../lib/elements'
 import { SimShell } from '../../lib/shell'
 import { L, t } from '../../lib/i18n'
 
@@ -114,7 +115,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillText(el.symbol, cx - 14, cy + 9)
 
   const rows: [string, string][] = [
-    [L('Element', 'तत्व'), `${el.name} (${el.symbol})`],
+    [L('Element', 'तत्व'), `${elementName(el)} (${el.symbol})`],
     [`${L('Protons', 'प्रोटॉन')}`, String(el.z)],
     [`${L('Neutrons', 'न्यूट्रॉन')}`, String(state.neutrons)],
     [`${L('Electrons', 'इलेक्ट्रॉन')}`, String(el.z)],
@@ -169,7 +170,7 @@ const shell = new SimShell({
     {
       id: 'element',
       label: t('atom.element'),
-      options: ELEMENTS.map((e) => ({ value: String(e.z), label: `${e.symbol} · ${e.name}` })),
+      options: ELEMENTS.map((e) => ({ value: String(e.z), label: `${e.symbol} · ${elementName(e)}` })),
       value: String(state.element.z),
     },
   ],

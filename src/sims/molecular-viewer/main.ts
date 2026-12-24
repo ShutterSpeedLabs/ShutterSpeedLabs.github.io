@@ -260,7 +260,7 @@ function makeTarget(): number {
 function update(): void {
   const m = current()
   shell.setEquation(
-    `\\begin{gathered} \\mathrm{${m.latex}} \\\\ M = ${m.molarMass}\\ \\text{g/mol} \\qquad ${m.atoms.length}\\ \\text{atoms} \\end{gathered}`,
+    `\\begin{gathered} \\mathrm{${m.latex}} \\\\ M = ${m.molarMass}\\ \\text{g/mol} \\qquad ${m.atoms.length}\\ \\text{${L('atoms', 'परमाणु')}} \\end{gathered}`,
   )
   if (challenge && target !== null) {
     shell.showScore(true, Math.max(0, Math.round(100 - (Math.abs(m.molarMass - target) / target) * 100)))

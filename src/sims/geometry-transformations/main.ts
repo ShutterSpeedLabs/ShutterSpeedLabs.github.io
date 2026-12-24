@@ -226,13 +226,15 @@ function fmtPoint(pt: [number, number]): string {
 function update(): void {
   const first = applyTo(SHAPE[0], state)
   const ops: string[] = []
-  if (state.scale !== 1) ops.push(`\\text{scale } ${state.scale}`)
-  if (state.angle !== 0) ops.push(`\\text{rotate } ${state.angle}^\\circ`)
+  if (state.scale !== 1) ops.push(`\\text{${L('scale', 'मापक')} } ${state.scale}`)
+  if (state.angle !== 0) ops.push(`\\text{${L('rotate', 'घूर्णन')} } ${state.angle}^\\circ`)
   if (state.reflect !== 'none') {
-    ops.push(`\\text{reflect } ${state.reflect === 'x' ? 'x\\text{-axis}' : state.reflect === 'y' ? 'y\\text{-axis}' : 'y=x'}`)
+    ops.push(`\\text{${L('reflect', 'प्रतिबिंब')} } ${state.reflect === 'x' ? `x\\text{${L('-axis', '-अक्ष')}}` : state.reflect === 'y' ? `y\\text{${L('-axis', '-अक्ष')}}` : 'y=x'}`)
   }
-  if (state.dx !== 0 || state.dy !== 0) ops.push(`\\text{translate } (${state.dx},\\ ${state.dy})`)
-  const opText = ops.length ? ops.join(' \\to ') : '\\text{identity}'
+  if (state.dx !== 0 || state.dy !== 0) ops.push(`\\text{${L('translate', 'स्थानांतरण')} } (${state.dx},\\ ${state.dy})`)
+  // Two steps to a line, so all four fit the panel.
+  const opLines = [ops.slice(0, 2), ops.slice(2)].filter((line) => line.length).map((line) => line.join(' \\to '))
+  const opText = ops.length ? opLines.join(' \\to \\\\ ') : `\\text{${L('identity', 'कोई बदलाव नहीं')}}`
   shell.setEquation(
     `\\begin{gathered} A${fmtPoint(SHAPE[0])} \\to A'${fmtPoint(first)} \\\\ ${opText} \\end{gathered}`,
   )

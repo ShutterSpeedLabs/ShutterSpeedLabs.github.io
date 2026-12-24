@@ -84,7 +84,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillStyle = 'rgba(160, 190, 230, 0.7)'
   ctx.font = '600 12px system-ui, sans-serif'
   ctx.textAlign = 'center'
-  ctx.fillText('galvanometer', gx, gy + 92)
+  ctx.fillText(L('galvanometer', 'गैल्वेनोमीटर'), gx, gy + 92)
   ctx.textAlign = 'left'
 
   const sign = Math.sign(e)
@@ -148,8 +148,8 @@ function loop(now: number): void {
 }
 
 const shell = new SimShell({
-  title: t('title.emi'),
-  subtitle: t('sub.emi'),
+  title: t('title.electromagnetic-induction'),
+  subtitle: t('sub.electromagnetic-induction'),
   sliders: [
     { id: 'speed', label: t('emi.speed'), min: 0.5, max: 5, step: 0.1, value: state.speed, format: (v) => v.toFixed(1) },
     { id: 'turns', label: t('emi.turns'), min: 5, max: 50, step: 1, value: state.turns, format: (v) => String(Math.round(v)) },

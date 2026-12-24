@@ -1,4 +1,5 @@
 import '../../styles/global.css'
+import { elementName } from '../../lib/elements'
 import { SimShell } from '../../lib/shell'
 import { L, t } from '../../lib/i18n'
 
@@ -38,7 +39,7 @@ const ELEMENTS: El[] = [
 function groupLatex({ col }: El): string {
   const group = col < 2 ? col + 1 : col + 11
   const uk = col === 7 ? 0 : col + 1
-  return group === uk ? String(group) : `${group}\\ (\\text{UK: } ${uk})`
+  return group === uk ? String(group) : `${group}\\ (\\text{${L('UK', 'ब्रिटेन')}: } ${uk})`
 }
 
 const state = { z: 6 }
@@ -80,7 +81,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const cur = el()
   ctx.fillStyle = 'rgba(232, 238, 247, 0.92)'
   ctx.font = '700 16px system-ui, sans-serif'
-  ctx.fillText(`${cur.symbol} · ${cur.name} · Z = ${state.z}`, ox, infoY)
+  ctx.fillText(`${cur.symbol} · ${elementName(cur)} · Z = ${state.z}`, ox, infoY)
 
   const barW = Math.min(420, w - 120)
   ctx.fillStyle = 'rgba(10, 18, 32, 0.9)'
@@ -166,7 +167,7 @@ function makeTarget(): El {
 function update(): void {
   const cur = el()
   shell.setEquation(
-    `\\begin{gathered} {}_{${state.z}}\\mathrm{${cur.symbol}} \\qquad r \\approx ${cur.radius}\\ \\text{pm} \\\\ \\text{period} = ${cur.row + 1} \\qquad \\text{group} = ${groupLatex(cur)} \\end{gathered}`,
+    `\\begin{gathered} {}_{${state.z}}\\mathrm{${cur.symbol}} \\qquad r \\approx ${cur.radius}\\ \\text{pm} \\\\ \\text{${L('period', 'आवर्त')}} = ${cur.row + 1} \\qquad \\text{${L('group', 'समूह')}} = ${groupLatex(cur)} \\end{gathered}`,
   )
   if (challenge && target) shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(state.z - (ELEMENTS.indexOf(target) + 1)) * 8)))
   else shell.showScore(false)

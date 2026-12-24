@@ -102,8 +102,10 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.closePath()
     ctx.fill()
     ctx.font = '600 12px system-ui, sans-serif'
+    const roomOnRight = tx < w - 64
+    ctx.textAlign = roomOnRight ? 'left' : 'right'
+    ctx.fillText(`${targetX.toFixed(0)} m`, roomOnRight ? tx + 26 : tx - 6, groundY - 34)
     ctx.textAlign = 'left'
-    ctx.fillText(`${targetX.toFixed(0)} m`, tx + 26, groundY - 34)
   }
 
   ctx.save()
@@ -272,7 +274,7 @@ function makeTarget(): number {
 function update(): void {
   const p = posAt(elapsed)
   shell.setEquation(
-    `\\begin{gathered} x = ${p.x.toFixed(1)}\\ \\text{m},\\quad y = ${Math.max(0, p.y).toFixed(1)}\\ \\text{m},\\quad t = ${elapsed.toFixed(1)}\\ \\text{s} \\\\ \\text{range} = ${range().toFixed(1)}\\ \\text{m} \\qquad h_{max} = ${apex().toFixed(1)}\\ \\text{m} \\end{gathered}`,
+    `\\begin{gathered} x = ${p.x.toFixed(1)}\\ \\text{m},\\quad y = ${Math.max(0, p.y).toFixed(1)}\\ \\text{m},\\quad t = ${elapsed.toFixed(1)}\\ \\text{s} \\\\ \\text{${L('range', 'परास')}} = ${range().toFixed(1)}\\ \\text{m} \\qquad h_{max} = ${apex().toFixed(1)}\\ \\text{m} \\end{gathered}`,
   )
   if (challenge && targetX !== null) {
     shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(range() - targetX) * 3)))

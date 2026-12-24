@@ -233,7 +233,7 @@ function makeTarget(): number {
 
 function update(): void {
   shell.setEquation(
-    `\\begin{gathered} n = ${state.rows} \\qquad p = ${state.p.toFixed(2)} \\\\ \\text{mean bin} = np = ${(state.rows * state.p).toFixed(2)} \\qquad \\text{balls} = ${total} \\end{gathered}`,
+    `\\begin{gathered} n = ${state.rows} \\qquad p = ${state.p.toFixed(2)} \\\\ \\text{${L('mean bin', 'औसत बिन')}} = np = ${(state.rows * state.p).toFixed(2)} \\qquad \\text{${L('balls', 'गेंदें')}} = ${total} \\end{gathered}`,
   )
   if (challenge && target !== null) shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(state.rows * state.p - target) * 10)))
   else shell.showScore(false)

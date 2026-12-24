@@ -186,7 +186,7 @@ const shell = new SimShell({
   title: t('title.plate-tectonics'),
   subtitle: t('sub.plate-tectonics'),
   sliders: [
-    { id: 'speed', label: t('plate.speed'), min: 1, max: 8, step: 1, value: state.speed, format: (v) => `${Math.round(v)} cm/yr` },
+    { id: 'speed', label: t('plate.speed'), min: 1, max: 8, step: 1, value: state.speed, format: (v) => `${Math.round(v)} ${L('cm/yr', 'cm/वर्ष')}` },
   ],
   selects: [
     {
@@ -242,7 +242,7 @@ function makeTarget(): Boundary {
 
 function update(): void {
   shell.setEquation(
-    `\\begin{gathered} \\text{${state.type} boundary} \\\\ v = ${state.speed}\\ \\text{cm/yr} \\end{gathered}`,
+    `\\begin{gathered} \\text{${L(`${state.type} boundary`, `${t(`plate.${state.type}`)} सीमा`)}} \\\\ v = ${state.speed}\\ \\text{${L('cm/yr', 'cm/वर्ष')}} \\end{gathered}`,
   )
   if (challenge && target) shell.showScore(true, state.type === target ? 100 : 0)
   else shell.showScore(false)

@@ -151,7 +151,7 @@ function makeTarget(): number {
 function update(): void {
   const { hundreds, tens, ones } = digits()
   shell.setEquation(
-    `\\begin{gathered} ${state.number} = ${hundreds} \\times 100 + ${tens} \\times 10 + ${ones} \\times 1 \\\\ \\text{${hundreds}H + ${tens}T + ${ones}O} \\end{gathered}`,
+    `\\begin{gathered} ${state.number} = ${hundreds} \\times 100 + ${tens} \\times 10 + ${ones} \\times 1 \\\\ \\text{${L(`${hundreds}H + ${tens}T + ${ones}O`, `${hundreds} सै + ${tens} द + ${ones} इ`)}} \\end{gathered}`,
   )
   if (challenge && target !== null) {
     shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(state.number - target) / 9)))

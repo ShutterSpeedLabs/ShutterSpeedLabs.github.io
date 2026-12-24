@@ -1,6 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { L, t } from '../../lib/i18n'
 
 const A = 0
 const B = 2
@@ -227,7 +227,7 @@ function update(): void {
   const approx = riemann(fn.fn, state.n, state.rule)
   const errPct = Math.abs(exact) < 1e-9 ? 0 : (Math.abs(approx - exact) / Math.abs(exact)) * 100
   shell.setEquation(
-    `\\begin{gathered} \\int_0^2 ${fn.latex}\\,dx \\approx ${approx.toFixed(3)} \\\\ \\text{exact} = ${exact.toFixed(3)} \\qquad \\text{error} = ${errPct.toFixed(1)}\\% \\end{gathered}`,
+    `\\begin{gathered} \\int_0^2 ${fn.latex}\\,dx \\approx ${approx.toFixed(3)} \\\\ \\text{${L('exact', 'सही मान')}} = ${exact.toFixed(3)} \\qquad \\text{${L('error', 'त्रुटि')}} = ${errPct.toFixed(1)}\\% \\end{gathered}`,
   )
   if (challenge) shell.showScore(true, Math.max(0, Math.round(100 - errPct * 5)))
   else shell.showScore(false)

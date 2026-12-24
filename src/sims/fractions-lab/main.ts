@@ -1,6 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { L, t } from '../../lib/i18n'
 
 const A_COLOR = '#4cc9f0'
 const B_COLOR = '#f7b267'
@@ -153,7 +153,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.textAlign = 'left'
 
   if (challenge && target) {
-    drawBar(ctx, barX, h * 0.44, barW, barH, target.den, target.num, T_COLOR, 'Target')
+    drawBar(ctx, barX, h * 0.44, barW, barH, target.den, target.num, T_COLOR, L('Target', 'लक्ष्य'))
   }
 
   drawNumberLine(ctx, w, h, vA, vB)

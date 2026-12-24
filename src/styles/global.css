@@ -179,7 +179,7 @@ a.card:hover .card-thumb img { transform: scale(1.04); }
 }
 .side > * { flex: none; }
 .equation {
-  min-height: 62px; display: flex; align-items: center; justify-content: center;
+  min-height: 62px; display: flex; align-items: center; justify-content: safe center;
   overflow-x: auto; background: var(--stage); border: 1px solid var(--line);
   border-radius: 12px; padding: 4px 12px;
 }

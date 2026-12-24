@@ -98,6 +98,8 @@ for (const id of sims) {
 test('home catalog lists every sim', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('a.card')).toHaveCount(sims.length)
+  // A missing translation shows its key, such as "title.unit-circle".
+  await expect(page.locator('a.card h2', { hasText: /^title\./ })).toHaveCount(0)
 })
 
 test('teachers page has a worksheet per sim', async ({ page }) => {

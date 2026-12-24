@@ -119,7 +119,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillStyle = 'rgba(160, 190, 230, 0.65)'
   ctx.font = '11px system-ui, sans-serif'
   ctx.fillText(L('net O₂ rate vs light', 'प्रकाश के साथ शुद्ध O₂ दर'), gx0, gy0 - 10)
-  ctx.fillText('light →', gx1 - 46, toY(0) + 18)
+  ctx.fillText(L('light →', 'प्रकाश →'), gx1 - 46, toY(0) + 18)
 
   if (challenge && target !== null) {
     ctx.fillStyle = 'rgba(247, 178, 103, 0.14)'
@@ -185,7 +185,7 @@ function makeTarget(): number {
 function update(): void {
   const rate = net()
   shell.setEquation(
-    `\\begin{gathered} 6CO_2 + 6H_2O \\xrightarrow{\\text{light}} C_6H_{12}O_6 + 6O_2 \\\\ \\text{net } O_2 = ${rate.toFixed(2)} \\quad \\text{${rate >= 0 ? 'photosynthesis' : 'respiration'}} \\end{gathered}`,
+    `\\begin{gathered} 6CO_2 + 6H_2O \\xrightarrow{\\text{${L('light', 'प्रकाश')}}} C_6H_{12}O_6 + 6O_2 \\\\ \\text{${L('net', 'शुद्ध')} } O_2 = ${rate.toFixed(2)} \\quad \\text{${rate >= 0 ? L('photosynthesis', 'प्रकाश संश्लेषण') : L('respiration', 'श्वसन')}} \\end{gathered}`,
   )
   if (challenge && target !== null) {
     shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(rate - target) * 100)))

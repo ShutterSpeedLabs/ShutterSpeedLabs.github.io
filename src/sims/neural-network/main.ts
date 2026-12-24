@@ -178,7 +178,7 @@ const shell = new SimShell({
 function update(): void {
   const acc = accuracy()
   shell.setEquation(
-    `\\begin{gathered} \\hat{y} = \\text{step}(w_1x_1 + w_2x_2 + b) \\\\ w_1 = ${state.w1.toFixed(1)},\\ w_2 = ${state.w2.toFixed(1)},\\ b = ${state.b.toFixed(1)} \\\\ \\text{accuracy} = ${(acc * 100).toFixed(0)}\\% \\end{gathered}`,
+    `\\begin{gathered} \\hat{y} = \\text{${L('step', 'स्टेप')}}(w_1x_1 + w_2x_2 + b) \\\\ w_1 = ${state.w1.toFixed(1)},\\ w_2 = ${state.w2.toFixed(1)},\\ b = ${state.b.toFixed(1)} \\\\ \\text{${L('accuracy', 'सटीकता')}} = ${(acc * 100).toFixed(0)}\\% \\end{gathered}`,
   )
   if (challenge) shell.showScore(true, Math.round(acc * 100))
   else shell.showScore(false)

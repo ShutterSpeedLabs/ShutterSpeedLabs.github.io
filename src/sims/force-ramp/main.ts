@@ -125,7 +125,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     arrow(ctx, blockX, blockY, blockX + vec.dx, blockY + vec.dy, vec.color)
     ctx.fillStyle = vec.color
     ctx.font = '600 12px system-ui, sans-serif'
-    ctx.fillText(vec.label, blockX + vec.dx + 6, blockY + vec.dy + 4)
+    const labelX = Math.min(w - 22, blockX + vec.dx + 6)
+    ctx.fillText(vec.label, labelX, Math.max(14, Math.min(h - 6, blockY + vec.dy + 4)))
   }
 
   ctx.fillStyle = 'rgba(232, 238, 247, 0.65)'

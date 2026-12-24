@@ -133,7 +133,7 @@ function makeTarget(): number {
 
 function update(): void {
   shell.setEquation(
-    `\\begin{gathered} \\text{sides} = ${state.sides} \\\\ \\text{corners} = ${state.sides} \\end{gathered}`,
+    `\\begin{gathered} \\text{${L('sides', 'भुजाएँ')}} = ${state.sides} \\\\ \\text{${L('corners', 'कोने')}} = ${state.sides} \\end{gathered}`,
   )
   if (challenge && target !== null) {
     shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(state.sides - target) * 30)))

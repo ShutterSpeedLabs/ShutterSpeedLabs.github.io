@@ -36,7 +36,7 @@ const links = (title: string, groups: Group[]) => `
 // Each class, subject and topic page is this same page showing one group.
 const group = [...classes, ...subjects, ...topics].find((g) => location.pathname.startsWith(g.href))
 const heading = group ? group.label : t('browse.explore')
-if (group) document.title = `${heading} · Kautuhal`
+document.title = `${group ? heading : t('browse.title')} · Kautuhal`
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   ${headerHtml('browse')}

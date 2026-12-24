@@ -241,10 +241,10 @@ function update(): void {
   const planet = focusPlanet()
   const targetLine =
     challenge && target
-      ? `\\\\ \\text{Target } T \\approx ${target.period.toFixed(2)}\\ \\text{yr}`
+      ? `\\\\ \\text{${L('Target', 'लक्ष्य')} } T \\approx ${target.period.toFixed(2)}\\ \\text{${L('yr', 'वर्ष')}}`
       : ''
   shell.setEquation(
-    `\\begin{gathered} \\text{${planet.name}} \\qquad T = ${planet.period.toFixed(2)}\\ \\text{yr} \\\\ T^2 = ${(planet.period * planet.period).toFixed(2)} \\qquad a^3 = ${(planet.au ** 3).toFixed(2)}${targetLine} \\end{gathered}`,
+    `\\begin{gathered} \\text{${L(planet.name, planet.hi)}} \\qquad T = ${planet.period.toFixed(2)}\\ \\text{${L('yr', 'वर्ष')}} \\\\ T^2 = ${(planet.period * planet.period).toFixed(2)} \\qquad a^3 = ${(planet.au ** 3).toFixed(2)}${targetLine} \\end{gathered}`,
   )
   if (challenge && target) {
     const diff = Math.abs(planet.period - target.period) / target.period

@@ -1,6 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { L, t } from '../../lib/i18n'
 
 type WaveKey = 'square' | 'saw' | 'triangle'
 
@@ -224,7 +224,7 @@ function error(): number {
 function update(): void {
   const err = error()
   shell.setEquation(
-    `\\begin{gathered} f(t) \\approx \\sum a_k \\sin(kt) \\\\ n = ${state.n} \\qquad \\text{error} = ${err.toFixed(2)} \\end{gathered}`,
+    `\\begin{gathered} f(t) \\approx \\sum a_k \\sin(kt) \\\\ n = ${state.n} \\qquad \\text{${L('error', 'त्रुटि')}} = ${err.toFixed(2)} \\end{gathered}`,
   )
   if (challenge) shell.showScore(true, Math.max(0, Math.round(100 - err * 120)))
   else shell.showScore(false)

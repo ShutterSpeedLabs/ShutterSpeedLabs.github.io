@@ -146,13 +146,13 @@ function update(): void {
   const roots =
     state.a === 0
       ? state.b === 0
-        ? '\\text{no real roots}'
+        ? `\\text{${L('no real roots', 'कोई वास्तविक मूल नहीं')}}`
         : `x = ${(-state.c / state.b).toFixed(2)}`
       : disc < 0
-        ? '\\text{no real roots}'
+        ? `\\text{${L('no real roots', 'कोई वास्तविक मूल नहीं')}}`
         : `x = ${((-state.b + Math.sqrt(disc)) / (2 * state.a)).toFixed(2)},\\ ${((-state.b - Math.sqrt(disc)) / (2 * state.a)).toFixed(2)}`
   const vertexText =
-    state.a === 0 ? '\\text{linear}' : `\\text{vertex } (${vx.toFixed(1)},\\ ${vy.toFixed(1)})`
+    state.a === 0 ? `\\text{${L('linear', 'रैखिक')}}` : `\\text{${L('vertex', 'शीर्ष')} } (${vx.toFixed(1)},\\ ${vy.toFixed(1)})`
   shell.setEquation(
     `\\begin{gathered} y = ${aTerm(state.a)}${bTerm(state.b)}${cTerm(state.c)} \\\\ D = ${disc.toFixed(2)} \\qquad ${vertexText} \\\\ ${roots} \\end{gathered}`,
   )

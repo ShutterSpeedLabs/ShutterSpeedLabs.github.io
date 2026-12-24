@@ -1,6 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { L, t } from '../../lib/i18n'
 
 const state = { kf: 0.6, kr: 0.3, initialA: 6 }
 let A = state.initialA
@@ -86,8 +86,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 
   ctx.fillStyle = 'rgba(160, 190, 230, 0.65)'
   ctx.font = '11px system-ui, sans-serif'
-  ctx.fillText('concentration vs time', gx0, gy0 - 10)
-  ctx.fillText('dashed = equilibrium prediction', gx0, gy1 + 18)
+  ctx.fillText(L('concentration vs time', 'समय के साथ सांद्रता'), gx0, gy0 - 10)
+  ctx.fillText(L('dashed = equilibrium prediction', 'टूटी रेखा = साम्य पर मान'), gx0, gy1 + 18)
 
   if (challenge && target !== null) {
     ctx.fillStyle = 'rgba(247, 178, 103, 0.14)'
@@ -125,8 +125,8 @@ function loop(now: number): void {
 }
 
 const shell = new SimShell({
-  title: t('title.equilibrium'),
-  subtitle: t('sub.equilibrium'),
+  title: t('title.chemical-equilibrium'),
+  subtitle: t('sub.chemical-equilibrium'),
   sliders: [
     { id: 'kf', label: t('eq.kf'), min: 0.1, max: 2, step: 0.1, value: state.kf, format: (v) => v.toFixed(1) },
     { id: 'kr', label: t('eq.kr'), min: 0.1, max: 2, step: 0.1, value: state.kr, format: (v) => v.toFixed(1) },

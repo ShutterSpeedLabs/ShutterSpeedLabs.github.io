@@ -1,7 +1,7 @@
 import '../../styles/global.css'
 import { arrow } from '../../lib/draw'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { L, t } from '../../lib/i18n'
 
 const state = { f: 50, R: 20, L: 0.2, C: 10 }
 const V = 10
@@ -90,7 +90,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const degrees = (ph * 180) / Math.PI
   ctx.fillStyle = 'rgba(160, 190, 230, 0.8)'
   ctx.font = '13px system-ui, sans-serif'
-  ctx.fillText(`phase φ = ${degrees.toFixed(1)}°`, gx0, gy + 34)
+  ctx.fillText(`${L('phase', 'कला')} φ = ${degrees.toFixed(1)}°`, gx0, gy + 34)
   if (Math.abs(state.f - f0()) < 2) {
     ctx.fillStyle = '#4ade80'
     ctx.font = '700 15px system-ui, sans-serif'

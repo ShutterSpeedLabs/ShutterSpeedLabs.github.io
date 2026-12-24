@@ -42,7 +42,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 
   ctx.fillStyle = 'rgba(160, 190, 230, 0.7)'
   ctx.font = '12px system-ui, sans-serif'
-  ctx.fillText(`${state.mass} g · ${SUBSTANCES[state.substance].name}`, cx - bw / 2, botY + 22)
+  ctx.fillText(`${state.mass} g · ${L(SUBSTANCES[state.substance].name, SUBSTANCES[state.substance].hi)}`, cx - bw / 2, botY + 22)
 
   const bx = w * 0.66
   const rows: [string, string][] = [

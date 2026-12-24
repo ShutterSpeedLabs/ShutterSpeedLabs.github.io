@@ -46,7 +46,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillStyle = 'rgba(160, 190, 230, 0.7)'
   ctx.font = '12px system-ui, sans-serif'
   ctx.fillText(`${state.volume.toFixed(2)} L`, cx - bw / 2, topY - 10)
-  ctx.fillText(`${state.mass} g · ${SOLUTES[state.solute].name}`, cx - bw / 2, botY + 22)
+  ctx.fillText(`${state.mass} g · ${L(SOLUTES[state.solute].name, SOLUTES[state.solute].hi)}`, cx - bw / 2, botY + 22)
 
   const bx = w * 0.68
   const m = molarity()

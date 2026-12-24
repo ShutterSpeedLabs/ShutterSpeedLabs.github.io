@@ -185,7 +185,7 @@ function update(): void {
   const right = state.c
   const lhs = `${state.a}x${state.b > 0 ? ` + ${state.b}` : ''}`
   shell.setEquation(
-    `\\begin{gathered} ${lhs} = ${state.c} \\\\ x = ${state.x} \\qquad \\text{left} = ${left} \\qquad \\text{right} = ${right} \\end{gathered}`,
+    `\\begin{gathered} ${lhs} = ${state.c} \\\\ x = ${state.x} \\qquad \\text{${L('left', 'बायाँ')}} = ${left} \\qquad \\text{${L('right', 'दायाँ')}} = ${right} \\end{gathered}`,
   )
   if (challenge && target) shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(left - right) * 10)))
   else shell.showScore(false)

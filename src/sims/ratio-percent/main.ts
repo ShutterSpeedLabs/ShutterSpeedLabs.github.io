@@ -106,7 +106,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.stroke()
     ctx.fillStyle = 'rgba(247, 178, 103, 0.95)'
     ctx.font = '600 12px system-ui, sans-serif'
-    ctx.fillText(`Target = ${fmt(target)}`, w - 186, 33)
+    ctx.fillText(`${L('Target', 'लक्ष्य')} = ${fmt(target)}`, w - 186, 33)
   }
 }
 

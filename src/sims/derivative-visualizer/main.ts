@@ -45,7 +45,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 
   ctx.fillStyle = 'rgba(247, 178, 103, 0.9)'
   ctx.font = '600 12px system-ui, sans-serif'
-  ctx.fillText(`h = ${state.h.toFixed(1)}`, (plot.toX(state.a) + plot.toX(x2)) / 2 - 18, plot.toY(f.fn(state.a)) + 16)
+  ctx.fillText(`h = ${state.h.toFixed(1)}`, (plot.toX(state.a) + plot.toX(x2)) / 2 - 18, Math.max(14, Math.min(h - 6, plot.toY(f.fn(state.a)) + 16)))
 
   handle(ctx, plot.toX(state.a), plot.toY(f.fn(state.a)), '#f7b267')
   handle(ctx, plot.toX(x2), plot.toY(f.fn(x2)), '#f7b267')
@@ -136,7 +136,7 @@ function update(): void {
   const f = functions[state.fn]
   const secant = (f.fn(state.a + state.h) - f.fn(state.a)) / state.h
   shell.setEquation(
-    `\\begin{gathered} f(x) = ${f.latex} \\qquad a = ${state.a.toFixed(2)} \\\\ f'(a) = ${f.d(state.a).toFixed(2)} \\qquad h = ${state.h.toFixed(1)} \\\\ \\text{secant} = ${secant.toFixed(2)} \\end{gathered}`,
+    `\\begin{gathered} f(x) = ${f.latex} \\qquad a = ${state.a.toFixed(2)} \\\\ f'(a) = ${f.d(state.a).toFixed(2)} \\qquad h = ${state.h.toFixed(1)} \\\\ \\text{${L('secant', 'छेदक')}} = ${secant.toFixed(2)} \\end{gathered}`,
   )
   if (challenge && target !== null) shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(f.d(state.a) - target) * 12)))
   else shell.showScore(false)

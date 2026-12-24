@@ -61,6 +61,8 @@ export function readouts(
 }
 
 export interface Plot {
+  width: number
+  height: number
   xMin: number
   xMax: number
   yMin: number
@@ -86,6 +88,8 @@ export function createPlot(
   const xMid = (xMin + xMax) / 2
   const yMid = (yMin + yMax) / 2
   return {
+    width: w,
+    height: h,
     xMin,
     xMax,
     yMin,
@@ -201,9 +205,11 @@ export function plotDot(
   ctx.strokeStyle = '#0a1220'
   ctx.lineWidth = 2
   ctx.stroke()
-  if (label) {
+  const visible = px >= 0 && px <= plot.width && py >= 0 && py <= plot.height
+  if (label && visible) {
     ctx.fillStyle = color
     ctx.font = '600 11px system-ui, sans-serif'
-    ctx.fillText(label, px + 8, py - 8)
+    const wide = ctx.measureText(label).width
+    ctx.fillText(label, px + 8 + wide > plot.width ? px - 8 - wide : px + 8, Math.max(12, py - 8))
   }
 }

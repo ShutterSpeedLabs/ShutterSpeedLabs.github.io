@@ -31,7 +31,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillRect(plateX, cy - plateH / 2, 14, plateH)
   ctx.fillStyle = 'rgba(232, 238, 247, 0.8)'
   ctx.font = '600 12px system-ui, sans-serif'
-  ctx.fillText(METALS[state.metal].name, plateX - 4, cy + plateH / 2 + 20)
+  ctx.fillText(L(METALS[state.metal].name, METALS[state.metal].hi), plateX - 4, cy + plateH / 2 + 20)
 
   // 4 × 10¹⁴ Hz is red light and 7.5 × 10¹⁴ Hz is violet; anything above is ultraviolet.
   const hue = Math.min(275, Math.max(0, ((state.frequency - 4) / 3.5) * 270))
@@ -106,7 +106,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillStyle = 'rgba(160, 190, 230, 0.65)'
   ctx.font = '11px system-ui, sans-serif'
   ctx.fillText(`KE_max (eV)`, gx0 + 4, gy0 - 8)
-  ctx.fillText('frequency →', gx1 - 66, gy1 + 18)
+  ctx.fillText(L('frequency →', 'आवृत्ति →'), gx1 - 66, gy1 + 18)
   ctx.fillStyle = 'rgba(242, 95, 92, 0.9)'
   ctx.fillText(`f₀ = ${x0.toFixed(1)}`, toX(x0) + 4, gy1 - 4)
 
@@ -133,8 +133,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 }
 
 const shell = new SimShell({
-  title: t('title.photoelectric'),
-  subtitle: t('sub.photoelectric'),
+  title: t('title.photoelectric-effect'),
+  subtitle: t('sub.photoelectric-effect'),
   sliders: [
     { id: 'frequency', label: t('pe.frequency'), min: 4, max: 15, step: 0.1, value: state.frequency, format: (v) => v.toFixed(1) },
     { id: 'intensity', label: t('pe.intensity'), min: 0, max: 100, step: 5, value: state.intensity, format: (v) => String(Math.round(v)) },
@@ -143,7 +143,7 @@ const shell = new SimShell({
     {
       id: 'metal',
       label: t('pe.metal'),
-      options: Object.entries(METALS).map(([value, m]) => ({ value, label: `${m.name} (φ = ${m.work} eV)` })),
+      options: Object.entries(METALS).map(([value, m]) => ({ value, label: `${L(m.name, m.hi)} (φ = ${m.work} eV)` })),
       value: state.metal,
     },
   ],

@@ -249,6 +249,7 @@ export class SimShell {
       </main>
     `
     bindHeader()
+    document.title = `${options.title} · Kautuhal`
 
     this.stage = app.querySelector<HTMLDivElement>('.stage')!
     this.canvas = app.querySelector<HTMLCanvasElement>('canvas')!

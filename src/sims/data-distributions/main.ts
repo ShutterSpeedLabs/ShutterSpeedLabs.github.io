@@ -157,7 +157,7 @@ function makeTarget(): number {
 function update(): void {
   const s = stats()
   shell.setEquation(
-    `\\begin{gathered} ${state.v.join(',\\ ')} \\\\ \\bar{x} = ${s.mean.toFixed(1)} \\qquad \\tilde{x} = ${s.median} \\qquad \\text{mode} = ${s.mode} \\\\ \\text{range} = ${s.range} \\qquad \\sigma = ${s.sd.toFixed(1)} \\end{gathered}`,
+    `\\begin{gathered} ${state.v.join(',\\ ')} \\\\ \\bar{x} = ${s.mean.toFixed(1)} \\qquad \\tilde{x} = ${s.median} \\qquad \\text{${L('mode', 'बहुलक')}} = ${s.mode} \\\\ \\text{${L('range', 'परिसर')}} = ${s.range} \\qquad \\sigma = ${s.sd.toFixed(1)} \\end{gathered}`,
   )
   if (challenge && target !== null) shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(s.mean - target) * 10)))
   else shell.showScore(false)

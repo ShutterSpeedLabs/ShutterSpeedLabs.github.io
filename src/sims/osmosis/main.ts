@@ -206,7 +206,7 @@ function makeTarget(): number {
 
 function update(): void {
   shell.setEquation(
-    `\\begin{gathered} c_{out} = ${state.outside} \\qquad c_{in} = ${inside().toFixed(1)} \\\\ \\text{volume} = ${(volume * 100).toFixed(0)}\\% \\end{gathered}`,
+    `\\begin{gathered} c_{out} = ${state.outside} \\qquad c_{in} = ${inside().toFixed(1)} \\\\ \\text{${L('volume', 'आयतन')}} = ${(volume * 100).toFixed(0)}\\% \\end{gathered}`,
   )
   if (challenge && target !== null) {
     shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(volume - target) * 100)))

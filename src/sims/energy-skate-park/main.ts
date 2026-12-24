@@ -71,7 +71,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const bars: [string, number, string][] = [
     ['KE', ke, '#4cc9f0'],
     ['PE', pe, '#f7b267'],
-    ['heat', thermal, '#f25f5c'],
+    [L('heat', 'ऊष्मा'), thermal, '#f25f5c'],
   ]
   const bx = 20
   const bw = 150

@@ -66,8 +66,12 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.fillText(detail, bx, y + 26)
   }
 
-  row(h * 0.26, 'Perimeter', polyP / circC, `${((polyP / circC) * 100).toFixed(1)}% of 2πr`, '#4cc9f0')
-  row(h * 0.46, 'Area', polyA / circA, `${((polyA / circA) * 100).toFixed(1)}% of πr²`, '#f7b267')
+  const share = (part: number, whole: string) => {
+    const percent = `${(part * 100).toFixed(1)}%`
+    return L(`${percent} of ${whole}`, `${whole} का ${percent}`)
+  }
+  row(h * 0.26, L('Perimeter', 'परिमाप'), polyP / circC, share(polyP / circC, '2πr'), '#4cc9f0')
+  row(h * 0.46, L('Area', 'क्षेत्रफल'), polyA / circA, share(polyA / circA, 'πr²'), '#f7b267')
 
   ctx.fillStyle = '#4cc9f0'
   ctx.font = '600 16px system-ui, sans-serif'

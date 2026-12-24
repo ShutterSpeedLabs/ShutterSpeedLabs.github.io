@@ -216,11 +216,11 @@ function makeTarget(): number {
 function update(): void {
   const d = di()
   if (!Number.isFinite(d)) {
-    shell.setEquation(`\\begin{gathered} \\dfrac{1}{f} = \\dfrac{1}{d_o} + \\dfrac{1}{d_i} \\\\ \\text{object at the focal point: rays emerge parallel} \\end{gathered}`)
+    shell.setEquation(`\\begin{gathered} \\dfrac{1}{f} = \\dfrac{1}{d_o} + \\dfrac{1}{d_i} \\\\ \\text{${L('object at the focal point:', 'वस्तु फोकस पर है:')}} \\\\ \\text{${L('rays emerge parallel', 'किरणें समांतर निकलती हैं')}} \\end{gathered}`)
   } else {
     const m = mag()
-    const size = Math.abs(m) > 1.01 ? 'magnified' : Math.abs(m) < 0.99 ? 'reduced' : 'same size'
-    const type = `${d > 0 ? 'real' : 'virtual'}, ${m < 0 ? 'inverted' : 'upright'}, ${size}`
+    const size = Math.abs(m) > 1.01 ? L('magnified', 'बड़ा') : Math.abs(m) < 0.99 ? L('reduced', 'छोटा') : L('same size', 'समान आकार')
+    const type = `${d > 0 ? L('real', 'वास्तविक') : L('virtual', 'आभासी')}, ${m < 0 ? L('inverted', 'उल्टा') : L('upright', 'सीधा')}, ${size}`
     shell.setEquation(
       `\\begin{gathered} \\dfrac{1}{f} = \\dfrac{1}{d_o} + \\dfrac{1}{d_i} \\\\ d_i = ${d.toFixed(1)}\\ \\text{cm} \\qquad m = ${m.toFixed(2)} \\\\ \\text{${type}} \\end{gathered}`,
     )

@@ -1,6 +1,6 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
-import { t } from '../../lib/i18n'
+import { L, t } from '../../lib/i18n'
 
 type Algo = 'bubble' | 'selection' | 'insertion'
 
@@ -113,7 +113,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 
   ctx.fillStyle = 'rgba(160, 190, 230, 0.7)'
   ctx.font = '12px system-ui, sans-serif'
-  ctx.fillText(`comparisons = ${frame.comparisons}    swaps = ${frame.swaps}    n = ${n}`, x0, h - 18)
+  ctx.fillText(`${L('comparisons', 'तुलनाएँ')} = ${frame.comparisons}    ${L('swaps', 'अदला-बदली')} = ${frame.swaps}    n = ${n}`, x0, h - 18)
 
   if (challenge) {
     ctx.fillStyle = 'rgba(247, 178, 103, 0.14)'
@@ -147,8 +147,8 @@ function loop(now: number): void {
 }
 
 const shell = new SimShell({
-  title: t('title.sorting'),
-  subtitle: t('sub.sorting'),
+  title: t('title.sorting-visualizer'),
+  subtitle: t('sub.sorting-visualizer'),
   sliders: [
     { id: 'size', label: t('sort.size'), min: 5, max: 20, step: 1, value: state.size, format: (v) => String(Math.round(v)) },
     { id: 'speed', label: t('sort.speed'), min: 0.5, max: 4, step: 0.5, value: state.speed, format: (v) => v.toFixed(1) },
@@ -231,7 +231,7 @@ function comparisonsFor(algo: Algo): number {
 function update(): void {
   const frame = frames[Math.min(index, frames.length - 1)]
   shell.setEquation(
-    `\\begin{gathered} \\text{${t(`sort.${state.algo}`)}} \\\\ \\text{comparisons} = ${frame?.comparisons ?? 0} \\qquad \\text{swaps} = ${frame?.swaps ?? 0} \\end{gathered}`,
+    `\\begin{gathered} \\text{${t(`sort.${state.algo}`)}} \\\\ \\text{${L('comparisons', 'तुलनाएँ')}} = ${frame?.comparisons ?? 0} \\qquad \\text{${L('swaps', 'अदला-बदली')}} = ${frame?.swaps ?? 0} \\end{gathered}`,
   )
   if (challenge) {
     const chosen = comparisonsFor(state.algo)

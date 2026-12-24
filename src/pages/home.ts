@@ -2,7 +2,7 @@ import '../styles/global.css'
 import '../styles/browse.css'
 import { card, CLASSES, classLabel, searchText, simCount, simTitle, siteFooter, SUBJECTS, subjectLabel, suitsClass, thumbnail, TOPICS } from '../lib/cards'
 import { bindHeader, headerHtml } from '../lib/header'
-import { L, t } from '../lib/i18n'
+import { getLocale, L, t } from '../lib/i18n'
 import { sims, type SimMeta } from '../lib/registry'
 
 const FEATURED = ['wave-interference', 'solar-system', 'cell-explorer', 'unit-circle']
@@ -60,6 +60,7 @@ app.innerHTML = `
   ${siteFooter()}
 `
 bindHeader()
+if (getLocale() === 'hi') document.title = `Kautuhal · ${t('home.tagline')}`
 
 const search = document.querySelector<HTMLInputElement>('#sim-search')!
 const classFilter = document.querySelector<HTMLSelectElement>('#class-filter')!
