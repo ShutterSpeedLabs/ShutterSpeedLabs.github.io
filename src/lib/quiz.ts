@@ -2202,4 +2202,438 @@ export const quiz: Record<string, QuizItem[]> = {
       en: ['45', '90', '100', '20'],
     },
   ],
+  'motion-graphs': [
+    {
+      q: 0,
+      en: ['It stands still', 'It drives at a steady speed', 'It gets faster', 'It drives backwards'],
+      hi: ['वह रुकी हुई है', 'वह समान चाल से चलती है', 'वह तेज़ होती है', 'वह पीछे चलती है'],
+    },
+    {
+      q: 1,
+      en: ['The velocity', 'The distance', 'The acceleration', 'The time'],
+      hi: ['वेग', 'दूरी', 'त्वरण', 'समय'],
+    },
+    {
+      q: 4,
+      en: ['13 m/s', '8 m/s', '10 m/s', '28 m/s'],
+      show: 'start=0,speed=5,acceleration=2,time=4',
+    },
+    {
+      q: 5,
+      en: ['25 m', '10 m', '50 m', '20 m'],
+      show: 'start=0,speed=0,acceleration=2,time=5',
+    },
+    {
+      q: 7,
+      en: ['5 s', '20 s', '2 s', '10 s'],
+      show: 'start=0,speed=10,acceleration=-2,time=5',
+    },
+  ],
+  'electric-field': [
+    {
+      q: 1,
+      en: ['From positive to negative', 'From negative to positive', 'From large to small charges', 'In closed circles'],
+      hi: ['धनात्मक से ऋणात्मक की ओर', 'ऋणात्मक से धनात्मक की ओर', 'बड़े से छोटे आवेश की ओर', 'बंद वृत्तों में'],
+    },
+    {
+      q: 3,
+      en: ['54 mN', '6 mN', '27 mN', '540 mN'],
+      show: 'q1=2,q2=3,d=1',
+    },
+    {
+      q: 4,
+      en: ['It becomes a quarter', 'It halves', 'It doubles', 'It stays the same'],
+      hi: ['वह एक चौथाई हो जाता है', 'वह आधा हो जाता है', 'वह दोगुना हो जाता है', 'वह वही रहता है'],
+      show: 'q1=2,q2=3,d=2',
+    },
+    {
+      q: 5,
+      en: ['Neither: they are equal', 'The larger one', 'The smaller one', 'Only the larger one feels a force'],
+      hi: ['किसी पर नहीं: बल बराबर हैं', 'बड़े आवेश पर', 'छोटे आवेश पर', 'बल केवल बड़े पर लगता है'],
+    },
+    {
+      q: 8,
+      en: ['2 m from the larger one', '1.5 m from both', '1 m from the larger one', 'Nowhere'],
+      hi: ['बड़े से 2 m दूर', 'दोनों से 1.5 m दूर', 'बड़े से 1 m दूर', 'कहीं नहीं'],
+      show: 'q1=4,q2=1,d=3,x=0.5,y=0',
+    },
+  ],
+  'magnetic-current': [
+    {
+      q: 0,
+      en: ['Circles around the wire', 'Straight lines along the wire', 'Lines away from the wire', 'Squares'],
+      hi: ['तार के चारों ओर वृत्त', 'तार के साथ सीधी रेखाएँ', 'तार से दूर जाती रेखाएँ', 'वर्ग'],
+    },
+    {
+      q: 2,
+      en: ['North and south change places', 'Both become north', 'Nothing', 'The magnetism disappears'],
+      hi: ['उत्तर और दक्षिण बदल जाते हैं', 'दोनों उत्तर बन जाते हैं', 'कुछ नहीं', 'चुंबकत्व समाप्त हो जाता है'],
+    },
+    {
+      q: 3,
+      en: ['10 µT', '40 µT', '5 µT', '20 µT'],
+      show: 'view=wire,current=5,distance=10',
+    },
+    {
+      q: 4,
+      en: ['0.1 N', '1 N', '10 N', '0.02 N'],
+      show: 'view=force,current=5,magnet=200',
+    },
+    {
+      q: 6,
+      en: ['It reverses the current every half turn', 'It makes the magnet stronger', 'It cools the coil', 'It measures the speed'],
+      hi: ['वह हर आधे चक्कर पर धारा उलटता है', 'वह चुंबक को प्रबल करता है', 'वह कुंडली को ठंडा करता है', 'वह चाल मापता है'],
+    },
+  ],
+  'heating-curve': [
+    {
+      q: 0,
+      en: ['From hot to cold', 'From cold to hot', 'Upwards only', 'It does not move'],
+      hi: ['गर्म से ठंडे की ओर', 'ठंडे से गर्म की ओर', 'केवल ऊपर की ओर', 'वह नहीं बहती'],
+    },
+    {
+      q: 2,
+      en: ['No, it stays at 100 °C', 'Yes, up to 150 °C', 'Yes, twice as hot', 'No, it gets colder'],
+      hi: ['नहीं, वह 100 °C पर रहता है', 'हाँ, 150 °C तक', 'हाँ, दोगुना गर्म', 'नहीं, वह ठंडा होता है'],
+      show: 'mode=heat,substance=water,mass=0.5,power=1000,start=20,time=10',
+    },
+    {
+      q: 4,
+      en: ['300 kJ', '5 kJ', '200 kJ', '5000 kJ'],
+      show: 'mode=heat,substance=water,mass=1,power=1000,start=20,time=5',
+    },
+    {
+      q: 6,
+      en: ['50 °C', '100 °C', '60 °C', '40 °C'],
+      show: 'mode=mix,substance=water,mass=1,hot=80',
+    },
+    {
+      q: 8,
+      en: ['167 kJ', '334 kJ', '668 kJ', '84 kJ'],
+    },
+  ],
+  'reaction-rate': [
+    {
+      q: 0,
+      en: ['Collide with enough energy', 'Stand still', 'Have the same colour', 'Be in the dark'],
+      hi: ['पर्याप्त ऊर्जा से टकराना', 'रुके रहना', 'एक ही रंग का होना', 'अंधेरे में होना'],
+    },
+    {
+      q: 3,
+      en: ['It has more surface', 'It is lighter', 'It is warmer', 'It is a different substance'],
+      hi: ['उसकी सतह अधिक है', 'वह हल्का है', 'वह अधिक गर्म है', 'वह अलग पदार्थ है'],
+    },
+    {
+      q: 5,
+      en: ['69 s', '0.69 s', '100 s', '6.9 s'],
+      show: 'order=1,temperature=25,amount=1',
+    },
+    {
+      q: 6,
+      en: ['1/8', '1/3', '1/4', '1/6'],
+    },
+    {
+      q: 7,
+      en: ['It stays the same', 'It doubles', 'It halves', 'It becomes 4 times longer'],
+      hi: ['वह वही रहती है', 'वह दोगुनी होती है', 'वह आधी होती है', 'वह 4 गुना होती है'],
+      show: 'order=1,temperature=25,amount=2',
+    },
+  ],
+  'reactivity-series': [
+    {
+      q: 1,
+      en: ['A brown coat of copper on the nail', 'Bubbles of oxygen', 'The nail turns blue', 'Nothing at all'],
+      hi: ['कील पर ताँबे की भूरी परत', 'ऑक्सीजन के बुलबुले', 'कील नीली हो जाती है', 'कुछ भी नहीं'],
+      show: 'mode=salt,metal=fe,other=cu,time=20',
+    },
+    {
+      q: 2,
+      en: ['No, silver is less reactive', 'Yes, silver is more reactive', 'Yes, but only slowly', 'Only when it is warm'],
+      hi: ['नहीं, चाँदी कम सक्रिय है', 'हाँ, चाँदी अधिक सक्रिय है', 'हाँ, पर धीरे-धीरे', 'केवल गर्म होने पर'],
+      show: 'mode=salt,metal=ag,other=cu',
+    },
+    {
+      q: 3,
+      en: ['Hydrogen', 'Oxygen', 'Chlorine', 'Carbon dioxide'],
+      hi: ['हाइड्रोजन', 'ऑक्सीजन', 'क्लोरीन', 'कार्बन डाइऑक्साइड'],
+    },
+    {
+      q: 6,
+      en: ['Zinc', 'Copper', 'Both', 'Neither'],
+      hi: ['ज़िंक', 'ताँबा', 'दोनों', 'कोई नहीं'],
+    },
+    {
+      q: 7,
+      en: ['1.10 V', '0.42 V', '0.34 V', '0.76 V'],
+      show: 'mode=cell,metal=zn,other=cu',
+    },
+  ],
+  'separating-mixtures': [
+    {
+      q: 0,
+      en: ['By filtering', 'With a magnet', 'By chromatography', 'By waiting for it to dissolve'],
+      hi: ['छानकर', 'चुंबक से', 'क्रोमैटोग्राफ़ी से', 'घुलने की प्रतीक्षा करके'],
+      show: 'mixture=sand,method=filter',
+    },
+    {
+      q: 2,
+      en: ['The salt is dissolved', 'The salt is too heavy', 'The paper is too thin', 'The water is too cold'],
+      hi: ['नमक घुला हुआ है', 'नमक बहुत भारी है', 'काग़ज़ बहुत पतला है', 'पानी बहुत ठंडा है'],
+      show: 'mixture=salt,method=filter',
+    },
+    {
+      q: 5,
+      en: ['The alcohol', 'The water', 'Both together', 'Neither'],
+      hi: ['ऐल्कोहॉल', 'पानी', 'दोनों एक साथ', 'कोई नहीं'],
+      show: 'mixture=alcohol,method=distil,progress=40',
+    },
+    {
+      q: 6,
+      en: ['How many dyes it contains', 'How old it is', 'How heavy it is', 'What it costs'],
+      hi: ['उसमें कितने रंजक हैं', 'वह कितनी पुरानी है', 'वह कितनी भारी है', 'उसका दाम कितना है'],
+    },
+    {
+      q: 7,
+      en: ['0.55', '1.82', '3.6', '0.45'],
+      show: 'mixture=ink,method=paper,progress=80',
+    },
+  ],
+  'reaction-energy': [
+    {
+      q: 0,
+      en: ['One that gives out heat', 'One that takes in heat', 'One that needs light', 'One that is very slow'],
+      hi: ['जो ऊष्मा देती है', 'जो ऊष्मा लेती है', 'जिसे प्रकाश चाहिए', 'जो बहुत धीमी है'],
+    },
+    {
+      q: 1,
+      en: ['Endothermic', 'Exothermic', 'Neither', 'Both'],
+      hi: ['ऊष्माशोषी', 'ऊष्माक्षेपी', 'कोई नहीं', 'दोनों'],
+      show: 'reaction=ammonium,amount=0.2,water=200',
+    },
+    {
+      q: 5,
+      en: ['4.18 kJ', '0.84 kJ', '1 kJ', '41.8 kJ'],
+    },
+    {
+      q: 7,
+      en: ['6.8 °C', '5.7 °C', '68 °C', '0.7 °C'],
+      show: 'reaction=neutral,amount=0.1,water=200',
+    },
+    {
+      q: 9,
+      en: ['−470 kJ', '470 kJ', '3210 kJ', '−1840 kJ'],
+    },
+  ],
+  'cell-division': [
+    {
+      q: 1,
+      en: ['It must be copied', 'It must be cut in half', 'It must leave the cell', 'It must dissolve'],
+      hi: ['उसकी प्रतिलिपि बननी चाहिए', 'वह आधा कटना चाहिए', 'वह कोशिका से निकलना चाहिए', 'वह घुल जाना चाहिए'],
+    },
+    {
+      q: 2,
+      en: ['2 in mitosis, 4 in meiosis', '4 in mitosis, 2 in meiosis', '2 in both', '4 in both'],
+      hi: ['समसूत्री में 2, अर्धसूत्री में 4', 'समसूत्री में 4, अर्धसूत्री में 2', 'दोनों में 2', 'दोनों में 4'],
+      show: 'kind=meiosis,stage=8,pairs=2',
+    },
+    {
+      q: 3,
+      en: ['46 and 23', '23 and 46', '46 and 46', '92 and 23'],
+      hi: ['46 और 23', '23 और 46', '46 और 46', '92 और 23'],
+    },
+    {
+      q: 4,
+      en: ['Metaphase', 'Prophase', 'Anaphase', 'Telophase'],
+      hi: ['मध्यावस्था', 'पूर्वावस्था', 'पश्चावस्था', 'अंत्यावस्था'],
+      show: 'kind=mitosis,stage=3',
+    },
+    {
+      q: 9,
+      en: ['16', '8', '4', '32'],
+    },
+  ],
+  'heart': [
+    {
+      q: 0,
+      en: ['4', '2', '3', '1'],
+    },
+    {
+      q: 2,
+      en: ['They let blood flow one way only', 'They warm the blood', 'They make new blood', 'They set the heart rate'],
+      hi: ['वे रक्त को एक ही दिशा में बहने देते हैं', 'वे रक्त को गर्म करते हैं', 'वे नया रक्त बनाते हैं', 'वे हृदय गति तय करते हैं'],
+    },
+    {
+      q: 4,
+      en: ['It pumps blood through the whole body', 'It holds more air', 'It is older', 'It works only at night'],
+      hi: ['वह पूरे शरीर में रक्त भेजता है', 'उसमें अधिक हवा होती है', 'वह अधिक पुराना है', 'वह केवल रात में काम करता है'],
+    },
+    {
+      q: 5,
+      en: ['4.9 L', '0.49 L', '49 L', '1.4 L'],
+      show: 'rate=70,stroke=70',
+    },
+    {
+      q: 6,
+      en: ['1.2 s', '0.83 s', '50 s', '0.5 s'],
+      show: 'rate=50,stroke=100',
+    },
+  ],
+  'natural-selection': [
+    {
+      q: 0,
+      en: ['The light ones', 'The dark ones', 'Both equally', 'Neither'],
+      hi: ['हल्के रंग वाले', 'गहरे रंग वाले', 'दोनों बराबर', 'कोई नहीं'],
+    },
+    {
+      q: 1,
+      en: ['No, the population changes', 'Yes, within a day', 'Yes, when it is afraid', 'Yes, but only at night'],
+      hi: ['नहीं, आबादी बदलती है', 'हाँ, एक दिन में', 'हाँ, डर लगने पर', 'हाँ, पर केवल रात में'],
+    },
+    {
+      q: 4,
+      en: ['From mutations', 'From the wish to change', 'From the food', 'From the weather'],
+      hi: ['उत्परिवर्तन से', 'बदलने की इच्छा से', 'भोजन से', 'मौसम से'],
+    },
+    {
+      q: 5,
+      en: ['They became rare again', 'They became more common', 'They turned light', 'They all moved away'],
+      hi: ['वे फिर दुर्लभ हो गए', 'वे और बढ़ गए', 'वे हल्के रंग के हो गए', 'वे सब चले गए'],
+      show: 'where=change,start=5,eaten=20,generation=60',
+    },
+    {
+      q: 6,
+      en: ['56%', '50%', '60%', '80%'],
+      show: 'where=dark,start=50,eaten=20,generation=1',
+    },
+  ],
+  'reflex': [
+    {
+      q: 0,
+      en: ['A quick answer without thinking', 'A decision of the brain', 'A kind of muscle', 'A disease of the nerves'],
+      hi: ['बिना सोचे तेज़ उत्तर', 'मस्तिष्क का निर्णय', 'एक प्रकार की पेशी', 'तंत्रिकाओं का रोग'],
+    },
+    {
+      q: 4,
+      en: ['It does not wait for the brain', 'It makes you stronger', 'It needs no nerves', 'It works only when you are awake'],
+      hi: ['वह मस्तिष्क की प्रतीक्षा नहीं करता', 'वह आपको बलवान बनाता है', 'उसे तंत्रिकाएँ नहीं चाहिए', 'वह केवल जागते समय काम करता है'],
+    },
+    {
+      q: 5,
+      en: ['13 ms', '48 ms', '75 ms', '1.3 ms'],
+    },
+    {
+      q: 7,
+      en: ['0.2 s', '2 s', '0.02 s', '0.4 s'],
+    },
+    {
+      q: 8,
+      en: ['14 m', '20 m', '28 m', '7 m'],
+    },
+  ],
+  'pythagoras': [
+    {
+      q: 0,
+      en: ['The longest one', 'The shortest one', 'The one at the bottom', 'Any of them'],
+      hi: ['सबसे लंबी', 'सबसे छोटी', 'सबसे नीचे वाली', 'कोई भी'],
+    },
+    {
+      q: 2,
+      en: ['10 cm', '14 cm', '100 cm', '7 cm'],
+      show: 'mode=squares,a=6,b=8',
+    },
+    {
+      q: 3,
+      en: ['12 cm', '8 cm', '18 cm', '14 cm'],
+      show: 'mode=squares,a=5,b=12',
+    },
+    {
+      q: 6,
+      en: ['4 m', '2 m', '8 m', '5.8 m'],
+    },
+    {
+      q: 7,
+      en: ['41.5 m', '40 m', '28.3 m', '56.6 m'],
+      show: 'mode=tower,far=40,angle=45',
+    },
+  ],
+  'two-lines': [
+    {
+      q: 1,
+      en: ['None', 'One', 'Two', 'Endless ones'],
+      hi: ['कोई नहीं', 'एक', 'दो', 'अनगिनत'],
+      show: 'm1=2,c1=1,m2=2,c2=4',
+    },
+    {
+      q: 2,
+      en: ['(1, 3)', '(3, 1)', '(−1, −1)', '(2, 5)'],
+      show: 'm1=2,c1=1,m2=-1,c2=4',
+    },
+    {
+      q: 4,
+      en: ['(7, 3)', '(3, 7)', '(6, 4)', '(14, 4)'],
+    },
+    {
+      q: 5,
+      en: ['Endless ones', 'None', 'One', 'Two'],
+      hi: ['अनगिनत', 'कोई नहीं', 'एक', 'दो'],
+      show: 'm1=2,c1=1,m2=2,c2=1',
+    },
+    {
+      q: 9,
+      en: ['6 km', '3 km', '10 km', '30 km'],
+    },
+  ],
+  'solids': [
+    {
+      q: 1,
+      en: ['Two circles and a rectangle', 'Three rectangles', 'One circle and a triangle', 'Two squares'],
+      hi: ['दो वृत्त और एक आयत', 'तीन आयत', 'एक वृत्त और एक त्रिभुज', 'दो वर्ग'],
+    },
+    {
+      q: 2,
+      en: ['120 cm³', '15 cm³', '148 cm³', '60 cm³'],
+      show: 'solid=cuboid,a=6,b=4,h=5',
+    },
+    {
+      q: 5,
+      en: ['30 mL', '45 mL', '90 mL', '270 mL'],
+    },
+    {
+      q: 6,
+      en: ['5 cm', '7 cm', '25 cm', '3.5 cm'],
+      show: 'solid=cone,a=3,h=4',
+    },
+    {
+      q: 9,
+      en: ['4 and 8 times larger', '2 and 4 times larger', '2 and 8 times larger', '8 and 4 times larger'],
+      hi: ['4 और 8 गुना', '2 और 4 गुना', '2 और 8 गुना', '8 और 4 गुना'],
+    },
+  ],
+  'sequences': [
+    {
+      q: 0,
+      en: ['19 and 23', '16 and 17', '18 and 21', '30 and 45'],
+      hi: ['19 और 23', '16 और 17', '18 और 21', '30 और 45'],
+    },
+    {
+      q: 2,
+      en: ['39', '43', '40', '30'],
+      show: 'kind=arithmetic,first=3,difference=4,n=10',
+    },
+    {
+      q: 3,
+      en: ['210', '200', '400', '190'],
+      show: 'kind=arithmetic,first=1,difference=1,n=20',
+    },
+    {
+      q: 4,
+      en: ['256', '16', '128', '512'],
+      show: 'kind=geometric,first=2,ratio=2,n=8',
+    },
+    {
+      q: 5,
+      en: ['1210', '1200', '1100', '1020'],
+      show: 'kind=interest,rate=10,n=2',
+    },
+  ],
 }

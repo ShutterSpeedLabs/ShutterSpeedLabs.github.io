@@ -414,6 +414,103 @@ const READINGS: Record<string, [settings: string, shows: string][]> = {
     ['method=dijkstra,map=1,step=10', '21km'],
     ['method=dijkstra,map=4,step=10', '21km'],
   ],
+  'motion-graphs': [
+    ['start=0,speed=6,acceleration=0,time=5', 'v=u+at=6 =30.0m'],
+    ['start=0,speed=5,acceleration=2,time=4', '=13.0m/s'],
+    ['start=0,speed=0,acceleration=2,time=5', '=25.0m =10.0m/s'],
+    ['start=0,speed=10,acceleration=-2,time=5', '=0.0m/s'],
+    ['start=0,speed=10,acceleration=-2,time=5', '=25.0m'],
+  ],
+  'electric-field': [
+    ['q1=2,q2=3,d=1', '=53.9mN'],
+    ['q1=2,q2=3,d=2', '=13.5mN'],
+    ['q1=5,q2=0,d=2,x=0,y=0', 'E=45.0kN/C'],
+    ['q1=3,q2=-3,d=2,x=0,y=0', 'V=0.0kV E=53.9kN/C'],
+    ['q1=4,q2=1,d=3,x=0.5,y=0', 'E=0.0kN/C'],
+  ],
+  'magnetic-current': [
+    ['view=wire,current=5,distance=10', '=10.0µT'],
+    ['view=force,current=5,magnet=200', 'F=100mN'],
+    ['view=coil,current=5,turns=100', '=6.28mT'],
+    ['view=motor,current=5,magnet=200,turns=100', '=0.50N·m'],
+  ],
+  'heating-curve': [
+    ['mode=heat,substance=water,mass=0.5,power=1000,start=20,time=10', 'T=100.0'],
+    ['mode=heat,substance=water,mass=1,power=1000,start=20,time=5', '=300kJ'],
+    ['mode=mix,substance=water,mass=1,hot=80', '50.0'],
+  ],
+  'reaction-rate': [
+    ['order=1,temperature=25,catalyst=yes', '=13.8s'],
+    ['order=1,temperature=25,amount=1', '=69.3s'],
+    ['order=1,temperature=25,amount=2', '=69.3s'],
+    ['order=0,temperature=25,amount=2,time=200', '[A]=0.00 =100.0s'],
+  ],
+  'reactivity-series': [
+    ['mode=salt,metal=fe,other=cu,time=20', 'Fe+Cu'],
+    ['mode=salt,metal=ag,other=cu', 'noreaction'],
+    ['mode=salt,metal=zn,other=cu', 'Zn+Cu +Cu'],
+    ['mode=cell,metal=zn,other=cu', '=1.10V Zn'],
+    ['mode=salt,metal=al,other=cu', '2\\,Al+3\\,Cu'],
+  ],
+  'separating-mixtures': [
+    ['mixture=sand,method=filter', 'Sandstaysinthepaper'],
+    ['mixture=iron,method=magnet', 'Ironstickstothemagnet'],
+    ['mixture=salt,method=filter', 'runsthroughthepapertoo'],
+    ['mixture=salt,method=distil', 'Purewaterdripsout'],
+    ['mixture=alcohol,method=distil,progress=40', 'T=78'],
+    ['mixture=ink,method=paper,progress=80', '{4.4}{8.0} =0.55'],
+  ],
+  'reaction-energy': [
+    ['reaction=ammonium,amount=0.2,water=200', '=-6.1 takesinheat'],
+    ['reaction=neutral,amount=0.1,water=200', '=5.71kJ'],
+    ['reaction=neutral,amount=0.1,water=200', '=+6.8'],
+  ],
+  'cell-division': [
+    ['kind=meiosis,stage=8,pairs=2', '4cells 2chromosomes'],
+    ['kind=mitosis,stage=3', 'Metaphase'],
+    ['kind=mitosis,stage=4,pairs=2', 'Anaphase 8chromosomes'],
+    ['kind=meiosis,stage=2', 'ProphaseI'],
+  ],
+  'heart': [
+    ['rate=70,stroke=70', '=4.90L/min'],
+    ['rate=50,stroke=100', '=1.20s'],
+    ['activity=athlete', '=5.00L/min'],
+    ['activity=run', '=17.60L/min 17s'],
+  ],
+  'natural-selection': [
+    ['where=dark,start=5,eaten=0,generation=60', '=5.0'],
+    ['where=change,start=5,eaten=20,generation=60', '=5.0'],
+    ['where=dark,start=50,eaten=20,generation=1', '=55.6'],
+  ],
+  'reflex': [
+    ['mode=reflex,distance=0.8,speed=60', '=26.7ms 55ms'],
+  ],
+  'pythagoras': [
+    ['mode=squares,a=6,b=8', '36+64=100 =10'],
+    ['mode=squares,a=5,b=12', '25+144=169 =13'],
+    ['mode=ratios,a=4,b=3', '=0.600 =0.800 =0.750'],
+    ['mode=tower,far=40,angle=45', '=41.5m'],
+  ],
+  'two-lines': [
+    ['m1=2,c1=1,m2=2,c2=4', 'parallel:nosolution'],
+    ['m1=2,c1=1,m2=-1,c2=4', 'x=1,y=3'],
+    ['m1=2,c1=1,m2=2,c2=1', 'endlesssolutions'],
+  ],
+  'solids': [
+    ['solid=cuboid,a=6,b=4,h=5', 'V=120cm^3'],
+    ['solid=cuboid,a=6,b=4,h=5', 'A=148cm^2'],
+    ['solid=cylinder,a=3,h=7', 'V=197.9cm^3'],
+    ['solid=cone,a=3,h=4', '=5\\A slant5.0cm'],
+    ['solid=sphere,a=3', 'V=113.1cm^3 A=113.1cm^2'],
+  ],
+  'sequences': [
+    ['kind=arithmetic,first=3,difference=4,n=10', '=39'],
+    ['kind=arithmetic,first=1,difference=1,n=20', '=210'],
+    ['kind=geometric,first=2,ratio=2,n=8', '=256'],
+    ['kind=interest,rate=10,n=2', '=1210 1200'],
+    ['kind=arithmetic,first=5,difference=3,n=7', '=23'],
+    ['kind=interest,rate=8,n=9', '=1999'],
+  ],
 }
 
 const plain = (tex: string) =>
@@ -466,7 +563,8 @@ test.describe('Teacher page', () => {
     await page.fill('#ws-search', '')
     await page.selectOption('#ws-class', '1')
     await page.selectOption('#ws-subject', 'math')
-    await expect(rows).toHaveCount(3)
+    // Number line, place value, shapes and money.
+    await expect(rows).toHaveCount(4)
     await page.selectOption('#ws-subject', 'physics')
     await expect(rows).toHaveCount(0)
     await expect(page.locator('#ws-count')).toContainText('No worksheet matches')

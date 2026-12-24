@@ -1009,4 +1009,116 @@ export const en: Record<string, string> = {
     <p><strong>Try:</strong> Compare the three methods on the same map. Which one visits the fewest towns?</p>
     <p><strong>Challenge mode:</strong> find the shortest route yourself. Touch the last town again to take it back.</p>
   `,
+  'title.motion-graphs': 'Motion Graphs',
+  'sub.motion-graphs': 'Drive a car and watch the graphs of its position and velocity.',
+  'notes.motion-graphs': `
+    <p><strong>What to notice:</strong> the slope of the position graph is the velocity, and the area under the velocity graph is the change of position. The acceleration stays the same during the whole trip.</p>
+    <p><strong>Try:</strong> Let the car start forwards and accelerate backwards. Where does it turn round?</p>
+    <p><strong>Challenge mode:</strong> find the start, the velocity and the acceleration of the green dashed curve.</p>
+  `,
+  'title.electric-field': 'Electric Charges and Fields',
+  'sub.electric-field': 'Place two charges and explore the field around them.',
+  'notes.electric-field': `
+    <p><strong>What to notice:</strong> both charges always feel the same force, also when one of them is much larger. The green probe stands for a tiny positive charge. The lines show directions in the plane of the picture; the real field fills the whole space.</p>
+    <p><strong>Try:</strong> Make both charges equal. Where is the field zero?</p>
+    <p><strong>Challenge mode:</strong> find the place where the two fields cancel.</p>
+  `,
+  'title.magnetic-current': 'Magnetic Effect of Current',
+  'sub.magnetic-current': 'Make magnetism with a current, and use it to turn a motor.',
+  'notes.magnetic-current': `
+    <p><strong>What to notice:</strong> a dot means that the current comes towards you, a cross that it goes away. The formula for the coil holds inside a long coil without iron; an iron core makes the field hundreds of times stronger. The field of the Earth, about 50 µT, is left out.</p>
+    <p><strong>Try:</strong> Turn the current round. What happens to the compass, to the poles and to the motor?</p>
+    <p><strong>Challenge mode:</strong> build a coil with the target field.</p>
+  `,
+  'title.heating-curve': 'Heat and Temperature',
+  'sub.heating-curve': 'Heat ice until it is steam, and see why the temperature sometimes waits.',
+  'notes.heating-curve': `
+    <p><strong>What to notice:</strong> while ice melts or water boils, the energy goes into loosening the particles, so the temperature waits. No heat is lost to the room here; a real pot needs longer. The burner switches off at 150 °C.</p>
+    <p><strong>Try:</strong> Heat the same mass of water and of iron. Which one gets hot faster, and why?</p>
+    <p><strong>Challenge mode:</strong> stop the experiment at the target temperature.</p>
+  `,
+  'title.reaction-rate': 'Rate of Reaction',
+  'sub.reaction-rate': 'Make a reaction faster with heat, concentration or a catalyst.',
+  'notes.reaction-rate': `
+    <p><strong>What to notice:</strong> the reaction here needs 50 kJ/mol to start, so 10 °C more make it about twice as fast. The catalyst lowers that to 46 kJ/mol. The small energy curve only shows the idea; it is not to scale.</p>
+    <p><strong>Try:</strong> Double the concentration in a first-order reaction. Does the half-life change?</p>
+    <p><strong>Challenge mode:</strong> reach the target half-life.</p>
+  `,
+  'title.reactivity-series': 'Metals and Reactivity',
+  'sub.reactivity-series': 'Find out which metal wins, and build a cell from two of them.',
+  'notes.reactivity-series': `
+    <p><strong>What to notice:</strong> a metal pushes every metal below it out of its salt. The voltages hold for solutions of 1 mol/L at 25 °C. Real aluminium often seems lazy, because a thin layer of oxide protects it.</p>
+    <p><strong>Try:</strong> Which two metals of the list make the strongest cell?</p>
+    <p><strong>Challenge mode:</strong> choose two metals for a cell with the target voltage.</p>
+  `,
+  'title.separating-mixtures': 'Separating Mixtures',
+  'sub.separating-mixtures': 'Choose a method that gets a mixture apart again.',
+  'notes.separating-mixtures': `
+    <p><strong>What to notice:</strong> every method uses one difference: the size of the pieces, the boiling point, or whether something is magnetic. Every sample here has 100 mL. Alcohol and water never separate completely in one distillation.</p>
+    <p><strong>Try:</strong> Try all five methods on salt water. Which of them give you something useful?</p>
+    <p><strong>Challenge mode:</strong> find the mixture and the method for the target, and run it to the end.</p>
+  `,
+  'title.reaction-energy': 'Energy in Reactions',
+  'sub.reaction-energy': 'See which reactions warm the water and which cool it.',
+  'notes.reaction-energy': `
+    <p><strong>What to notice:</strong> a catalyst lowers the hill, but the start and the end stay where they are, so the heat does not change. All heat goes into the water here; a real cup loses some. The hills are drawn for comparing only.</p>
+    <p><strong>Try:</strong> Which reaction would you use in a cold pack for a sprained ankle?</p>
+    <p><strong>Challenge mode:</strong> choose reaction, amount and water to reach the target temperature.</p>
+  `,
+  'title.cell-division': 'Cell Division',
+  'sub.cell-division': 'Follow the chromosomes through mitosis and meiosis.',
+  'notes.cell-division': `
+    <p><strong>What to notice:</strong> blue chromosomes come from the mother, orange ones from the father. After copying, each one has two equal halves that hold together. A human cell has 23 pairs; here there are at most 4, so that you can follow them.</p>
+    <p><strong>Try:</strong> Compare the last pictures of mitosis and meiosis. How many chromosomes has each cell?</p>
+    <p><strong>Challenge mode:</strong> set the division and the stage that are described.</p>
+  `,
+  'title.heart': 'Heart and Circulation',
+  'sub.heart': 'Watch the heart pump blood to the lungs and through the body.',
+  'notes.heart': `
+    <p><strong>What to notice:</strong> the heart is two pumps in one: the right half sends blood to the lungs, the left half to the body. It is drawn as in a person who faces you, so their left is on your right. Blue only marks blood with little oxygen; it is really dark red. The pressure curves are simplified.</p>
+    <p><strong>Try:</strong> Compare a trained athlete at rest with an untrained person. Both pump almost the same amount. How?</p>
+    <p><strong>Challenge mode:</strong> reach the target output.</p>
+  `,
+  'title.natural-selection': 'Natural Selection',
+  'sub.natural-selection': 'See a population change over generations, moth by moth.',
+  'notes.natural-selection': `
+    <p><strong>What to notice:</strong> no single moth changes its colour. Those that hide better live longer and have more young. This is the story of the peppered moth in England, told with a simple model: young moths look like their parents, and chance is left out.</p>
+    <p><strong>Try:</strong> Choose the bark that turns light again. What happens after generation 30?</p>
+    <p><strong>Challenge mode:</strong> reach the target share after 20 generations or more.</p>
+  `,
+  'title.reflex': 'Reflexes and Reaction Time',
+  'sub.reflex': 'Follow a nerve signal, then test how fast you are.',
+  'notes.reflex': `
+    <p><strong>What to notice:</strong> in a reflex the spinal cord answers by itself, and the brain hears about it a little later. The times for sensing, muscle and thinking are typical values. A screen and a mouse add up to 50 ms to your own result.</p>
+    <p><strong>Try:</strong> Compare the reflex with the decision. What takes most of the time?</p>
+    <p><strong>Challenge mode:</strong> react three times with a mean under 350 ms.</p>
+  `,
+  'title.pythagoras': 'Pythagoras and Right Triangles',
+  'sub.pythagoras': 'Drag a right triangle, and measure a tower from far away.',
+  'notes.pythagoras': `
+    <p><strong>What to notice:</strong> the two small squares together always cover as much as the large one. In the picture with sin, cos and tan, make the triangle larger without changing its shape: the three numbers stay the same.</p>
+    <p><strong>Try:</strong> Find sides that give a whole number for the longest side.</p>
+    <p><strong>Challenge mode:</strong> make the longest side as long as the target.</p>
+  `,
+  'title.two-lines': 'Two Equations, Two Lines',
+  'sub.two-lines': 'Find where two lines meet, and shade what lies on one side.',
+  'notes.two-lines': `
+    <p><strong>What to notice:</strong> the point where the lines meet fits both equations at once. Lines with the same slope never meet, unless they are the same line. Where both colours overlap, both inequalities are true.</p>
+    <p><strong>Try:</strong> Make a pair without any solution. Then change one number so that there are endless solutions.</p>
+    <p><strong>Challenge mode:</strong> let the lines meet at the green cross.</p>
+  `,
+  'title.solids': 'Solids and Their Nets',
+  'sub.solids': 'Turn a solid, unfold it, and find its volume and surface.',
+  'notes.solids': `
+    <p><strong>What to notice:</strong> the surface of a solid is the area of its net. A cone or a pyramid holds exactly a third of the cylinder or cuboid with the same base and height. A sphere cannot be flattened without tearing it; that is why every flat map of the Earth is distorted.</p>
+    <p><strong>Try:</strong> Double the radius of a cylinder. How do the volume and the surface change?</p>
+    <p><strong>Challenge mode:</strong> build a solid with the target volume.</p>
+  `,
+  'title.sequences': 'Sequences and Growth',
+  'sub.sequences': 'Add or multiply step by step, and watch savings grow.',
+  'notes.sequences': `
+    <p><strong>What to notice:</strong> an arithmetic sequence climbs like a staircase, a geometric one starts slowly and then shoots up. The orange part shows what each step adds. The savings start with 1000 and nothing is paid in later.</p>
+    <p><strong>Try:</strong> After how many years are the savings doubled at 8%? Try other rates too.</p>
+    <p><strong>Challenge mode:</strong> choose a, d and n so that the sum is the target.</p>
+  `,
 }

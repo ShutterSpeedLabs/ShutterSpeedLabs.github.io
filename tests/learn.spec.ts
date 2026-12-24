@@ -21,7 +21,7 @@ test('every simulation has practice and a guide that fit it', () => {
       expect(worksheets[id].questions[q], `${id} question ${q}`).toBeTruthy()
       for (const options of [en, hi ?? en]) expect(new Set(options).size, `${id} question ${q}`).toBe(4)
       // Options with words need a Hindi version.
-      if (!hi) expect(en.join(' ').replace(/rad|mol|rpm|kHz|MPa|N?AND|X?OR|NOT/g, ''), `${id} question ${q}`).not.toMatch(/[A-Za-z]{3,}/)
+      if (!hi) expect(en.join(' ').replace(/rad|mol|rpm|kHz|MPa|tan|sin|cos|N?AND|X?OR|NOT/g, ''), `${id} question ${q}`).not.toMatch(/[A-Za-z]{3,}/)
     }
   }
 })

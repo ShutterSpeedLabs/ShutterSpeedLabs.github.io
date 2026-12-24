@@ -3,7 +3,7 @@
 Interactive simulations for kindergarten to college that run entirely in the browser.
 No accounts, no backend, no tracking. After one visit the whole site also works without internet.
 
-The catalog has 83 simulations (math, physics, chemistry, biology, computer science and engineering)
+The catalog has 99 simulations (math, physics, chemistry, biology, computer science and engineering)
 in English and Hindi. Beside every simulation there is a guide, five practice questions and a challenge.
 
 For students:
@@ -59,8 +59,9 @@ src/
     paths.ts                   the learning order behind /learn/
     test-paper.ts              picks questions for a test
     board.ts, mask.ts          classroom tools in fullscreen
-    beam.ts, truss.ts, pid.ts, rectifier.ts, heat.ts, locus.ts, graph.ts, flipflop.ts, signals.ts
-                               the calculations behind the engineering simulations
+    beam.ts, truss.ts, pid.ts, rectifier.ts, heat.ts, locus.ts, graph.ts, flipflop.ts, signals.ts,
+    charges.ts, warming.ts, kinetics.ts, metals.ts, selection.ts, solids.ts
+                               the calculations behind the simulations, tested against formulas
     chart.ts                   a small graph inside a picture
     offline.ts                 starts saving the site for offline use
     draw.ts                    shared canvas helpers (axes, curves, arrows)

@@ -588,4 +588,116 @@ export const plans: Record<string, Plan> = {
       { wrong: ['A* only guesses, so its route may be wrong.', 'A* केवल अनुमान लगाता है, इसलिए उसका मार्ग ग़लत हो सकता है।'], right: ['Its guess is never too large, so the route is still the shortest.', 'उसका अनुमान कभी बहुत बड़ा नहीं होता, इसलिए मार्ग सबसे छोटा ही रहता है।'] },
     ],
   },
+  'motion-graphs': {
+    open: ['You walk to the door, wait, and walk back. How would you draw that as a graph?', 'आप दरवाज़े तक चलते हैं, रुकते हैं और लौटते हैं। इसे ग्राफ़ में कैसे बनाएँगे?'],
+    mistakes: [
+      { wrong: ['The graph is a picture of the road.', 'ग्राफ़ सड़क का चित्र है।'], right: ['It shows the position at every moment. A car on a flat road can give a steep graph.', 'वह हर पल की स्थिति दिखाता है। समतल सड़क पर चलती कार का ग्राफ़ भी ढलान वाला हो सकता है।'] },
+      { wrong: ['A falling position graph means that the car gets slower.', 'स्थिति का गिरता ग्राफ़ बताता है कि कार धीमी हो रही है।'], right: ['It means that the car drives backwards. The slope tells the velocity.', 'वह बताता है कि कार पीछे चल रही है। ढाल वेग बताती है।'] },
+    ],
+  },
+  'electric-field': {
+    open: ['Rub a balloon on your hair and hold it near small bits of paper. How can it pull without touching?', 'ग़ुब्बारे को बालों पर रगड़ें और काग़ज़ के छोटे टुकड़ों के पास लाएँ। वह बिना छुए कैसे खींचता है?'],
+    mistakes: [
+      { wrong: ['The larger charge pulls harder.', 'बड़ा आवेश अधिक ज़ोर से खींचता है।'], right: ['Both feel exactly the same force, in opposite directions.', 'दोनों पर ठीक समान बल लगता है, विपरीत दिशाओं में।'] },
+      { wrong: ['Field lines are threads that really exist.', 'क्षेत्र रेखाएँ सचमुच के धागे हैं।'], right: ['We draw them to show the direction of the force. The field is there between the lines too.', 'हम उन्हें बल की दिशा दिखाने के लिए बनाते हैं। क्षेत्र रेखाओं के बीच भी होता है।'] },
+    ],
+  },
+  'magnetic-current': {
+    open: ['Hold a compass next to a wire and switch on the current. What does the needle do?', 'कंपास को तार के पास रखें और धारा चालू करें। सुई क्या करती है?'],
+    mistakes: [
+      { wrong: ['The needle points to the wire.', 'सुई तार की ओर इशारा करती है।'], right: ['It turns across it, along a circle around the wire.', 'वह तार के चारों ओर के वृत्त के साथ मुड़ती है।'] },
+      { wrong: ['The magnet of a motor alone makes it turn.', 'मोटर को केवल चुंबक घुमाता है।'], right: ['It needs the current too, and the commutator that reverses it.', 'उसे धारा भी चाहिए, और उसे उलटने वाला कम्यूटेटर भी।'] },
+    ],
+  },
+  'heating-curve': {
+    open: ['A pot of water boils. You turn the flame up. Do the potatoes cook faster?', 'पानी का बर्तन उबल रहा है। आप आँच बढ़ाते हैं। क्या आलू जल्दी पकते हैं?'],
+    mistakes: [
+      { wrong: ['Heat and temperature are the same.', 'ऊष्मा और तापमान एक ही हैं।'], right: ['Heat is energy. The same heat warms a spoon a lot and a bath hardly at all.', 'ऊष्मा ऊर्जा है। समान ऊष्मा चम्मच को बहुत गर्म करती है पर नहाने के टब को लगभग नहीं।'] },
+      { wrong: ['While ice melts, it gets warmer.', 'पिघलते समय बर्फ़ गर्म होती जाती है।'], right: ['It stays at 0 °C until the last piece is gone.', 'अंतिम टुकड़ा पिघलने तक वह 0 °C पर रहती है।'] },
+    ],
+  },
+  'reaction-rate': {
+    open: ['Why does food stay fresh in a fridge, and why does a cut apple turn brown so fast?', 'भोजन फ़्रिज में ताज़ा क्यों रहता है, और कटा सेब इतनी जल्दी भूरा क्यों होता है?'],
+    mistakes: [
+      { wrong: ['Every collision leads to a reaction.', 'हर टक्कर से अभिक्रिया होती है।'], right: ['Only collisions with enough energy do. That is why a little warmth helps so much.', 'केवल पर्याप्त ऊर्जा वाली टक्करों से। इसीलिए थोड़ा ताप इतनी मदद करता है।'] },
+      { wrong: ['A catalyst gives the particles more energy.', 'उत्प्रेरक कणों को अधिक ऊर्जा देता है।'], right: ['It opens an easier way that needs less energy.', 'वह ऐसा आसान रास्ता खोलता है जिसमें कम ऊर्जा चाहिए।'] },
+    ],
+  },
+  'reactivity-series': {
+    open: ['Gold coins shine after 2000 years, but a nail rusts in one wet week. Why?', 'सोने के सिक्के 2000 वर्ष बाद भी चमकते हैं, पर कील एक गीले सप्ताह में ज़ंग खा जाती है। क्यों?'],
+    mistakes: [
+      { wrong: ['The heavier metal pushes out the lighter one.', 'भारी धातु हल्की धातु को बाहर करती है।'], right: ['The more reactive metal wins. Weight does not matter.', 'अधिक सक्रिय धातु जीतती है। भार से फ़र्क़ नहीं पड़ता।'] },
+      { wrong: ['The blue colour just sinks to the bottom.', 'नीला रंग केवल नीचे बैठ जाता है।'], right: ['The copper ions turn into copper metal, so the solution loses its colour.', 'ताँबे के आयन ताँबा धातु बन जाते हैं, इसलिए विलयन का रंग चला जाता है।'] },
+    ],
+  },
+  'separating-mixtures': {
+    open: ['Salt has fallen into the sand box. How can you get both back clean?', 'नमक रेत में गिर गया है। दोनों को साफ़-साफ़ वापस कैसे पाएँगे?'],
+    mistakes: [
+      { wrong: ['What is dissolved has disappeared.', 'घुला हुआ पदार्थ ग़ायब हो गया।'], right: ['It is still there. Evaporate the water and it comes back.', 'वह अब भी वहीं है। पानी वाष्पित करें तो वह लौट आता है।'] },
+      { wrong: ['A finer filter can hold back dissolved salt.', 'महीन छन्नी घुले नमक को रोक सकती है।'], right: ['Its particles are far smaller than the holes of any paper filter.', 'उसके कण किसी भी काग़ज़ की छन्नी के छिद्रों से बहुत छोटे होते हैं।'] },
+    ],
+  },
+  'reaction-energy': {
+    open: ['A cold pack from the first-aid box needs no fridge. Where does the cold come from?', 'प्राथमिक चिकित्सा का ठंडा पैक बिना फ़्रिज के ठंडा होता है। ठंडक कहाँ से आती है?'],
+    mistakes: [
+      { wrong: ['Breaking bonds gives out energy.', 'बंध टूटने से ऊर्जा मिलती है।'], right: ['Breaking always costs energy. Only forming new bonds gives it back.', 'बंध तोड़ने में हमेशा ऊर्जा लगती है। केवल नए बंध बनने से वह लौटती है।'] },
+      { wrong: ['A catalyst makes a reaction give more heat.', 'उत्प्रेरक से अभिक्रिया अधिक ऊष्मा देती है।'], right: ['It only lowers the hill. Start and end stay the same.', 'वह केवल पहाड़ी को नीचा करता है। आरंभ और अंत वही रहते हैं।'] },
+    ],
+  },
+  'cell-division': {
+    open: ['A cut on your finger closes within a week. Where do the new cells come from?', 'उँगली का घाव एक सप्ताह में भर जाता है। नई कोशिकाएँ कहाँ से आती हैं?'],
+    mistakes: [
+      { wrong: ['Mitosis halves the number of chromosomes.', 'समसूत्री विभाजन गुणसूत्रों की संख्या आधी करता है।'], right: ['Both new cells have the full number. Only meiosis halves it.', 'दोनों नई कोशिकाओं में पूरी संख्या होती है। केवल अर्धसूत्री उसे आधा करता है।'] },
+      { wrong: ['The two copies of a chromosome are the partners.', 'गुणसूत्र की दो प्रतियाँ ही साथी हैं।'], right: ['The copies are equal. Partners come from the mother and the father and differ.', 'प्रतियाँ समान होती हैं। साथी माता और पिता से आते हैं और अलग होते हैं।'] },
+    ],
+  },
+  'heart': {
+    open: ['Count your pulse for 30 seconds, then do 20 squats and count again. What changed?', '30 सेकंड तक अपनी नाड़ी गिनें, फिर 20 बार उठक-बैठक करें और फिर गिनें। क्या बदला?'],
+    mistakes: [
+      { wrong: ['Blood with little oxygen is blue.', 'कम ऑक्सीजन वाला रक्त नीला होता है।'], right: ['It is dark red. Only pictures use blue.', 'वह गहरा लाल होता है। केवल चित्रों में नीला दिखाते हैं।'] },
+      { wrong: ['The heart pumps the blood once around the body and back.', 'हृदय रक्त को शरीर में एक चक्कर घुमाकर वापस लाता है।'], right: ['The blood passes the heart twice in each round: once on the way to the lungs, once on the way to the body.', 'हर चक्कर में रक्त हृदय से दो बार गुज़रता है: एक बार फेफड़ों को जाते समय, एक बार शरीर को जाते समय।'] },
+    ],
+  },
+  'natural-selection': {
+    open: ['In 1850 almost all peppered moths in Manchester were light, and by 1900 most were dark. What had happened?', '1850 में मैनचेस्टर के लगभग सभी पेपर्ड मॉथ हल्के थे, और 1900 तक अधिकतर गहरे। क्या हुआ था?'],
+    mistakes: [
+      { wrong: ['The moths turned dark because they needed to.', 'पतंगे गहरे हुए क्योंकि उन्हें इसकी ज़रूरत थी।'], right: ['Dark moths existed by chance already. They survived more often and had more young.', 'गहरे पतंगे संयोग से पहले से थे। वे अधिक बार बचे और उनके अधिक बच्चे हुए।'] },
+      { wrong: ['Evolution always makes living things better.', 'विकास जीवों को हमेशा बेहतर बनाता है।'], right: ['It fits them to their surroundings. When these change, the advantage can turn round.', 'वह उन्हें परिवेश के अनुकूल बनाता है। परिवेश बदले तो लाभ उलट सकता है।'] },
+    ],
+  },
+  'reflex': {
+    open: ['Let a partner drop a ruler between your fingers. How far does it fall before you catch it?', 'साथी से कहें कि वह आपकी उँगलियों के बीच पैमाना छोड़े। पकड़ने से पहले वह कितना गिरता है?'],
+    mistakes: [
+      { wrong: ['The brain orders every movement.', 'हर गति का आदेश मस्तिष्क देता है।'], right: ['In a reflex the spinal cord answers by itself. The brain hears about it later.', 'प्रतिवर्त में मेरुरज्जु स्वयं उत्तर देता है। मस्तिष्क को बाद में पता चलता है।'] },
+      { wrong: ['Catching the ruler is a reflex.', 'पैमाना पकड़ना प्रतिवर्त है।'], right: ['It is a decision, so it takes about 200 ms and more.', 'वह निर्णय है, इसलिए उसमें लगभग 200 ms या अधिक लगते हैं।'] },
+    ],
+  },
+  'pythagoras': {
+    open: ['How can a builder check that the corner of a room is a right angle, with only a piece of string?', 'राजमिस्त्री केवल एक डोरी से कैसे जाँच सकता है कि कमरे का कोना समकोण है?'],
+    mistakes: [
+      { wrong: ['You can simply add the sides: 3 + 4 = 7.', 'भुजाओं को सीधे जोड़ सकते हैं: 3 + 4 = 7।'], right: ['The squares are added: 9 + 16 = 25, so the long side is 5.', 'वर्ग जोड़े जाते हैं: 9 + 16 = 25, इसलिए लंबी भुजा 5 है।'] },
+      { wrong: ['The theorem holds for every triangle.', 'प्रमेय हर त्रिभुज के लिए सही है।'], right: ['It holds only for right triangles. That is why it can test a corner.', 'वह केवल समकोण त्रिभुज के लिए सही है। इसीलिए उससे कोना जाँच सकते हैं।'] },
+    ],
+  },
+  'two-lines': {
+    open: ['Two phone plans: one costs more each month, the other more for each call. When is which one cheaper?', 'दो फ़ोन प्लान: एक में मासिक ख़र्च अधिक है, दूसरे में हर कॉल का। कब कौन सा सस्ता है?'],
+    mistakes: [
+      { wrong: ['Two equations always have one solution.', 'दो समीकरणों का हमेशा एक हल होता है।'], right: ['Parallel lines have none, and equal lines have endless ones.', 'समांतर रेखाओं का कोई हल नहीं होता, और एक ही रेखा के अनगिनत हल होते हैं।'] },
+      { wrong: ['It is enough if the point fits one equation.', 'बिंदु का एक समीकरण को पूरा करना काफ़ी है।'], right: ['It must fit both. Always test it in both.', 'उसे दोनों को पूरा करना चाहिए। हमेशा दोनों में जाँचें।'] },
+    ],
+  },
+  'solids': {
+    open: ['Take an empty cereal box apart. Which shapes do you get, and how much cardboard is it?', 'अनाज का ख़ाली डिब्बा खोलें। कौन सी आकृतियाँ मिलती हैं, और कितना गत्ता लगा है?'],
+    mistakes: [
+      { wrong: ['Twice as large in every direction means twice the volume.', 'हर दिशा में दोगुना होने का अर्थ है दोगुना आयतन।'], right: ['It means 8 times the volume and 4 times the surface.', 'इसका अर्थ है 8 गुना आयतन और 4 गुना पृष्ठीय क्षेत्रफल।'] },
+      { wrong: ['Volume and surface have the same unit.', 'आयतन और क्षेत्रफल की इकाई एक ही है।'], right: ['The volume is counted in cubes (cm³), the surface in squares (cm²).', 'आयतन घनों (cm³) में गिना जाता है, क्षेत्रफल वर्गों (cm²) में।'] },
+    ],
+  },
+  'sequences': {
+    open: ['Would you rather get 100 every day for a month, or 1 on the first day and always double the next day?', 'आप क्या लेंगे: एक महीने तक हर दिन 100, या पहले दिन 1 और फिर हर दिन दोगुना?'],
+    mistakes: [
+      { wrong: ['The 10th term is 10 times the difference more than the first.', '10वाँ पद पहले से सार्व अंतर का 10 गुना अधिक होता है।'], right: ['It is only 9 steps away, so 9 times.', 'वह केवल 9 क़दम दूर है, इसलिए 9 गुना।'] },
+      { wrong: ['10% interest for 10 years doubles the money exactly.', '10 वर्ष तक 10% ब्याज से धन ठीक दोगुना होता है।'], right: ['With compound interest it becomes about 2.6 times as much.', 'चक्रवृद्धि ब्याज से वह लगभग 2.6 गुना हो जाता है।'] },
+    ],
+  },
 }

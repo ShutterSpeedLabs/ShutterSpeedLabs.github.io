@@ -1419,4 +1419,276 @@ export const guides: Record<string, GuideStep[]> = {
       see: ['Only 7. Its guess leads it towards the goal.', 'केवल 7। उसका अनुमान उसे लक्ष्य की ओर ले जाता है।'],
     },
   ],
+  'motion-graphs': [
+    {
+      set: 'start=0,speed=6,acceleration=0,time=5',
+      ask: ['The car keeps the same velocity. What do the two graphs look like?', 'कार का वेग समान रहता है। दोनों ग्राफ़ कैसे दिखते हैं?'],
+      see: ['The position climbs in a straight line, and the velocity is level at 6 m/s.', 'स्थिति सीधी रेखा में बढ़ती है, और वेग 6 m/s पर समतल है।'],
+    },
+    {
+      set: 'start=0,speed=0,acceleration=2,time=5',
+      ask: ['Now it starts from rest and accelerates. How does the position graph change?', 'अब वह विराम से त्वरित होती है। स्थिति का ग्राफ़ कैसे बदलता है?'],
+      see: ['It curves upwards. The orange slope is now 10 m/s, and the area under the velocity is 25 m.', 'वह ऊपर की ओर मुड़ता है। नारंगी ढाल अब 10 m/s है, और वेग के नीचे का क्षेत्रफल 25 m है।'],
+    },
+    {
+      set: 'start=0,speed=10,acceleration=-2,time=5',
+      ask: ['Here the car brakes. What is special at 5 s?', 'यहाँ कार ब्रेक लगाती है। 5 s पर क्या ख़ास है?'],
+      see: ['The velocity is 0 and the curve is at its top. After that the car would roll back.', 'वेग 0 है और वक्र अपने शिखर पर है। उसके बाद कार पीछे चलने लगती।'],
+    },
+  ],
+  'electric-field': [
+    {
+      set: 'q1=3,q2=-3,d=2,x=0,y=0.6',
+      ask: ['One positive and one negative charge. How do the lines run?', 'एक धनात्मक और एक ऋणात्मक आवेश। रेखाएँ कैसे चलती हैं?'],
+      see: ['From the positive to the negative charge. The probe is pushed to the right.', 'धनात्मक से ऋणात्मक आवेश की ओर। परीक्षण बिंदु दाईं ओर धकेला जाता है।'],
+    },
+    {
+      set: 'q1=2,q2=3,d=2,x=0,y=0.8',
+      ask: ['Now both are positive. What do the lines do between them?', 'अब दोनों धनात्मक हैं। उनके बीच रेखाएँ क्या करती हैं?'],
+      see: ['They bend away from each other. The charges repel with 13.5 mN, both equally.', 'वे एक-दूसरे से दूर मुड़ती हैं। आवेश 13.5 mN से प्रतिकर्षित करते हैं, दोनों बराबर।'],
+    },
+    {
+      set: 'q1=4,q2=1,d=3,x=0.5,y=0',
+      ask: ['The probe sits between two unequal charges. Why is the field zero here?', 'परीक्षण बिंदु दो असमान आवेशों के बीच है। यहाँ क्षेत्र शून्य क्यों है?'],
+      see: ['The larger charge pushes as strongly from 2 m as the smaller one from 1 m.', 'बड़ा आवेश 2 m से उतना ही धकेलता है जितना छोटा 1 m से।'],
+    },
+  ],
+  'magnetic-current': [
+    {
+      set: 'view=wire,current=5,distance=5',
+      ask: ['The current comes towards you. Which way does the compass needle point?', 'धारा आपकी ओर आती है। कंपास की सुई किस ओर है?'],
+      see: ['Along the circle around the wire. The field there is 20 µT.', 'तार के चारों ओर के वृत्त के साथ। वहाँ क्षेत्र 20 µT है।'],
+    },
+    {
+      set: 'view=coil,current=5,turns=200',
+      ask: ['Many turns make a coil. Where are the field lines closest together?', 'कई फेरों से कुंडली बनती है। क्षेत्र रेखाएँ सबसे पास-पास कहाँ हैं?'],
+      see: ['Inside the coil. It has a north and a south pole, just like a bar magnet.', 'कुंडली के भीतर। उसके उत्तर और दक्षिण ध्रुव हैं, ठीक छड़ चुंबक की तरह।'],
+    },
+    {
+      set: 'view=motor,current=5,magnet=200,turns=100',
+      ask: ['Look at the two sides of the loop. Why does it turn?', 'लूप की दोनों भुजाएँ देखें। वह क्यों घूमता है?'],
+      see: ['One side is pushed up and the other one down. The current changes sides every half turn.', 'एक भुजा ऊपर और दूसरी नीचे धकेली जाती है। धारा हर आधे चक्कर पर भुजा बदलती है।'],
+    },
+  ],
+  'heating-curve': [
+    {
+      set: 'mode=heat,substance=water,mass=0.5,power=1000,start=-20,time=2',
+      ask: ['Ice from −20 °C has been on the burner for 2 minutes. Why does the thermometer show 0 °C?', '−20 °C की बर्फ़ 2 मिनट से बर्नर पर है। थर्मामीटर 0 °C क्यों दिखाता है?'],
+      see: ['The ice is melting. All the heat goes into loosening the particles.', 'बर्फ़ पिघल रही है। सारी ऊष्मा कणों को अलग करने में लगती है।'],
+    },
+    {
+      set: 'mode=heat,substance=water,mass=0.5,power=1000,start=-20,time=15',
+      ask: ['Now 15 minutes have passed. Compare the second level part with the first.', 'अब 15 मिनट हो गए। दूसरे समतल भाग की पहले से तुलना करें।'],
+      see: ['It is much longer: boiling needs almost 7 times as much heat as melting.', 'वह बहुत लंबा है: उबलने में पिघलने से लगभग 7 गुना ऊष्मा लगती है।'],
+    },
+    {
+      set: 'mode=mix,substance=iron,mass=1,hot=90,time=20',
+      ask: ['A piece of iron at 90 °C lies in 1 kg of water at 20 °C. Where do they meet?', '90 °C का लोहे का टुकड़ा 20 °C के 1 kg पानी में है। वे कहाँ मिलते हैं?'],
+      see: ['At only 26.8 °C. The same heat changes iron much more than water.', 'केवल 26.8 °C पर। समान ऊष्मा लोहे को पानी से बहुत अधिक बदलती है।'],
+    },
+  ],
+  'reaction-rate': [
+    {
+      set: 'order=1,catalyst=no,temperature=25,amount=1,time=69',
+      ask: ['The blue curve falls. When is half of the starting substance gone?', 'नीला वक्र गिरता है। आरंभिक पदार्थ का आधा कब समाप्त होता है?'],
+      see: ['After 69.3 s. After the same time again, half of the rest is gone too.', '69.3 s बाद। उतना ही समय और बीतने पर बचे हुए का भी आधा समाप्त हो जाता है।'],
+    },
+    {
+      set: 'order=1,catalyst=no,temperature=35,amount=1,time=69',
+      ask: ['It is 10 °C warmer. What has changed?', 'तापमान 10 °C अधिक है। क्या बदला?'],
+      see: ['The half-life is only 36.0 s. More particles have enough energy: the orange area has grown.', 'अर्ध-आयु केवल 36.0 s है। अधिक कणों के पास पर्याप्त ऊर्जा है: नारंगी क्षेत्र बढ़ गया है।'],
+    },
+    {
+      set: 'order=1,catalyst=yes,temperature=25,amount=1,time=69',
+      ask: ['Back at 25 °C, but with a catalyst. How does it help?', 'फिर 25 °C, पर उत्प्रेरक के साथ। वह कैसे मदद करता है?'],
+      see: ['It lowers the energy that is needed. The half-life is just 13.8 s.', 'वह ज़रूरी ऊर्जा घटाता है। अर्ध-आयु केवल 13.8 s है।'],
+    },
+  ],
+  'reactivity-series': [
+    {
+      set: 'mode=salt,metal=zn,other=cu,time=15',
+      ask: ['Zinc has been in a blue copper solution for 15 minutes. What do you see?', 'ज़िंक 15 मिनट से ताँबे के नीले विलयन में है। क्या दिखता है?'],
+      see: ['Brown copper on the zinc, and the blue colour is almost gone.', 'ज़िंक पर भूरा ताँबा, और नीला रंग लगभग ग़ायब है।'],
+    },
+    {
+      set: 'mode=salt,metal=cu,other=zn,time=15',
+      ask: ['Now copper is in a zinc solution. What happens?', 'अब ताँबा ज़िंक के विलयन में है। क्या होता है?'],
+      see: ['Nothing. Copper is lower in the series and cannot push zinc out.', 'कुछ नहीं। ताँबा श्रेणी में नीचे है और ज़िंक को बाहर नहीं कर सकता।'],
+    },
+    {
+      set: 'mode=cell,metal=zn,other=cu',
+      ask: ['The same two metals now make a cell. Which way do the electrons go?', 'वही दो धातुएँ अब सेल बनाती हैं। इलेक्ट्रॉन किस ओर जाते हैं?'],
+      see: ['From zinc through the wire to copper, with 1.10 V.', 'ज़िंक से तार द्वारा ताँबे की ओर, 1.10 V के साथ।'],
+    },
+  ],
+  'separating-mixtures': [
+    {
+      set: 'mixture=salt,method=filter,progress=80',
+      ask: ['Salt water runs through a filter. What is left in the paper?', 'नमकीन पानी छन्नी से गुज़रता है। काग़ज़ में क्या बचता है?'],
+      see: ['Nothing. The salt is dissolved and passes through.', 'कुछ नहीं। नमक घुला हुआ है और निकल जाता है।'],
+    },
+    {
+      set: 'mixture=salt,method=distil,progress=80',
+      ask: ['Now the same water is distilled. Where is the salt, and where is the water?', 'अब उसी पानी का आसवन होता है। नमक कहाँ है और पानी कहाँ?'],
+      see: ['The salt stays in the flask. Pure water drips into the cup.', 'नमक फ़्लास्क में रहता है। शुद्ध पानी कप में टपकता है।'],
+    },
+    {
+      set: 'mixture=ink,method=paper,progress=80',
+      ask: ['Ink on paper: the water has climbed 8.0 cm. What happened to the black spot?', 'काग़ज़ पर स्याही: पानी 8.0 cm चढ़ा है। काले धब्बे का क्या हुआ?'],
+      see: ['It split into three dyes. The pink one travelled 4.4 cm, so its Rf value is 0.55.', 'वह तीन रंजकों में बँट गया। गुलाबी 4.4 cm गया, इसलिए उसका Rf मान 0.55 है।'],
+    },
+  ],
+  'reaction-energy': [
+    {
+      set: 'reaction=neutral,amount=0.2,water=200',
+      ask: ['Acid meets alkali. Where is the end compared with the start on the energy curve?', 'अम्ल क्षार से मिलता है। ऊर्जा वक्र पर अंत, आरंभ की तुलना में कहाँ है?'],
+      see: ['Lower. The difference went into the water as heat.', 'नीचे। यह अंतर ऊष्मा बनकर पानी में गया।'],
+    },
+    {
+      set: 'reaction=ammonium,amount=0.3,water=200',
+      ask: ['This salt dissolves, and the cup gets cold. What is different now?', 'यह लवण घुलता है और कप ठंडा होता है। अब क्या अलग है?'],
+      see: ['The end is higher than the start. The energy comes out of the water.', 'अंत, आरंभ से ऊपर है। ऊर्जा पानी से आती है।'],
+    },
+    {
+      set: 'reaction=neutral,catalyst=yes,amount=0.2,water=200',
+      ask: ['Here a catalyst helps. Compare the hill and the end with before.', 'यहाँ उत्प्रेरक मदद करता है। पहाड़ी और अंत की पहले से तुलना करें।'],
+      see: ['The hill is lower, but the end is the same. The water gets just as warm.', 'पहाड़ी नीची है, पर अंत वही है। पानी उतना ही गर्म होता है।'],
+    },
+  ],
+  'cell-division': [
+    {
+      set: 'kind=mitosis,stage=3,pairs=2',
+      ask: ['This is the metaphase of mitosis. How do the 4 chromosomes stand?', 'यह समसूत्री विभाजन की मध्यावस्था है। 4 गुणसूत्र कैसे खड़े हैं?'],
+      see: ['One behind the other in the middle, each with two equal copies.', 'बीच में एक के पीछे एक, हर एक की दो समान प्रतियाँ।'],
+    },
+    {
+      set: 'kind=meiosis,stage=3,pairs=2',
+      ask: ['Now metaphase I of meiosis. What is different?', 'अब अर्धसूत्री की मध्यावस्था I। क्या अलग है?'],
+      see: ['Partners stand side by side: blue from the mother and orange from the father.', 'साथी साथ-साथ खड़े हैं: नीला माता से और नारंगी पिता से।'],
+    },
+    {
+      set: 'kind=meiosis,stage=8,pairs=2',
+      ask: ['These are the four cells at the end. Compare them.', 'ये अंत की चार कोशिकाएँ हैं। उनकी तुलना करें।'],
+      see: ['Each has only 2 chromosomes instead of 4, and no two cells are the same.', 'हर एक में 4 की जगह केवल 2 गुणसूत्र हैं, और कोई दो कोशिकाएँ समान नहीं हैं।'],
+    },
+  ],
+  'heart': [
+    {
+      set: 'activity=rest,rate=70,stroke=70',
+      ask: ['Follow the blue blood. Where does it turn red?', 'नीले रक्त का पीछा करें। वह लाल कहाँ होता है?'],
+      see: ['In the lungs. There it takes up oxygen and then returns to the left half of the heart.', 'फेफड़ों में। वहाँ वह ऑक्सीजन लेता है और फिर हृदय के बाएँ आधे में लौटता है।'],
+    },
+    {
+      set: 'activity=run',
+      ask: ['This person is running. Which two numbers have grown?', 'यह व्यक्ति दौड़ रहा है। कौन सी दो संख्याएँ बढ़ी हैं?'],
+      see: ['The pulse and the blood of each beat. Together they give 17.6 L per minute.', 'नाड़ी और हर धड़कन का रक्त। मिलकर वे हर मिनट 17.6 L देते हैं।'],
+    },
+    {
+      set: 'activity=athlete',
+      ask: ['A trained athlete at rest has a pulse of only 50. Is that enough?', 'आराम में प्रशिक्षित खिलाड़ी की नाड़ी केवल 50 है। क्या यह पर्याप्त है?'],
+      see: ['Yes. The heart pumps 100 mL with each beat, which makes 5 L per minute.', 'हाँ। हृदय हर धड़कन में 100 mL पंप करता है, यानी हर मिनट 5 L।'],
+    },
+  ],
+  'natural-selection': [
+    {
+      set: 'where=dark,start=5,eaten=20,generation=0',
+      ask: ['Dark bark, and almost all moths are light. Which ones will the bird find?', 'गहरी छाल, और लगभग सभी पतंगे हल्के हैं। पक्षी को कौन से मिलेंगे?'],
+      see: ['The light ones. The few dark moths are hard to see.', 'हल्के रंग वाले। थोड़े से गहरे पतंगे मुश्किल से दिखते हैं।'],
+    },
+    {
+      set: 'where=dark,start=5,eaten=20,generation=14',
+      ask: ['14 generations later. What has changed?', '14 पीढ़ियों बाद। क्या बदला?'],
+      see: ['More than half are dark now. No moth changed its colour: the dark ones simply had more young.', 'अब आधे से अधिक गहरे हैं। किसी पतंगे ने रंग नहीं बदला: गहरे पतंगों के बस अधिक बच्चे हुए।'],
+    },
+    {
+      set: 'where=change,start=5,eaten=20,generation=60',
+      ask: ['After generation 30 the bark became light again. What did the curve do?', 'पीढ़ी 30 के बाद छाल फिर हल्की हो गई। वक्र ने क्या किया?'],
+      see: ['It fell back to 5%. What helps depends on the surroundings.', 'वह फिर 5% पर आ गया। क्या लाभ देता है, यह परिवेश पर निर्भर है।'],
+    },
+  ],
+  'reflex': [
+    {
+      set: 'mode=reflex,distance=0.8,speed=60',
+      ask: ['Follow the yellow signal. Which part of the body gives the answer?', 'पीले संकेत का पीछा करें। शरीर का कौन सा भाग उत्तर देता है?'],
+      see: ['The spinal cord. The hand pulls back after about 55 ms.', 'मेरुरज्जु। हाथ लगभग 55 ms बाद पीछे हटता है।'],
+    },
+    {
+      set: 'mode=thought,distance=0.8,speed=60',
+      ask: ['Now the signal goes up to the brain. How much longer does it take?', 'अब संकेत मस्तिष्क तक जाता है। कितना अधिक समय लगता है?'],
+      see: ['About 195 ms, most of it for thinking.', 'लगभग 195 ms, अधिकतर सोचने में।'],
+    },
+    {
+      set: 'mode=test',
+      ask: ['Now it is your turn. Tap, wait for green, and tap again as fast as you can.', 'अब आपकी बारी। छुएँ, हरे रंग की प्रतीक्षा करें, और जितनी जल्दी हो सके फिर छुएँ।'],
+      see: ['Most people need 200 to 300 ms. It is a decision and not a reflex.', 'अधिकतर लोगों को 200 से 300 ms लगते हैं। यह निर्णय है, प्रतिवर्त नहीं।'],
+    },
+  ],
+  'pythagoras': [
+    {
+      set: 'mode=squares,a=4,b=3',
+      ask: ['Count the small squares on the two short sides, and then on the long one.', 'दोनों छोटी भुजाओं के छोटे वर्ग गिनें, फिर लंबी भुजा के।'],
+      see: ['16 + 9 = 25. So the longest side is 5.', '16 + 9 = 25। इसलिए सबसे लंबी भुजा 5 है।'],
+    },
+    {
+      set: 'mode=ratios,a=8,b=6',
+      ask: ['This triangle has the same shape but twice the size. What is sin θ?', 'इस त्रिभुज की आकृति वही है पर आकार दोगुना। sin θ कितना है?'],
+      see: ['6/10 = 0.6, just as 3/5. The size does not matter, only the shape.', '6/10 = 0.6, ठीक 3/5 जितना। आकार नहीं, केवल आकृति मायने रखती है।'],
+    },
+    {
+      set: 'mode=tower,far=40,angle=35',
+      ask: ['Nobody climbs this tower. How do we know that it is 29.5 m high?', 'इस मीनार पर कोई नहीं चढ़ा। हमें कैसे पता कि वह 29.5 m ऊँची है?'],
+      see: ['From the distance and the angle: 40 × tan 35° + 1.5.', 'दूरी और कोण से: 40 × tan 35° + 1.5।'],
+    },
+  ],
+  'two-lines': [
+    {
+      set: 'show=lines,m1=1,c1=1,m2=-1,c2=5',
+      ask: ['Read the point where the lines meet. Does it fit y = x + 1?', 'वह बिंदु पढ़ें जहाँ रेखाएँ मिलती हैं। क्या वह y = x + 1 को पूरा करता है?'],
+      see: ['The point is (2, 3), and 3 = 2 + 1. It fits y = −x + 5 too.', 'बिंदु (2, 3) है, और 3 = 2 + 1। वह y = −x + 5 को भी पूरा करता है।'],
+    },
+    {
+      set: 'show=lines,m1=1,c1=1,m2=1,c2=5',
+      ask: ['Both slopes are 1 now. Where do the lines meet?', 'अब दोनों ढाल 1 हैं। रेखाएँ कहाँ मिलती हैं?'],
+      see: ['Nowhere. They are parallel, so there is no solution.', 'कहीं नहीं। वे समांतर हैं, इसलिए कोई हल नहीं है।'],
+    },
+    {
+      set: 'show=between,m1=0.5,c1=-2,m2=-1,c2=5',
+      ask: ['Two inequalities. Which region fits both of them?', 'दो असमिकाएँ। कौन सा क्षेत्र दोनों को पूरा करता है?'],
+      see: ['The one where both colours overlap: above the blue line and below the orange one.', 'जहाँ दोनों रंग मिलते हैं: नीली रेखा के ऊपर और नारंगी के नीचे।'],
+    },
+  ],
+  'solids': [
+    {
+      set: 'solid=cuboid,a=6,b=4,h=5,open=100',
+      ask: ['The box lies unfolded. How many rectangles do you see?', 'डिब्बा खुला पड़ा है। कितने आयत दिखते हैं?'],
+      see: ['Six, always two of the same size. Together they have 148 cm².', 'छह, हमेशा दो समान आकार के। कुल 148 cm² हैं।'],
+    },
+    {
+      set: 'solid=cylinder,a=3,h=7,open=100',
+      ask: ['Now a cylinder. How long is the rectangle?', 'अब एक बेलन। आयत कितना लंबा है?'],
+      see: ['As long as the edge of the circle: 2 × π × 3 ≈ 18.8 cm.', 'वृत्त की परिधि जितना: 2 × π × 3 ≈ 18.8 cm।'],
+    },
+    {
+      set: 'solid=cone,a=3,h=7,open=0',
+      ask: ['A cone with the same radius and height. Compare its volume with 197.9 cm³.', 'समान त्रिज्या और ऊँचाई वाला शंकु। उसके आयतन की तुलना 197.9 cm³ से करें।'],
+      see: ['It has 66 cm³, exactly a third of the cylinder.', 'उसका आयतन 66 cm³ है, बेलन का ठीक एक तिहाई।'],
+    },
+  ],
+  'sequences': [
+    {
+      set: 'kind=arithmetic,first=3,difference=4,n=8',
+      ask: ['Look at the orange parts of the bars. What do you notice?', 'पट्टियों के नारंगी भाग देखें। क्या दिखता है?'],
+      see: ['They are all equal: every step adds 4. The 8th term is 31.', 'वे सब बराबर हैं: हर क़दम 4 जोड़ता है। 8वाँ पद 31 है।'],
+    },
+    {
+      set: 'kind=geometric,first=3,ratio=1.5,n=10',
+      ask: ['And in a geometric sequence?', 'और गुणोत्तर श्रेढ़ी में?'],
+      see: ['They grow and grow, because each bar is 1.5 times the one before.', 'वे बढ़ते जाते हैं, क्योंकि हर पट्टी पिछली की 1.5 गुना है।'],
+    },
+    {
+      set: 'kind=interest,rate=8,n=20',
+      ask: ['1000 is saved at 8% for 20 years. Compare the green bar with the orange line.', '1000 को 8% पर 20 वर्ष बचाया गया। हरी पट्टी की नारंगी रेखा से तुलना करें।'],
+      see: ['Compound interest gives 4661, simple interest only 2600.', 'चक्रवृद्धि ब्याज 4661 देता है, साधारण ब्याज केवल 2600।'],
+    },
+  ],
 }

@@ -35,6 +35,33 @@ export function handle(ctx: CanvasRenderingContext2D, x: number, y: number, colo
 }
 
 /** True when two points are within reach of a fingertip. */
+/** A number from 0 to 1 that looks random but is always the same for the same i: for grains, drops and crowds. */
+export const scatter = (i: number, salt = 1): number => {
+  const value = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453
+  return value - Math.floor(value)
+}
+
+/** One line of text. With `width` it is moved so that it stays inside a picture that wide. */
+export function write(
+  ctx: CanvasRenderingContext2D,
+  words: string,
+  x: number,
+  y: number,
+  color: string,
+  { size = 14, align = 'left', weight = 600, width }: { size?: number; align?: CanvasTextAlign; weight?: number; width?: number } = {},
+): void {
+  ctx.font = `${weight} ${size}px system-ui, sans-serif`
+  ctx.fillStyle = color
+  ctx.textAlign = align
+  if (width) {
+    const wide = ctx.measureText(words).width
+    const before = align === 'center' ? wide / 2 : align === 'right' ? wide : 0
+    x = Math.max(before + 4, Math.min(width - 4 - wide + before, x))
+  }
+  ctx.fillText(words, x, y)
+  ctx.textAlign = 'left'
+}
+
 export const near = (x1: number, y1: number, x2: number, y2: number, reach = 24): boolean =>
   Math.hypot(x1 - x2, y1 - y2) <= reach
 
