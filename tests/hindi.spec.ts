@@ -4,7 +4,7 @@ import { openSim } from './helpers'
 
 /** Written the same way in Hindi textbooks: units, formulas, function and gate names, scientific short forms. */
 const SAME_IN_HINDI =
-  /^(sin|cos|det|AND|NOT|NAND|NOR|XOR|XNOR|DNA|ATP|EMF|RLC|max|mol|kPa|rad|mWb|NaCl|nRT|RLC|PID|Kautuhal|rpm|kHz|GPa|MPa|WhatsApp|Excel|English|CBSE|RGB|USA|JEE|CLK|VCE|Vin|Vout|Rin|kbit|tan|HCl|NaOH|CaCl|mmHg)$/
+  /^(sin|cos|det|AND|NOT|NAND|NOR|XOR|XNOR|DNA|ATP|EMF|RLC|max|mol|kPa|rad|mWb|NaCl|nRT|RLC|PID|Kautuhal|rpm|kHz|GPa|MPa|WhatsApp|Excel|English|CBSE|RGB|USA|JEE|CLK|VCE|Vin|Vout|Rin|kbit|tan|HCl|NaOH|CaCl|mmHg|mmol|mosm|ADH|RNA|[AUGC]{3})$/
 
 const englishWords = (texts: string[]) => [
   ...new Set(texts.flatMap((text) => (text.match(/[A-Za-z]{3,}/g) ?? []).filter((word) => !SAME_IN_HINDI.test(word)))),

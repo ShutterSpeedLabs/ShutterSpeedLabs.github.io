@@ -10,15 +10,15 @@ export const countryLabel = (country: Country) =>
 
 /** The order in which topics build on each other. */
 const ORDER = [
-  'shapes', 'number-line', 'place-value', 'clock-time', 'times-tables', 'money', 'area-perimeter', 'fractions-lab', 'ratio-percent', 'balance-equations', 'coordinate-plane',
-  'geometry-transformations', 'circle-pi', 'data-distributions', 'probability-lab', 'pythagoras', 'solids', 'two-lines', 'sequences', 'quadratic-explorer', 'function-transformer',
-  'unit-circle', 'derivative-visualizer', 'area-under-curve', 'normal-distribution', 'vectors-matrices', 'fourier-series',
-  'magnets', 'light-shadow', 'day-night', 'solar-system', 'plate-tectonics', 'motion-graphs', 'force-ramp', 'energy-skate-park', 'circuit-builder', 'optics-bench', 'projectile-motion',
+  'shapes', 'number-line', 'place-value', 'clock-time', 'times-tables', 'money', 'area-perimeter', 'angles-symmetry', 'data-charts', 'fractions-lab', 'number-zoom', 'ratio-percent', 'balance-equations', 'coordinate-plane',
+  'geometry-transformations', 'circle-pi', 'data-distributions', 'probability-lab', 'pythagoras', 'solids', 'two-lines', 'sequences', 'circle-theorems', 'correlation', 'counting-trees', 'quadratic-explorer', 'function-transformer',
+  'unit-circle', 'derivative-visualizer', 'optimum-slopes', 'area-under-curve', 'normal-distribution', 'vectors-matrices', 'fourier-series',
+  'magnets', 'light-shadow', 'day-night', 'solar-system', 'plate-tectonics', 'motion-graphs', 'levers-pressure', 'force-ramp', 'energy-skate-park', 'circuit-builder', 'optics-bench', 'eye-prism', 'projectile-motion',
   'collisions-lab', 'rotational-motion', 'heating-curve', 'pendulum-springs', 'sound-harmonics', 'wave-interference', 'electric-field', 'magnetic-current', 'electromagnetic-induction',
-  'ac-circuits', 'photoelectric-effect', 'half-life',
-  'states-of-matter', 'separating-mixtures', 'atomic-explorer', 'periodic-trends', 'ph-scale', 'balancing-equations', 'carbon-compounds', 'reactivity-series', 'mole-concept', 'molecular-viewer',
+  'ac-circuits', 'photoelectric-effect', 'atom-light', 'half-life',
+  'states-of-matter', 'separating-mixtures', 'atomic-explorer', 'periodic-trends', 'ph-scale', 'balancing-equations', 'carbon-compounds', 'organic-molecules', 'reactivity-series', 'mole-concept', 'molecular-viewer',
   'gas-laws', 'solutions-concentration', 'chemical-equilibrium', 'reaction-energy', 'reaction-rate', 'titration-lab', 'electrolysis-water',
-  'food-chain', 'water-cycle', 'cell-explorer', 'osmosis', 'cell-division', 'photosynthesis', 'heart', 'reflex', 'ecosystem', 'dna-genetics', 'natural-selection',
+  'food-chain', 'water-cycle', 'digestion-breathing', 'cell-explorer', 'osmosis', 'enzymes', 'cell-division', 'photosynthesis', 'heart', 'kidneys', 'epidemic', 'reflex', 'ecosystem', 'dna-genetics', 'dna-protein', 'natural-selection',
   'logic-gates', 'sorting-visualizer', 'neural-network',
   'rectifier', 'transistor-amplifier', 'op-amp', 'filters', 'transformer', 'three-phase',
   'truss-bridge', 'beam-bending', 'mohrs-circle', 'pipe-flow', 'heat-engine', 'gears', 'vibration', 'pid-control', 'root-locus',

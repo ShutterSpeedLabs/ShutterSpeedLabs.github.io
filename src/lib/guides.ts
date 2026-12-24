@@ -1691,4 +1691,276 @@ export const guides: Record<string, GuideStep[]> = {
       see: ['Compound interest gives 4661, simple interest only 2600.', 'चक्रवृद्धि ब्याज 4661 देता है, साधारण ब्याज केवल 2600।'],
     },
   ],
+  'angles-symmetry': [
+    {
+      set: 'mode=angle,angle=90',
+      ask: ['The ray made a quarter turn. What do we call this angle?', 'किरण ने चौथाई चक्कर लगाया। इस कोण को क्या कहते हैं?'],
+      see: ['A right angle: 90°. You find it in the corner of a book.', 'समकोण: 90°। वह किताब के कोने में मिलता है।'],
+    },
+    {
+      set: 'mode=angle,angle=250',
+      ask: ['Now it has turned further than half a circle. What is the name of such an angle?', 'अब वह आधे चक्कर से आगे घूम चुकी है। ऐसे कोण का क्या नाम है?'],
+      see: ['A reflex angle, between 180° and 360°.', 'प्रतिवर्ती कोण, 180° और 360° के बीच।'],
+    },
+    {
+      set: 'mode=mirror,shape=rectangle,line=45',
+      ask: ['Does the mirror image cover the rectangle?', 'क्या प्रतिबिंब आयत को ढक लेता है?'],
+      see: ['No. Only the 2 lines through the middles of the sides work.', 'नहीं। केवल भुजाओं के मध्य से जाने वाली 2 रेखाएँ काम करती हैं।'],
+    },
+  ],
+  'number-zoom': [
+    {
+      set: 'mode=add,a=4,b=-7',
+      ask: ['We start at 4 and add −7. In which direction do the jumps go?', 'हम 4 से चलकर −7 जोड़ते हैं। छलाँगें किस दिशा में जाती हैं?'],
+      see: ['To the left, across zero, down to −3.', 'बाईं ओर, शून्य के पार, −3 तक।'],
+    },
+    {
+      set: 'mode=subtract,a=2,b=-5',
+      ask: ['Now we subtract −5 from 2. Why does the arrow point to the right?', 'अब हम 2 में से −5 घटाते हैं। तीर दाईं ओर क्यों है?'],
+      see: ['Taking away a negative number is the same as adding 5. We land on 7.', 'ऋणात्मक संख्या घटाना 5 जोड़ने के बराबर है। हम 7 पर पहुँचते हैं।'],
+    },
+    {
+      set: 'mode=zoom,x=3.407',
+      ask: ['Look at the four lines. Which one shows the 7?', 'चारों रेखाएँ देखें। 7 किस पर दिखता है?'],
+      see: ['The last one. It stands for 7 thousandths; the hundredths are 0.', 'अंतिम पर। वह 7 सहस्रांश है; शतांश 0 हैं।'],
+    },
+  ],
+  'data-charts': [
+    {
+      set: 'chart=bar,mango=8,apple=5,banana=6,grapes=3,guava=2',
+      ask: ['This is how a class voted. Which fruit won, and by how many votes?', 'एक कक्षा ने ऐसे वोट दिए। कौन सा फल जीता, और कितने वोट से?'],
+      see: ['Mango won with 8 votes, 2 more than banana.', 'आम 8 वोट से जीता, केले से 2 अधिक।'],
+    },
+    {
+      set: 'chart=picture,mango=8,apple=5,banana=6,grapes=3,guava=2',
+      ask: ['The same votes as pictures. Why does the apple end with half a picture?', 'वही वोट चित्रों में। सेब में आधा चित्र क्यों है?'],
+      see: ['One picture stands for 2 votes, and 5 is an odd number.', 'एक चित्र का अर्थ 2 वोट है, और 5 विषम संख्या है।'],
+    },
+    {
+      set: 'chart=pie,mango=8,apple=5,banana=6,grapes=3,guava=2',
+      ask: ['Now as a pie. Which fruit got a quarter of all votes?', 'अब वृत्त में। किस फल को एक चौथाई वोट मिले?'],
+      see: ['Banana: 6 of 24 votes are 25%.', 'केले को: 24 में से 6 वोट 25% हैं।'],
+    },
+  ],
+  'digestion-breathing': [
+    {
+      set: 'mode=food,place=3',
+      ask: ['The food has reached the stomach. What happens to it here?', 'भोजन आमाशय में पहुँचा। यहाँ उसका क्या होता है?'],
+      see: ['Acid kills germs, and the digestion of proteins begins. It stays for 2 to 4 hours.', 'अम्ल रोगाणुओं को मारता है और प्रोटीन का पाचन शुरू होता है। वह 2 से 4 घंटे रहता है।'],
+    },
+    {
+      set: 'mode=food,place=4',
+      ask: ['Now it is in the small intestine. Why is this place so important?', 'अब वह छोटी आँत में है। यह जगह इतनी महत्वपूर्ण क्यों है?'],
+      see: ['Here the nutrients go into the blood.', 'यहाँ पोषक तत्व रक्त में जाते हैं।'],
+    },
+    {
+      set: 'mode=air,rate=15,depth=0.5',
+      ask: ['Watch the red line under the lungs. What does it do when the air goes in?', 'फेफड़ों के नीचे की लाल रेखा देखें। वायु भीतर जाते समय वह क्या करती है?'],
+      see: ['It moves down and makes room. With 15 breaths of 0.5 L you get 7.5 L of air each minute.', 'वह नीचे जाकर जगह बनाती है। 0.5 L की 15 साँसों से हर मिनट 7.5 L वायु मिलती है।'],
+    },
+  ],
+  'eye-prism': [
+    {
+      set: 'mode=eye,eye=short,strength=2,glasses=0,distance=6',
+      ask: ['This eye looks into the distance. Where do the rays meet?', 'यह आँख दूर देख रही है। किरणें कहाँ मिलती हैं?'],
+      see: ['In front of the retina. That is why far things look blurred: the eye is short-sighted.', 'दृष्टिपटल से पहले। इसीलिए दूर की वस्तुएँ धुंधली दिखती हैं: यह निकट-दृष्टि दोष है।'],
+    },
+    {
+      set: 'mode=eye,eye=short,strength=2,glasses=-2,distance=6',
+      ask: ['Now with glasses of −2 D. What did the lens do?', 'अब −2 D के चश्मे के साथ। लेंस ने क्या किया?'],
+      see: ['It spread the rays a little, so that they meet on the retina.', 'उसने किरणों को थोड़ा फैलाया, ताकि वे दृष्टिपटल पर मिलें।'],
+    },
+    {
+      set: 'mode=prism,material=crown,apex=60,incidence=50',
+      ask: ['White light goes into a prism. Which colour is at the bottom of the fan?', 'सफ़ेद प्रकाश प्रिज़्म में जाता है। पंखे में सबसे नीचे कौन सा रंग है?'],
+      see: ['Violet. Glass bends it most, and red least.', 'बैंगनी। काँच उसे सबसे अधिक मोड़ता है और लाल को सबसे कम।'],
+    },
+  ],
+  'levers-pressure': [
+    {
+      set: 'mode=lever,left=6,leftAt=2,right=4,rightAt=3',
+      ask: ['4 kg hold up 6 kg here. How is that possible?', 'यहाँ 4 kg, 6 kg को सँभालता है। यह कैसे संभव है?'],
+      see: ['The lighter weight sits farther out: 6 × 2 = 4 × 3.', 'हल्का भार अधिक दूर है: 6 × 2 = 4 × 3।'],
+    },
+    {
+      set: 'mode=depth,liquid=water,depth=10',
+      ask: ['You are 10 m deep in water. From which side does the water push?', 'आप पानी में 10 m गहरे हैं। पानी किस ओर से धकेलता है?'],
+      see: ['From all sides equally, with 98 kPa. That is almost as much as all the air above us.', 'सब ओर से बराबर, 98 kPa से। यह लगभग हमारे ऊपर की सारी वायु जितना है।'],
+    },
+    {
+      set: 'mode=press,push=100,large=100',
+      ask: ['You push with only 100 N. Why does the large piston push with 2000 N?', 'आप केवल 100 N से दबाते हैं। बड़ा पिस्टन 2000 N से क्यों धकेलता है?'],
+      see: ['The pressure is the same everywhere, and the large piston has 20 times the area.', 'दाब हर जगह समान है, और बड़े पिस्टन का क्षेत्रफल 20 गुना है।'],
+    },
+  ],
+  'atom-light': [
+    {
+      set: 'from=3,to=2',
+      ask: ['The electron jumps from level 3 down to 2. What leaves the atom?', 'इलेक्ट्रॉन स्तर 3 से 2 पर कूदता है। परमाणु से क्या निकलता है?'],
+      see: ['Red light of 656 nm. Its energy is exactly the difference of the two levels.', '656 nm का लाल प्रकाश। उसकी ऊर्जा ठीक दोनों स्तरों का अंतर है।'],
+    },
+    {
+      set: 'from=2,to=1',
+      ask: ['Now from 2 to 1. The arrow is much longer. What does that mean for the light?', 'अब 2 से 1 पर। तीर बहुत लंबा है। प्रकाश के लिए इसका क्या अर्थ है?'],
+      see: ['It has more energy and a shorter wavelength: ultraviolet light of 121 nm that we cannot see.', 'उसमें अधिक ऊर्जा और छोटा तरंगदैर्ध्य है: 121 nm का पराबैंगनी प्रकाश, जो हमें नहीं दिखता।'],
+    },
+    {
+      set: 'from=1,to=3',
+      ask: ['And upwards? Watch the wave.', 'और ऊपर की ओर? तरंग देखें।'],
+      see: ['It comes in and is swallowed. The atom takes exactly the light that fits.', 'वह भीतर आती है और अवशोषित हो जाती है। परमाणु ठीक वही प्रकाश लेता है जो मेल खाता है।'],
+    },
+  ],
+  'organic-molecules': [
+    {
+      set: 'family=alkane,carbons=3,position=1',
+      ask: ['This is propane. Count the bonds of each carbon atom.', 'यह प्रोपेन है। हर कार्बन परमाणु के आबंध गिनें।'],
+      see: ['Always 4. The formula is C₃H₈, and it is a gas at room temperature.', 'हमेशा 4। सूत्र C₃H₈ है, और कमरे के ताप पर यह गैस है।'],
+    },
+    {
+      set: 'family=alcohol,carbons=3,position=1',
+      ask: ['One hydrogen atom became an OH group. What happened to the boiling point?', 'एक हाइड्रोजन परमाणु की जगह OH समूह आया। क्वथनांक का क्या हुआ?'],
+      see: ['It jumped from −42 °C to 97 °C. The OH groups hold on to each other.', 'वह −42 °C से बढ़कर 97 °C हो गया। OH समूह एक-दूसरे को पकड़े रहते हैं।'],
+    },
+    {
+      set: 'family=acid,carbons=2,position=1',
+      ask: ['Two carbon atoms with a COOH group. Where do you know this from?', 'COOH समूह वाले दो कार्बन परमाणु। इसे आप कहाँ से जानते हैं?'],
+      see: ['It is ethanoic acid, the sour part of vinegar.', 'यह एथेनोइक अम्ल है, सिरके का खट्टा भाग।'],
+    },
+  ],
+  'dna-protein': [
+    {
+      set: 'base=same,place=20,step=14',
+      ask: ['The copy is being written. Compare it with the upper strand of the DNA.', 'प्रतिलिपि लिखी जा रही है। उसकी तुलना DNA की ऊपरी लड़ी से करें।'],
+      see: ['It has the same letters, but U in place of every T.', 'अक्षर वही हैं, पर हर T की जगह U है।'],
+    },
+    {
+      set: 'base=same,place=20,step=36',
+      ask: ['Now the protein is ready. How many letters stand for one block?', 'अब प्रोटीन तैयार है। एक खंड के लिए कितने अक्षर हैं?'],
+      see: ['Always 3. The last three letters mean stop.', 'हमेशा 3। अंतिम तीन अक्षरों का अर्थ है रुकें।'],
+    },
+    {
+      set: 'base=T,place=20,step=36',
+      ask: ['Only letter 20 was changed from A to T. What is different in the chain?', 'केवल अक्षर 20 को A से T किया गया। श्रृंखला में क्या अलग है?'],
+      see: ['Block 7 is now valine. This single letter causes sickle-cell disease.', 'खंड 7 अब वैलिन है। यही एक अक्षर दात्र कोशिका रोग का कारण है।'],
+    },
+  ],
+  'enzymes': [
+    {
+      set: 'enzyme=amylase,axis=temperature,temperature=20,ph=7,amount=10',
+      ask: ['The enzyme is cold. Follow the curve to the right. What happens up to 39 °C?', 'एंज़ाइम ठंडा है। वक्र को दाईं ओर देखें। 39 °C तक क्या होता है?'],
+      see: ['It gets faster and faster: about twice as fast for every 10 °C.', 'वह तेज़ होता जाता है: हर 10 °C पर लगभग दोगुना।'],
+    },
+    {
+      set: 'enzyme=amylase,axis=temperature,temperature=60,ph=7,amount=10',
+      ask: ['Now it is 60 °C. Look at the enzyme. Why is the speed 0?', 'अब 60 °C है। एंज़ाइम को देखें। चाल 0 क्यों है?'],
+      see: ['It has lost its shape. The key no longer fits the lock.', 'उसका आकार बिगड़ गया है। चाबी अब ताले में नहीं बैठती।'],
+    },
+    {
+      set: 'enzyme=pepsin,axis=ph,temperature=37,ph=2,amount=10',
+      ask: ['Pepsin comes from the stomach. Where is the top of its curve?', 'पेप्सिन आमाशय से है। उसके वक्र का शिखर कहाँ है?'],
+      see: ['At pH 2, in strong acid. Most other enzymes would not work there.', 'pH 2 पर, तेज़ अम्ल में। अधिकतर दूसरे एंज़ाइम वहाँ काम नहीं करते।'],
+    },
+  ],
+  'epidemic': [
+    {
+      set: 'spread=3,days=8,vaccinated=0,day=31',
+      ask: ['Nobody is vaccinated, and one ill person infects 3 others. What do you see on day 31?', 'किसी को टीका नहीं लगा, और एक बीमार 3 लोगों को संक्रमित करता है। दिन 31 पर क्या दिखता है?'],
+      see: ['Almost a third of all people are ill at the same time. In the end 94% have caught it.', 'लगभग एक तिहाई लोग एक साथ बीमार हैं। अंत में 94% को रोग हो जाता है।'],
+    },
+    {
+      set: 'spread=3,days=8,vaccinated=40,day=60',
+      ask: ['Now 40% are vaccinated. How does the red wave change?', 'अब 40% को टीका लगा है। लाल लहर कैसे बदलती है?'],
+      see: ['It is lower and comes later. That gives the hospitals time.', 'वह नीची है और देर से आती है। इससे अस्पतालों को समय मिलता है।'],
+    },
+    {
+      set: 'spread=3,days=8,vaccinated=67,day=60',
+      ask: ['And with 67%?', 'और 67% पर?'],
+      see: ['The disease dies out: every ill person infects less than one other.', 'रोग समाप्त हो जाता है: हर बीमार एक से कम व्यक्ति को संक्रमित करता है।'],
+    },
+  ],
+  'kidneys': [
+    {
+      set: 'drink=1.5,sweat=0.5,salt=5',
+      ask: ['A normal day. How much of the 180 L that are filtered leaves the body?', 'एक सामान्य दिन। छने हुए 180 L में से कितना शरीर से निकलता है?'],
+      see: ['Only 1.5 L. The rest, more than 99%, goes back into the blood.', 'केवल 1.5 L। बाकी, 99% से अधिक, रक्त में वापस जाता है।'],
+    },
+    {
+      set: 'drink=5,sweat=0.5,salt=5',
+      ask: ['Now you drink 5 L. What do the kidneys do?', 'अब आप 5 L पीते हैं। वृक्क क्या करते हैं?'],
+      see: ['They make 5 L of pale urine. The signal ADH gets weak.', 'वे 5 L हल्का मूत्र बनाते हैं। संकेत ADH कमज़ोर हो जाता है।'],
+    },
+    {
+      set: 'drink=1,sweat=3,salt=5',
+      ask: ['A hot day: 3 L of sweat, but only 1 L to drink. Can the kidneys help?', 'गर्म दिन: 3 L पसीना, पर पीने को केवल 1 L। क्या वृक्क मदद कर सकते हैं?'],
+      see: ['Only a little. They save water as well as they can, but the body still loses 2.14 L.', 'केवल थोड़ी। वे जितना हो सके पानी बचाते हैं, पर शरीर फिर भी 2.14 L खो देता है।'],
+    },
+  ],
+  'circle-theorems': [
+    {
+      set: 'mode=centre,a=210,b=330,p=80',
+      ask: ['Compare the two angles that stand on the same arc AB.', 'एक ही चाप AB पर बने दोनों कोणों की तुलना करें।'],
+      see: ['120° at the centre and 60° at P: exactly half.', 'केंद्र पर 120° और P पर 60°: ठीक आधा।'],
+    },
+    {
+      set: 'mode=centre,a=180,b=0,p=60',
+      ask: ['AB is a diameter now. Move P. What do you notice?', 'अब AB व्यास है। P को चलाएँ। क्या दिखता है?'],
+      see: ['The angle at P is always 90°.', 'P पर कोण हमेशा 90° है।'],
+    },
+    {
+      set: 'mode=similar,ratio=0.5',
+      ask: ['A line parallel to the base cuts the triangle. Compare the sides.', 'आधार के समांतर एक रेखा त्रिभुज को काटती है। भुजाओं की तुलना करें।'],
+      see: ['All sides of the small triangle are half as long, but its area is only a quarter.', 'छोटे त्रिभुज की सभी भुजाएँ आधी हैं, पर उसका क्षेत्रफल केवल एक चौथाई है।'],
+    },
+  ],
+  'correlation': [
+    {
+      set: 'data=study,outlier=no,best=show,spread=8,class=1',
+      ask: ['Each point is one student. What do the points tell you?', 'हर बिंदु एक विद्यार्थी है। बिंदु क्या बताते हैं?'],
+      see: ['Those who study more tend to have better marks: r = 0.93 is a strong correlation.', 'जो अधिक पढ़ते हैं उनके अंक प्रायः बेहतर हैं: r = 0.93 प्रबल सहसंबंध है।'],
+    },
+    {
+      set: 'data=study,outlier=yes,best=show,spread=8,class=1',
+      ask: ['One student studied a lot but was ill on the day of the test. What does this red point do?', 'एक विद्यार्थी ने बहुत पढ़ा पर परीक्षा के दिन बीमार था। यह लाल बिंदु क्या करता है?'],
+      see: ['It pulls the best line down, and r falls to 0.44.', 'वह सर्वोत्तम रेखा को नीचे खींचता है, और r घटकर 0.44 हो जाता है।'],
+    },
+    {
+      set: 'data=shoes,outlier=no,best=show,spread=12,class=1',
+      ask: ['Here are the letters in the name and the marks. Is r = 0.35 a real connection?', 'यहाँ नाम के अक्षर और अंक हैं। क्या r = 0.35 सचमुच का संबंध है?'],
+      see: ['No. In a small group chance alone can look like a weak correlation. Try another class.', 'नहीं। छोटे समूह में केवल संयोग भी दुर्बल सहसंबंध जैसा दिख सकता है। दूसरी कक्षा आज़माएँ।'],
+    },
+  ],
+  'optimum-slopes': [
+    {
+      set: 'mode=box,sheet=30,cut=2',
+      ask: ['The corners are small. Is the box as large as it could be?', 'कोने छोटे हैं। क्या डिब्बा जितना बड़ा हो सकता था उतना है?'],
+      see: ['No. The tangent still climbs, so a larger cut gives more volume.', 'नहीं। स्पर्श रेखा अब भी चढ़ रही है, इसलिए बड़ी काट से आयतन बढ़ेगा।'],
+    },
+    {
+      set: 'mode=box,sheet=30,cut=5',
+      ask: ['Now the cut is 5 cm. What is special about the tangent?', 'अब काट 5 cm है। स्पर्श रेखा में क्या ख़ास है?'],
+      see: ['It is level: the derivative is 0. The box holds 2000 cm³, the largest possible volume.', 'वह समतल है: अवकलज 0 है। डिब्बे में 2000 cm³ आता है, सबसे बड़ा संभव आयतन।'],
+    },
+    {
+      set: 'mode=field,law=limited,first=1',
+      ask: ['Every short line shows a slope. How does the green curve find its way?', 'हर छोटी रेखा एक ढाल दिखाती है। हरा वक्र अपना रास्ता कैसे पाता है?'],
+      see: ['It follows the slopes: slow at first, then steep, and level at 6.', 'वह ढालों का पीछा करता है: पहले धीमा, फिर तेज़, और 6 पर समतल।'],
+    },
+  ],
+  'counting-trees': [
+    {
+      set: 'mode=tree,red=3,blue=2,back=no',
+      ask: ['Two balls are drawn. Follow the way red, then blue. What is its chance?', 'दो गेंदें निकाली जाती हैं। लाल, फिर नीली वाला रास्ता देखें। उसकी प्रायिकता कितनी है?'],
+      see: ['3/5 × 2/4 = 6/20, or 30%.', '3/5 × 2/4 = 6/20, यानी 30%।'],
+    },
+    {
+      set: 'mode=choose,n=6,k=2',
+      ask: ['In how many ways can 2 of 6 children be chosen? Look at the triangle.', '6 में से 2 बच्चे कितने तरीकों से चुने जा सकते हैं? त्रिभुज देखें।'],
+      see: ['15. It is the sum of the two numbers above it, 5 and 10.', '15। वह ऊपर की दो संख्याओं 5 और 10 का योग है।'],
+    },
+    {
+      set: 'mode=binomial,n=10,k=5,p=50',
+      ask: ['A coin is tossed 10 times. Do you get exactly 5 heads most of the time?', 'सिक्का 10 बार उछाला जाता है। क्या अधिकतर बार ठीक 5 चित आते हैं?'],
+      see: ['5 is the most likely number, but it comes in only 24.6% of all cases.', '5 सबसे संभव संख्या है, पर वह केवल 24.6% मामलों में आती है।'],
+    },
+  ],
 }

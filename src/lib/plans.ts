@@ -700,4 +700,116 @@ export const plans: Record<string, Plan> = {
       { wrong: ['10% interest for 10 years doubles the money exactly.', '10 वर्ष तक 10% ब्याज से धन ठीक दोगुना होता है।'], right: ['With compound interest it becomes about 2.6 times as much.', 'चक्रवृद्धि ब्याज से वह लगभग 2.6 गुना हो जाता है।'] },
     ],
   },
+  'angles-symmetry': {
+    open: ['Open a door a little, half, and all the way. How can you say exactly how far it is open?', 'दरवाज़ा थोड़ा, आधा और पूरा खोलें। ठीक-ठीक कैसे बताएँगे कि वह कितना खुला है?'],
+    mistakes: [
+      { wrong: ['Longer arms make a larger angle.', 'लंबी भुजाओं से कोण बड़ा होता है।'], right: ['Only the turn counts. A small and a large clock show the same angle at 3 o’clock.', 'केवल घुमाव गिना जाता है। 3 बजे छोटी और बड़ी घड़ी में कोण समान है।'] },
+      { wrong: ['A rectangle can be folded along its diagonal.', 'आयत को उसके विकर्ण पर मोड़ सकते हैं।'], right: ['Try it with paper: the corners do not meet.', 'काग़ज़ से करके देखें: कोने नहीं मिलते।'] },
+    ],
+  },
+  'number-zoom': {
+    open: ['A lift goes from floor 4 down 7 floors. Where does it stop?', 'एक लिफ़्ट चौथी मंज़िल (4) से 7 मंज़िल नीचे जाती है। वह कहाँ रुकती है?'],
+    mistakes: [
+      { wrong: ['−8 is larger than −3 because 8 is larger than 3.', '−8, −3 से बड़ा है क्योंकि 8, 3 से बड़ा है।'], right: ['Farther to the left means smaller.', 'जितना बाईं ओर, उतना छोटा।'] },
+      { wrong: ['3.35 is larger than 3.4 because it has more digits.', '3.35, 3.4 से बड़ा है क्योंकि उसमें अधिक अंक हैं।'], right: ['Compare the tenths first: 4 is more than 3.', 'पहले दशमांश की तुलना करें: 4, 3 से अधिक है।'] },
+    ],
+  },
+  'data-charts': {
+    open: ['Which fruit do we buy for the class party? How do we find out fairly?', 'कक्षा की पार्टी के लिए कौन सा फल लाएँ? यह निष्पक्ष रूप से कैसे पता करें?'],
+    mistakes: [
+      { wrong: ['In a picture chart every picture is one vote.', 'चित्रालेख में हर चित्र एक वोट है।'], right: ['Always look at the key. Here one picture stands for 2 votes.', 'हमेशा संकेत देखें। यहाँ एक चित्र का अर्थ 2 वोट है।'] },
+      { wrong: ['A pie chart shows how many voted.', 'वृत्त आलेख दिखाता है कि कितनों ने वोट दिया।'], right: ['It shows only parts. You need the total as well.', 'वह केवल भाग दिखाता है। कुल संख्या भी चाहिए।'] },
+    ],
+  },
+  'digestion-breathing': {
+    open: ['You eat an apple standing on your head. Does it still reach the stomach?', 'आप सिर के बल खड़े होकर सेब खाते हैं। क्या वह फिर भी आमाशय में पहुँचता है?'],
+    mistakes: [
+      { wrong: ['Food falls down into the stomach.', 'भोजन गिरकर आमाशय में जाता है।'], right: ['Muscles push it along in waves, even when you are upside down.', 'पेशियाँ उसे लहरों में धकेलती हैं, चाहे आप उलटे हों।'] },
+      { wrong: ['The lungs suck the air in by themselves.', 'फेफड़े अपने आप वायु खींचते हैं।'], right: ['The diaphragm and the ribs make room, and the air flows in.', 'डायाफ़्राम और पसलियाँ जगह बनाते हैं, और वायु भीतर बहती है।'] },
+    ],
+  },
+  'eye-prism': {
+    open: ['Hold your finger close to your nose and look at it, then at the board. What changes in your eye?', 'उँगली को नाक के पास रखकर देखें, फिर बोर्ड को। आपकी आँख में क्या बदलता है?'],
+    mistakes: [
+      { wrong: ['Glasses make the eye stronger.', 'चश्मा आँख को मज़बूत बनाता है।'], right: ['They only bend the light so that the picture falls on the retina.', 'वह केवल प्रकाश को मोड़ता है ताकि चित्र दृष्टिपटल पर बने।'] },
+      { wrong: ['The prism colours the light.', 'प्रिज़्म प्रकाश को रंगता है।'], right: ['The colours are in white light already. The prism only separates them.', 'रंग सफ़ेद प्रकाश में पहले से होते हैं। प्रिज़्म केवल उन्हें अलग करता है।'] },
+    ],
+  },
+  'levers-pressure': {
+    open: ['Can a child lift its father on a seesaw? Where must each of them sit?', 'क्या एक बच्चा सी-सॉ पर अपने पिता को उठा सकता है? दोनों को कहाँ बैठना होगा?'],
+    mistakes: [
+      { wrong: ['Only the weight counts on a seesaw.', 'सी-सॉ पर केवल भार गिना जाता है।'], right: ['Weight times distance counts.', 'भार गुणा दूरी गिनी जाती है।'] },
+      { wrong: ['The hydraulic press gives us energy for nothing.', 'द्रवचालित प्रेस मुफ़्त में ऊर्जा देता है।'], right: ['The force gets larger, but the way gets shorter by the same factor.', 'बल बढ़ता है, पर दूरी उतनी ही गुना घट जाती है।'] },
+    ],
+  },
+  'atom-light': {
+    open: ['Street lamps are yellow, neon signs are red. Why does every gas have its own colour?', 'सड़क की बत्तियाँ पीली और नियॉन के बोर्ड लाल होते हैं। हर गैस का अपना रंग क्यों होता है?'],
+    mistakes: [
+      { wrong: ['The electron may have any energy.', 'इलेक्ट्रॉन की ऊर्जा कुछ भी हो सकती है।'], right: ['Only certain levels are allowed, so only certain colours appear.', 'केवल कुछ स्तर संभव हैं, इसलिए केवल कुछ रंग दिखते हैं।'] },
+      { wrong: ['A jump down needs light.', 'नीचे कूदने के लिए प्रकाश चाहिए।'], right: ['A jump down gives light. A jump up needs it.', 'नीचे कूदने से प्रकाश निकलता है। ऊपर कूदने के लिए वह चाहिए।'] },
+    ],
+  },
+  'organic-molecules': {
+    open: ['Cooking gas, petrol and candle wax are all made of carbon and hydrogen. Why are they so different?', 'रसोई गैस, पेट्रोल और मोमबत्ती का मोम, सब कार्बन और हाइड्रोजन से बने हैं। वे इतने अलग क्यों हैं?'],
+    mistakes: [
+      { wrong: ['Carbon can have 3 or 5 bonds.', 'कार्बन के 3 या 5 आबंध हो सकते हैं।'], right: ['In these molecules it always has 4. A double bond counts as 2.', 'इन अणुओं में हमेशा 4 होते हैं। द्विआबंध 2 गिना जाता है।'] },
+      { wrong: ['Every substance with OH is a base.', 'OH वाला हर पदार्थ क्षार है।'], right: ['In alcohols the OH group is bound firmly. Alcohols are not bases like sodium hydroxide.', 'ऐल्कोहॉल में OH समूह मज़बूती से जुड़ा होता है। वे सोडियम हाइड्रॉक्साइड जैसे क्षार नहीं हैं।'] },
+    ],
+  },
+  'dna-protein': {
+    open: ['Change one letter in “The cat sat on the mat”. When does the sentence still make sense?', '“बिल्ली चटाई पर बैठी” में एक अक्षर बदलें। वाक्य कब तक समझ में आता है?'],
+    mistakes: [
+      { wrong: ['Every mutation is harmful.', 'हर उत्परिवर्तन हानिकारक है।'], right: ['Many change nothing at all, and a few are even useful.', 'बहुत से कुछ नहीं बदलते, और कुछ उपयोगी भी होते हैं।'] },
+      { wrong: ['The DNA itself becomes the protein.', 'DNA स्वयं प्रोटीन बन जाता है।'], right: ['It is only the recipe. A copy of it is read at the ribosome.', 'वह केवल विधि है। उसकी प्रतिलिपि राइबोसोम पर पढ़ी जाती है।'] },
+    ],
+  },
+  'enzymes': {
+    open: ['Chew a piece of bread for one minute. Why does it begin to taste sweet?', 'रोटी का एक टुकड़ा एक मिनट तक चबाएँ। वह मीठा क्यों लगने लगता है?'],
+    mistakes: [
+      { wrong: ['Heat kills enzymes.', 'ताप एंज़ाइमों को मार देता है।'], right: ['Enzymes are not alive. Heat destroys their shape.', 'एंज़ाइम जीवित नहीं होते। ताप उनका आकार बिगाड़ता है।'] },
+      { wrong: ['The warmer, the faster.', 'जितना गर्म, उतना तेज़।'], right: ['That holds only up to the best temperature. Beyond it the speed falls quickly.', 'यह केवल सर्वोत्तम तापमान तक सही है। उसके आगे चाल तेज़ी से गिरती है।'] },
+    ],
+  },
+  'epidemic': {
+    open: ['One pupil has the flu on Monday. How many could be ill by Friday, and what could stop it?', 'सोमवार को एक विद्यार्थी को फ़्लू है। शुक्रवार तक कितने बीमार हो सकते हैं, और इसे क्या रोक सकता है?'],
+    mistakes: [
+      { wrong: ['A vaccine only helps the person who gets it.', 'टीका केवल लगवाने वाले की मदद करता है।'], right: ['It also protects others, because the disease finds fewer people to pass through.', 'वह दूसरों को भी बचाता है, क्योंकि रोग को आगे बढ़ने के लिए कम लोग मिलते हैं।'] },
+      { wrong: ['The wave ends because the germs get tired.', 'लहर इसलिए रुकती है क्योंकि रोगाणु थक जाते हैं।'], right: ['It ends because there are too few people left who can catch it.', 'वह इसलिए रुकती है क्योंकि ऐसे लोग कम बचते हैं जिन्हें रोग हो सके।'] },
+    ],
+  },
+  'kidneys': {
+    open: ['Why must you go to the toilet so often in winter, and so rarely on a hot day?', 'सर्दी में बार-बार और गर्म दिन में कम शौचालय क्यों जाना पड़ता है?'],
+    mistakes: [
+      { wrong: ['The kidneys make water.', 'वृक्क पानी बनाते हैं।'], right: ['They can only save it. If you sweat, you must drink.', 'वे उसे केवल बचा सकते हैं। पसीना आए तो पीना ज़रूरी है।'] },
+      { wrong: ['Everything that is filtered becomes urine.', 'जो भी छनता है वह मूत्र बन जाता है।'], right: ['More than 99% goes back into the blood.', '99% से अधिक रक्त में वापस जाता है।'] },
+    ],
+  },
+  'circle-theorems': {
+    open: ['From which seats in a round theatre do you see the stage under the same angle?', 'गोल रंगमंच की किन सीटों से मंच समान कोण में दिखता है?'],
+    mistakes: [
+      { wrong: ['The angle at P changes when P moves along the arc.', 'P चाप पर चले तो उसका कोण बदलता है।'], right: ['It stays the same. Only the length of its arms changes.', 'वह वही रहता है। केवल भुजाओं की लंबाई बदलती है।'] },
+      { wrong: ['Similar triangles with half the sides have half the area.', 'आधी भुजाओं वाले समरूप त्रिभुज का क्षेत्रफल आधा होता है।'], right: ['The area is a quarter, because both directions are halved.', 'वह एक चौथाई होता है, क्योंकि दोनों दिशाएँ आधी होती हैं।'] },
+    ],
+  },
+  'correlation': {
+    open: ['Do tall people have larger feet? Measure your class and draw the points.', 'क्या लंबे लोगों के पैर बड़े होते हैं? अपनी कक्षा को मापें और बिंदु बनाएँ।'],
+    mistakes: [
+      { wrong: ['Correlation shows the cause.', 'सहसंबंध कारण दिखाता है।'], right: ['It shows only that two things go together. A third one may cause both.', 'वह केवल दिखाता है कि दो बातें साथ चलती हैं। दोनों का कारण कोई तीसरी बात हो सकती है।'] },
+      { wrong: ['The best line must pass through most of the points.', 'सर्वोत्तम रेखा को अधिकतर बिंदुओं से गुज़रना चाहिए।'], right: ['It may miss all of them. It only keeps the distances small.', 'वह सब से चूक सकती है। वह केवल दूरियाँ छोटी रखती है।'] },
+    ],
+  },
+  'optimum-slopes': {
+    open: ['Fold a box from a sheet of paper by cutting out the corners. Whose box holds the most?', 'काग़ज़ के कोने काटकर डिब्बा बनाएँ। किसके डिब्बे में सबसे अधिक आता है?'],
+    mistakes: [
+      { wrong: ['The larger the cut, the larger the box.', 'जितनी बड़ी काट, उतना बड़ा डिब्बा।'], right: ['A deep box has a tiny base. The best cut is a sixth of the side.', 'गहरे डिब्बे का आधार बहुत छोटा होता है। सबसे अच्छी काट भुजा का छठा भाग है।'] },
+      { wrong: ['Where the derivative is zero there is always a maximum.', 'जहाँ अवकलज शून्य है वहाँ हमेशा उच्चतम होता है।'], right: ['It can be a minimum too. Check the slope on both sides.', 'वहाँ निम्नतम भी हो सकता है। दोनों ओर ढाल जाँचें।'] },
+    ],
+  },
+  'counting-trees': {
+    open: ['Two of you will tidy up the classroom. How many different pairs are possible?', 'आप में से दो कक्षा साफ़ करेंगे। कितनी अलग जोड़ियाँ संभव हैं?'],
+    mistakes: [
+      { wrong: ['Two different colours means one way in the tree.', 'दो अलग रंगों का अर्थ वृक्ष में एक रास्ता है।'], right: ['There are 2: red then blue, and blue then red.', 'रास्ते 2 हैं: लाल फिर नीली, और नीली फिर लाल।'] },
+      { wrong: ['After 5 heads in a row, tails is more likely.', 'लगातार 5 चित के बाद पट अधिक संभव है।'], right: ['The coin has no memory. The chance is 50% again.', 'सिक्के को कुछ याद नहीं रहता। प्रायिकता फिर 50% है।'] },
+    ],
+  },
 }

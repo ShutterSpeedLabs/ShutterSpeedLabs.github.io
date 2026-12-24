@@ -9,10 +9,14 @@ const ids = process.argv.length > 2 ? process.argv.slice(2) : readdirSync('src/s
 
 // Settings that show a simulation at its best, written like a shared link.
 const SETTINGS = {
+  'angles-symmetry': 'angle=135',
   'cell-division': 'kind=meiosis&stage=3&pairs=3',
   'circuit-builder': 'mode=parallel',
   'coordinate-plane': 'm=1.5&b=-2',
   'data-distributions': 'v1=4&v2=7&v3=7&v4=9&v5=16',
+  'dna-protein': 'base=T',
+  'epidemic': 'day=30&vaccinated=20',
+  'eye-prism': 'mode=prism',
   'flip-flops': 'pulses=10',
   'fourier-series': 'n=9',
   'function-transformer': 'base=sin&a=2.5&h=1&k=1',
@@ -25,6 +29,7 @@ const SETTINGS = {
   'mohrs-circle': 'angle=20',
   'natural-selection': 'generation=12',
   'ph-scale': 'ph=3',
+  'organic-molecules': 'family=alcohol&carbons=4',
   'photoelectric-effect': 'frequency=13',
   'quadratic-explorer': 'a=0.5&b=-1&c=-4',
   'reactivity-series': 'mode=cell',

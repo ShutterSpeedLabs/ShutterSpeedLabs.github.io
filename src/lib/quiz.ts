@@ -2636,4 +2636,437 @@ export const quiz: Record<string, QuizItem[]> = {
       show: 'kind=interest,rate=10,n=2',
     },
   ],
+  'angles-symmetry': [
+    {
+      q: 0,
+      en: ['90°', '180°', '45°', '360°'],
+      show: 'mode=angle,angle=90',
+    },
+    {
+      q: 1,
+      en: ['4', '2', '3', '8'],
+    },
+    {
+      q: 2,
+      en: ['Obtuse', 'Acute', 'A right angle', 'Reflex'],
+      hi: ['अधिक कोण', 'न्यून कोण', 'समकोण', 'प्रतिवर्ती कोण'],
+      show: 'mode=angle,angle=135',
+    },
+    {
+      q: 3,
+      en: ['4', '2', '1', '8'],
+      show: 'mode=mirror,shape=square,line=45',
+    },
+    {
+      q: 7,
+      en: ['115°', '25°', '125°', '295°'],
+    },
+  ],
+  'number-zoom': [
+    {
+      q: 0,
+      en: ['−5 °C', '−2 °C', 'Both are equal', '0 °C'],
+      hi: ['−5 °C', '−2 °C', 'दोनों बराबर', '0 °C'],
+    },
+    {
+      q: 1,
+      en: ['−3', '3', '−11', '11'],
+      show: 'mode=add,a=4,b=-7',
+    },
+    {
+      q: 4,
+      en: ['3.4', '3.35', 'They are equal', 'You cannot tell'],
+      hi: ['3.4', '3.35', 'दोनों बराबर हैं', 'पता नहीं चल सकता'],
+    },
+    {
+      q: 5,
+      en: ['7', '−3', '−7', '3'],
+      show: 'mode=subtract,a=2,b=-5',
+    },
+    {
+      q: 9,
+      en: ['3.407', '3.47', '3.047', '3.4007'],
+      show: 'mode=zoom,x=3.407',
+    },
+  ],
+  'data-charts': [
+    {
+      q: 0,
+      en: ['How many there are', 'How heavy it is', 'How old it is', 'Its colour'],
+      hi: ['कितनी संख्या है', 'कितना भारी है', 'कितना पुराना है', 'उसका रंग'],
+    },
+    {
+      q: 2,
+      en: ['24', '8', '20', '5'],
+      show: 'chart=bar,mango=8,apple=5,banana=6,grapes=3,guava=2',
+    },
+    {
+      q: 4,
+      en: ['2 and a half', '5', '10', '3'],
+      hi: ['2 पूरे और एक आधा', '5', '10', '3'],
+    },
+    {
+      q: 6,
+      en: ['25%', '6%', '40%', '24%'],
+      show: 'chart=pie,mango=8,apple=5,banana=6,grapes=3,guava=2',
+    },
+    {
+      q: 8,
+      en: ['A line graph', 'A pie chart', 'A picture chart', 'A table of names'],
+      hi: ['रेखा आलेख', 'वृत्त आलेख', 'चित्रालेख', 'नामों की सूची'],
+    },
+  ],
+  'digestion-breathing': [
+    {
+      q: 0,
+      en: ['In the mouth', 'In the stomach', 'In the small intestine', 'In the large intestine'],
+      hi: ['मुँह में', 'आमाशय में', 'छोटी आँत में', 'बड़ी आँत में'],
+      show: 'mode=food,place=1',
+    },
+    {
+      q: 2,
+      en: ['In the small intestine', 'In the stomach', 'In the food pipe', 'In the mouth'],
+      hi: ['छोटी आँत में', 'आमाशय में', 'ग्रासनली में', 'मुँह में'],
+      show: 'mode=food,place=4',
+    },
+    {
+      q: 4,
+      en: ['It moves down', 'It moves up', 'It stays still', 'It fills with air'],
+      hi: ['वह नीचे जाता है', 'वह ऊपर जाता है', 'वह स्थिर रहता है', 'वह वायु से भरता है'],
+    },
+    {
+      q: 6,
+      en: ['7.5 L', '30 L', '15.5 L', '0.75 L'],
+      show: 'mode=air,rate=15,depth=0.5',
+    },
+    {
+      q: 9,
+      en: ['0.5 L', '2.1 L', '1.6 L', '5 L'],
+    },
+  ],
+  'eye-prism': [
+    {
+      q: 0,
+      en: ['On the retina', 'On the eyelid', 'On the lens', 'On the iris'],
+      hi: ['दृष्टिपटल पर', 'पलक पर', 'लेंस पर', 'परितारिका पर'],
+    },
+    {
+      q: 1,
+      en: ['Things far away', 'Things nearby', 'Colours', 'Nothing at all'],
+      hi: ['दूर की वस्तुएँ', 'पास की वस्तुएँ', 'रंग', 'कुछ भी नहीं'],
+      show: 'mode=eye,eye=short,strength=2,glasses=0,distance=6',
+    },
+    {
+      q: 4,
+      en: ['Violet is bent more than red', 'Red is bent more than violet', 'Glass is coloured', 'Light gets warmer'],
+      hi: ['बैंगनी, लाल से अधिक मुड़ता है', 'लाल, बैंगनी से अधिक मुड़ता है', 'काँच रंगीन है', 'प्रकाश गर्म होता है'],
+      show: 'mode=prism,material=crown,apex=60,incidence=50',
+    },
+    {
+      q: 5,
+      en: ['−0.5 m', '−2 m', '0.2 m', '−20 m'],
+    },
+    {
+      q: 6,
+      en: ['−2 D', '−0.5 D', '2 D', '−5 D'],
+      show: 'mode=eye,eye=short,strength=2,glasses=-2,distance=6',
+    },
+  ],
+  'levers-pressure': [
+    {
+      q: 1,
+      en: ['1.5 m', '2 m', '2.7 m', '0.7 m'],
+    },
+    {
+      q: 2,
+      en: ['3 m', '2 m', '1.3 m', '6 m'],
+      show: 'mode=lever,left=6,leftAt=2,right=4,rightAt=3',
+    },
+    {
+      q: 4,
+      en: ['98 kPa', '9.8 kPa', '980 kPa', '10 kPa'],
+      show: 'mode=depth,liquid=water,depth=10',
+    },
+    {
+      q: 5,
+      en: ['The pressure is larger', 'The force is larger', 'It is heavier', 'It is colder'],
+      hi: ['दाब अधिक होता है', 'बल अधिक होता है', 'वह भारी है', 'वह ठंडा है'],
+    },
+    {
+      q: 6,
+      en: ['2000 N', '500 N', '100 N', '20 N'],
+      show: 'mode=press,push=100,large=100',
+    },
+  ],
+  'atom-light': [
+    {
+      q: 0,
+      en: ['The atom sends out light', 'The atom takes in light', 'The atom breaks apart', 'Nothing'],
+      hi: ['परमाणु प्रकाश निकालता है', 'परमाणु प्रकाश लेता है', 'परमाणु टूट जाता है', 'कुछ नहीं'],
+      show: 'from=3,to=2',
+    },
+    {
+      q: 3,
+      en: ['−3.4 eV', '−6.8 eV', '−13.6 eV', '−1.5 eV'],
+      show: 'from=3,to=2',
+    },
+    {
+      q: 4,
+      en: ['1.89 eV', '4.91 eV', '3.40 eV', '12.1 eV'],
+      show: 'from=3,to=2',
+    },
+    {
+      q: 6,
+      en: ['From 4 to 2', 'From 3 to 2', 'From 2 to 1', 'From 2 to 4'],
+      hi: ['4 से 2', '3 से 2', '2 से 1', '2 से 4'],
+      show: 'from=4,to=2',
+    },
+    {
+      q: 7,
+      en: ['13.6 eV', '3.4 eV', '10.2 eV', '1 eV'],
+      show: 'from=2,to=1',
+    },
+  ],
+  'organic-molecules': [
+    {
+      q: 0,
+      en: ['4', '2', '3', '6'],
+    },
+    {
+      q: 2,
+      en: ['C₄H₁₀', 'C₄H₈', 'C₄H₄', 'C₁₀H₄'],
+      show: 'family=alkane,carbons=4',
+    },
+    {
+      q: 3,
+      en: ['A double bond', 'An OH group', 'More oxygen', 'A ring'],
+      hi: ['द्विआबंध', 'OH समूह', 'अधिक ऑक्सीजन', 'वलय'],
+      show: 'family=alkene,carbons=2',
+    },
+    {
+      q: 5,
+      en: ['OH and COOH', 'H and O', 'CH₃ and CH₂', 'NH₂ and OH'],
+      hi: ['OH और COOH', 'H और O', 'CH₃ और CH₂', 'NH₂ और OH'],
+    },
+    {
+      q: 8,
+      en: ['OH sits on carbon 2', 'There are 2 OH groups', 'It has 2 carbon atoms', 'It has 2 names'],
+      hi: ['OH कार्बन 2 पर है', 'उसमें 2 OH समूह हैं', 'उसमें 2 कार्बन हैं', 'उसके 2 नाम हैं'],
+      show: 'family=alcohol,carbons=3,position=2',
+    },
+  ],
+  'dna-protein': [
+    {
+      q: 0,
+      en: ['A with T, G with C', 'A with G, T with C', 'A with C, G with T', 'A with A, G with G'],
+      hi: ['A के साथ T, G के साथ C', 'A के साथ G, T के साथ C', 'A के साथ C, G के साथ T', 'A के साथ A, G के साथ G'],
+    },
+    {
+      q: 3,
+      en: ['3', '1', '4', '20'],
+    },
+    {
+      q: 4,
+      en: ['300', '100', '33', '400'],
+    },
+    {
+      q: 5,
+      en: ['64', '12', '20', '16'],
+    },
+    {
+      q: 8,
+      en: ['UAG is a stop sign', 'UAG is a start sign', 'T does not exist in DNA', 'The gene is copied twice'],
+      hi: ['UAG रुकने का संकेत है', 'UAG आरंभ का संकेत है', 'DNA में T नहीं होता', 'जीन की दो प्रतियाँ बनती हैं'],
+      show: 'base=T,place=19',
+    },
+  ],
+  'enzymes': [
+    {
+      q: 1,
+      en: ['The notch where the substance fits', 'The warmest place', 'The end of the protein', 'The place where it is made'],
+      hi: ['वह खाँचा जिसमें पदार्थ बैठता है', 'सबसे गर्म जगह', 'प्रोटीन का सिरा', 'जहाँ वह बनता है'],
+    },
+    {
+      q: 3,
+      en: ['37 to 40 °C', '0 to 5 °C', '60 to 70 °C', '100 °C'],
+      hi: ['37 से 40 °C', '0 से 5 °C', '60 से 70 °C', '100 °C'],
+      show: 'enzyme=amylase,temperature=39,ph=7,amount=2',
+    },
+    {
+      q: 4,
+      en: ['It loses its shape', 'It works twice as fast', 'It freezes', 'It is used up'],
+      hi: ['उसका आकार बिगड़ जाता है', 'वह दोगुना तेज़ होता है', 'वह जम जाता है', 'वह ख़र्च हो जाता है'],
+      show: 'enzyme=amylase,temperature=60,ph=7,amount=20',
+    },
+    {
+      q: 5,
+      en: ['In the stomach', 'In the mouth', 'In the lungs', 'In the blood'],
+      hi: ['आमाशय में', 'मुँह में', 'फेफड़ों में', 'रक्त में'],
+      show: 'enzyme=pepsin,axis=ph,temperature=39,ph=2,amount=20',
+    },
+    {
+      q: 8,
+      en: ['75%', '50%', '25%', '60%'],
+      show: 'enzyme=amylase,temperature=39,ph=7,amount=6',
+    },
+  ],
+  'epidemic': [
+    {
+      q: 1,
+      en: ['It prepares the immune system', 'It kills all germs in the air', 'It makes the blood warmer', 'It replaces sleep'],
+      hi: ['वह प्रतिरक्षा तंत्र को तैयार करता है', 'वह वायु के सभी रोगाणु मारता है', 'वह रक्त को गर्म करता है', 'वह नींद की जगह लेता है'],
+    },
+    {
+      q: 2,
+      en: ['27', '9', '6', '12'],
+    },
+    {
+      q: 5,
+      en: ['75%', '25%', '40%', '96%'],
+      show: 'spread=4,days=8,vaccinated=75',
+    },
+    {
+      q: 7,
+      en: ['1.8', '3', '1.2', '0.6'],
+      show: 'spread=3,days=8,vaccinated=40',
+    },
+    {
+      q: 9,
+      en: ['Flu is caused by a virus', 'Flu is not a disease', 'They are too strong', 'They work only in summer'],
+      hi: ['फ़्लू विषाणु से होता है', 'फ़्लू रोग नहीं है', 'वे बहुत तेज़ हैं', 'वे केवल गर्मी में काम करते हैं'],
+    },
+  ],
+  'kidneys': [
+    {
+      q: 1,
+      en: ['Urea', 'Sugar', 'Oxygen', 'Protein'],
+      hi: ['यूरिया', 'शर्करा', 'ऑक्सीजन', 'प्रोटीन'],
+    },
+    {
+      q: 3,
+      en: ['Back in the blood', 'In the stomach', 'In the lungs', 'It evaporates'],
+      hi: ['रक्त में वापस', 'आमाशय में', 'फेफड़ों में', 'वह वाष्पित होता है'],
+      show: 'drink=1.5,sweat=0.5,salt=5',
+    },
+    {
+      q: 4,
+      en: ['The kidneys save water', 'The kidneys stop working', 'Sweat gets into the urine', 'You ate too little'],
+      hi: ['वृक्क पानी बचाते हैं', 'वृक्क काम बंद कर देते हैं', 'पसीना मूत्र में जाता है', 'आपने कम खाया'],
+    },
+    {
+      q: 6,
+      en: ['Diabetes', 'A cold', 'A broken bone', 'Short sight'],
+      hi: ['मधुमेह', 'ज़ुकाम', 'टूटी हड्डी', 'निकट-दृष्टि दोष'],
+    },
+    {
+      q: 8,
+      en: ['−2.14 L', '2.14 L', '−0.64 L', '−4.14 L'],
+      show: 'drink=1,sweat=3,salt=5',
+    },
+  ],
+  'circle-theorems': [
+    {
+      q: 0,
+      en: ['90°', '180°', '60°', '45°'],
+      show: 'mode=centre,a=180,b=0,p=80',
+    },
+    {
+      q: 1,
+      en: ['60°', '120°', '240°', '90°'],
+      show: 'mode=centre,a=210,b=330,p=80',
+    },
+    {
+      q: 3,
+      en: ['95°', '85°', '185°', '5°'],
+      show: 'mode=cyclic,a=210,b=330,p=80,q=270',
+    },
+    {
+      q: 5,
+      en: ['24 cm', '16 cm', '36 cm', '28 cm'],
+      show: 'mode=tangent,far=26',
+    },
+    {
+      q: 9,
+      en: ['12 m', '27 m', '17 m', '9 m'],
+    },
+  ],
+  'correlation': [
+    {
+      q: 1,
+      en: ['Negative', 'Positive', 'None', 'Perfect'],
+      hi: ['ऋणात्मक', 'धनात्मक', 'कोई नहीं', 'पूर्ण'],
+      show: 'data=phone,outlier=no,spread=8',
+    },
+    {
+      q: 2,
+      en: ['From −1 to 1', 'From 0 to 100', 'From 0 to 1', 'Any number'],
+      hi: ['−1 से 1 तक', '0 से 100 तक', '0 से 1 तक', 'कोई भी संख्या'],
+    },
+    {
+      q: 3,
+      en: ['58', '34', '170', '146'],
+    },
+    {
+      q: 6,
+      en: ['No, hot weather causes both', 'Yes, always', 'Yes, but only for children', 'Nobody can know'],
+      hi: ['नहीं, गर्म मौसम दोनों का कारण है', 'हाँ, हमेशा', 'हाँ, पर केवल बच्चों में', 'कोई नहीं जान सकता'],
+    },
+    {
+      q: 9,
+      en: ['14', '2', '6', '36'],
+    },
+  ],
+  'optimum-slopes': [
+    {
+      q: 0,
+      en: ['Zero', 'One', 'As large as possible', 'Negative'],
+      hi: ['शून्य', 'एक', 'जितना हो सके उतना बड़ा', 'ऋणात्मक'],
+    },
+    {
+      q: 1,
+      en: ['40 − 4x', '40 − 2x', '40x − 4', '20 − x'],
+    },
+    {
+      q: 2,
+      en: ['10 m', '20 m', '13.3 m', '5 m'],
+      show: 'mode=fence,fence=40,side=10',
+    },
+    {
+      q: 5,
+      en: ['2000 cm³', '4500 cm³', '3125 cm³', '500 cm³'],
+      show: 'mode=box,sheet=30,cut=5',
+    },
+    {
+      q: 9,
+      en: ['2', '0', '0.6', '−2'],
+      show: 'mode=field,law=cooling,first=8',
+    },
+  ],
+  'counting-trees': [
+    {
+      q: 0,
+      en: ['3/5', '3/2', '1/3', '2/5'],
+      show: 'mode=tree,red=3,blue=2,back=no',
+    },
+    {
+      q: 1,
+      en: ['2/4', '3/5', '2/5', '3/4'],
+      show: 'mode=tree,red=3,blue=2,back=no',
+    },
+    {
+      q: 4,
+      en: ['15', '30', '12', '36'],
+      show: 'mode=choose,n=6,k=2',
+    },
+    {
+      q: 5,
+      en: ['30', '15', '12', '720'],
+      show: 'mode=choose,n=6,k=2',
+    },
+    {
+      q: 7,
+      en: ['1/8', '3/8', '1/6', '1/2'],
+      show: 'mode=binomial,n=3,k=3,p=50',
+    },
+  ],
 }

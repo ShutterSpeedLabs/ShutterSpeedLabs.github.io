@@ -1121,4 +1121,116 @@ export const en: Record<string, string> = {
     <p><strong>Try:</strong> After how many years are the savings doubled at 8%? Try other rates too.</p>
     <p><strong>Challenge mode:</strong> choose a, d and n so that the sum is the target.</p>
   `,
+  'title.angles-symmetry': 'Angles and Symmetry',
+  'sub.angles-symmetry': 'Turn a ray to make angles, and find the mirror lines of shapes.',
+  'notes.angles-symmetry': `
+    <p><strong>What to notice:</strong> an angle is a turn. How long the two arms are does not matter. A line of symmetry is a line where you can fold a shape so that both halves match.</p>
+    <p><strong>Try:</strong> Does a parallelogram have a line of symmetry? Turn the mirror all the way round.</p>
+    <p><strong>Challenge mode:</strong> work out the size of the angle that is described, and make it.</p>
+  `,
+  'title.number-zoom': 'Negative Numbers and Decimals',
+  'sub.number-zoom': 'Jump below zero, and zoom in between two numbers.',
+  'notes.number-zoom': `
+    <p><strong>What to notice:</strong> to add a positive number go right, to add a negative one go left. Subtracting does the opposite. Between two decimals there is always room for more: each line shows a tenth of the one above it.</p>
+    <p><strong>Try:</strong> Which is larger, 3.4 or 3.35? Find both on the lines.</p>
+    <p><strong>Challenge mode:</strong> start and land where the badge says, or find the decimal.</p>
+  `,
+  'title.data-charts': 'Data and Charts',
+  'sub.data-charts': 'Collect votes and show them as bars, pictures or a pie.',
+  'notes.data-charts': `
+    <p><strong>What to notice:</strong> all three charts show the same votes. In the picture chart one fruit stands for 2 votes, so a half fruit is 1 vote. The pie shows parts of the whole, not the numbers themselves.</p>
+    <p><strong>Try:</strong> Make all bars equal. What does the pie look like now?</p>
+    <p><strong>Challenge mode:</strong> reach the total, and let the right fruit win by the right number of votes.</p>
+  `,
+  'title.digestion-breathing': 'Digestion and Breathing',
+  'sub.digestion-breathing': 'Follow a meal through the body, and air into the lungs.',
+  'notes.digestion-breathing': `
+    <p><strong>What to notice:</strong> the times are typical for a healthy person and differ a lot. The small intestine is about 6 m long, so in the picture it is folded much less than in life. The lungs have no muscles of their own: the diaphragm and the ribs move them.</p>
+    <p><strong>Try:</strong> How much air does a runner need, with 40 breaths of 2.5 L each minute?</p>
+    <p><strong>Challenge mode:</strong> breathe the target amount of air each minute.</p>
+  `,
+  'title.eye-prism': 'Human Eye and Prism',
+  'sub.eye-prism': 'Choose glasses for an eye, and split white light into colours.',
+  'notes.eye-prism': `
+    <p><strong>What to notice:</strong> the unit D (dioptre) is 1 divided by the focal length in metres. A healthy young eye can add about 4 D here to see near things. Most of the bending happens at the front of the eye, the cornea; the picture shows it all in the lens.</p>
+    <p><strong>Try:</strong> Let the older eye look at 0.4 m. Which glasses help it, and do they also help far away?</p>
+    <p><strong>Challenge mode:</strong> find the weakest glasses that make the picture sharp.</p>
+  `,
+  'title.levers-pressure': 'Levers and Pressure',
+  'sub.levers-pressure': 'Balance a seesaw, dive into a liquid, and lift a car with one hand.',
+  'notes.levers-pressure': `
+    <p><strong>What to notice:</strong> a small force far from the pivot turns as strongly as a large one close to it. The press gives a large force but moves its piston only a little, so no energy is won. The beam itself has no weight here.</p>
+    <p><strong>Try:</strong> How deep must you dive in water to double the pressure of the air?</p>
+    <p><strong>Challenge mode:</strong> balance the seesaw with the given weight.</p>
+  `,
+  'title.atom-light': 'Atoms and Light',
+  'sub.atom-light': 'Let an electron jump, and see the colour of light it sends out.',
+  'notes.atom-light': `
+    <p><strong>What to notice:</strong> this is Bohr’s model of the hydrogen atom. It gives the right energies, but real electrons do not run on circles. The circles are drawn closer together than they are: the radius grows with n².</p>
+    <p><strong>Try:</strong> Which jumps send out light that we can see?</p>
+    <p><strong>Challenge mode:</strong> let the atom send out light of the target wavelength.</p>
+  `,
+  'title.organic-molecules': 'Organic Molecules',
+  'sub.organic-molecules': 'Build chains of carbon atoms, and learn what they are called.',
+  'notes.organic-molecules': `
+    <p><strong>What to notice:</strong> the first part of a name counts the carbon atoms, the last part tells the family. Only straight chains are shown; from four carbon atoms on there are branched ones too. Real molecules are not flat.</p>
+    <p><strong>Try:</strong> Compare propane, propan-1-ol and propanoic acid. Which one boils last?</p>
+    <p><strong>Challenge mode:</strong> build the molecule with the given name.</p>
+  `,
+  'title.dna-protein': 'From DNA to Protein',
+  'sub.dna-protein': 'Copy a gene, read it three letters at a time, and change one letter.',
+  'notes.dna-protein': `
+    <p><strong>What to notice:</strong> these are the real first letters of a gene for haemoglobin, the red stuff in blood; the stop sign was added after 8 blocks. Changing letter 20 from A to T causes sickle-cell disease. Doctors call it place 6, because the first block is removed later.</p>
+    <p><strong>Try:</strong> Change the third letter of some blocks. How often does the protein stay the same?</p>
+    <p><strong>Challenge mode:</strong> change one letter so that the described effect happens.</p>
+  `,
+  'title.enzymes': 'Enzymes',
+  'sub.enzymes': 'Find the heat, the pH and the amount where an enzyme works best.',
+  'notes.enzymes': `
+    <p><strong>What to notice:</strong> an enzyme is not used up. Warmth makes it faster, until its shape breaks; then cooling it down does not repair it, although the curve here lets you go back. The curves are simplified, the best values are typical ones.</p>
+    <p><strong>Try:</strong> Why does pepsin stop working in the small intestine?</p>
+    <p><strong>Challenge mode:</strong> reach 85% of the top speed.</p>
+  `,
+  'title.epidemic': 'Spread of a Disease',
+  'sub.epidemic': 'Watch an infection run through a crowd, and stop it with vaccines.',
+  'notes.epidemic': `
+    <p><strong>What to notice:</strong> vaccinated people also protect those who cannot be vaccinated. This simple model mixes everybody evenly, and its vaccine always works. Real outbreaks depend on homes, schools and travel, and real vaccines do not protect everybody.</p>
+    <p><strong>Try:</strong> Compare flu and measles. How many people must be vaccinated in each case?</p>
+    <p><strong>Challenge mode:</strong> stop the outbreak with as few vaccinations as possible.</p>
+  `,
+  'title.kidneys': 'Kidneys and Water Balance',
+  'sub.kidneys': 'See how the kidneys clean the blood and save water.',
+  'notes.kidneys': `
+    <p><strong>What to notice:</strong> both kidneys filter about 180 L each day and take back almost all of it. They can save water but not make it: below a certain amount of urine the waste cannot leave the body. All numbers are typical for a healthy adult and are no medical advice.</p>
+    <p><strong>Try:</strong> Eat 20 g of salt. How does the urine change, and why do you get thirsty?</p>
+    <p><strong>Challenge mode:</strong> drink just as much as the body needs on a hot day.</p>
+  `,
+  'title.circle-theorems': 'Circle Theorems and Similar Triangles',
+  'sub.circle-theorems': 'Move points on a circle and find out what never changes.',
+  'notes.circle-theorems': `
+    <p><strong>What to notice:</strong> the angle at P stays the same while P moves along its arc. It jumps when P crosses A or B, because then it looks at the other arc. The circle has a radius of 10 cm.</p>
+    <p><strong>Try:</strong> Make AB a diameter. Which angle do you always get at P?</p>
+    <p><strong>Challenge mode:</strong> place A and B so that the angle at P is the target.</p>
+  `,
+  'title.correlation': 'Correlation and Best Fit',
+  'sub.correlation': 'Lay a line through scattered points and predict the next one.',
+  'notes.correlation': `
+    <p><strong>What to notice:</strong> the best line makes the sum of the squared distances as small as possible. The data are invented. A strong correlation does not prove that one thing causes the other: often a third thing causes both.</p>
+    <p><strong>Try:</strong> Add the student who does not fit. How much does the best line change?</p>
+    <p><strong>Challenge mode:</strong> lay your line without seeing the best one.</p>
+  `,
+  'title.optimum-slopes': 'Best Value and Slope Fields',
+  'sub.optimum-slopes': 'Find the largest box with a derivative, and follow a field of slopes.',
+  'notes.optimum-slopes': `
+    <p><strong>What to notice:</strong> where a value is largest its derivative is zero, so the orange tangent is level. In the slope field every short line shows the slope that a solution must have at that point.</p>
+    <p><strong>Try:</strong> Use sheets of 12, 24 and 60 cm. Which part of the side is always cut out for the largest box?</p>
+    <p><strong>Challenge mode:</strong> find the best value for a new sheet or a new fence.</p>
+  `,
+  'title.counting-trees': 'Counting and Probability Trees',
+  'sub.counting-trees': 'Draw balls from a bag, choose teams, and count the ways.',
+  'notes.counting-trees': `
+    <p><strong>What to notice:</strong> multiply along the branches of the tree and add the ends that you want. The four ends always add up to 1. If the first ball is not put back, the second chance changes.</p>
+    <p><strong>Try:</strong> Put the first ball back. Which numbers in the tree change?</p>
+    <p><strong>Challenge mode:</strong> fill the bag so that two different colours have the target chance.</p>
+  `,
 }
