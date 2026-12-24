@@ -121,8 +121,9 @@ on Apache/LiteSpeed.
 
 ## Deployment via Git (recommended)
 
-`.github/workflows/deploy.yml` builds the site on every push to `main` and publishes
-`dist/` to a `deploy` branch. Hostinger then pulls that branch.
+`.github/workflows/publish.yml` builds and tests the site on every push. On `main`, when all tests
+pass, it publishes that build to GitHub Pages and to a `deploy` branch. Hostinger then pulls that
+branch. If a test fails, the published site stays as it was.
 
 1. Push the repository to GitHub.
 2. In hPanel → **Advanced → Git**, connect the repository, select the `deploy` branch,

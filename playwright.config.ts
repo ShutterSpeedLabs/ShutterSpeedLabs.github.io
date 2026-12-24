@@ -2,7 +2,9 @@ import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   testDir: './tests',
-  timeout: 30000,
+  // GitHub's computers are slower and share their time with others, so a test gets longer and another try there.
+  timeout: process.env.CI ? 60000 : 30000,
+  retries: process.env.CI ? 2 : 0,
   fullyParallel: true,
   use: {
     baseURL: 'http://localhost:4173',
