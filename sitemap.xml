@@ -54,8 +54,10 @@
   <url><loc>https://shutterspeedlabs.github.io/topic/heat-fluids/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/topic/digital-systems/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/ac-circuits/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/angles-symmetry/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/area-perimeter/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/area-under-curve/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/atom-light/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/atomic-explorer/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/balance-equations/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/balancing-equations/</loc></url>
@@ -65,19 +67,28 @@
   <url><loc>https://shutterspeedlabs.github.io/sims/cell-explorer/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/chemical-equilibrium/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/circle-pi/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/circle-theorems/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/circuit-builder/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/clock-time/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/collisions-lab/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/coordinate-plane/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/correlation/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/counting-trees/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/data-charts/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/data-distributions/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/day-night/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/derivative-visualizer/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/digestion-breathing/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/dna-genetics/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/dna-protein/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/ecosystem/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/electric-field/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/electrolysis-water/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/electromagnetic-induction/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/energy-skate-park/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/enzymes/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/epidemic/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/eye-prism/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/filters/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/flip-flops/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/food-chain/</loc></url>
@@ -93,6 +104,8 @@
   <url><loc>https://shutterspeedlabs.github.io/sims/heart/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/heat-engine/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/heating-curve/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/kidneys/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/levers-pressure/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/light-shadow/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/logic-gates/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/magnetic-current/</loc></url>
@@ -106,8 +119,11 @@
   <url><loc>https://shutterspeedlabs.github.io/sims/neural-network/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/normal-distribution/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/number-line/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/number-zoom/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/op-amp/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/optics-bench/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/optimum-slopes/</loc></url>
+  <url><loc>https://shutterspeedlabs.github.io/sims/organic-molecules/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/osmosis/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/pendulum-springs/</loc></url>
   <url><loc>https://shutterspeedlabs.github.io/sims/periodic-trends/</loc></url>
