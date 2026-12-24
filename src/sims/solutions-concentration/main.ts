@@ -149,7 +149,7 @@ function makeTarget(): number {
 function update(): void {
   const solute = SOLUTES[state.solute]
   shell.setEquation(
-    `\\begin{gathered} n = \\dfrac{m}{M} = \\dfrac{${state.mass}}{${solute.molarMass}} = ${moles().toFixed(2)}\\ \\text{mol} \\\\ M = \\dfrac{n}{V} = ${molarity().toFixed(2)}\\ \\text{mol/L} \\end{gathered}`,
+    `\\begin{gathered} n = \\dfrac{m}{M} = \\dfrac{${state.mass}}{${solute.molarMass}} = ${moles().toFixed(2)}\\ \\text{mol} \\\\ \\text{${L('molarity', 'मोलरता')}} = \\dfrac{n}{V} = ${molarity().toFixed(2)}\\ \\text{mol/L} \\end{gathered}`,
   )
   if (challenge && target !== null) shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(molarity() - target) * 20)))
   else shell.showScore(false)

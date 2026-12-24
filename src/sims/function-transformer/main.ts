@@ -76,7 +76,13 @@ function score(targetParams: Params, current: Params): number {
   for (let x = -9; x <= 9; x += 0.1) {
     const yt = g(targetParams, x)
     const yc = g(current, x)
-    if (!Number.isFinite(yt) || !Number.isFinite(yc)) continue
+    if (!Number.isFinite(yt) && !Number.isFinite(yc)) continue
+    if (!Number.isFinite(yt) || !Number.isFinite(yc)) {
+      // Only one curve exists here (for example √x flipped the wrong way): count it as a miss.
+      sum += 10
+      n++
+      continue
+    }
     sum += Math.min(Math.abs(yt - yc), 30)
     n++
   }
@@ -137,6 +143,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.lineCap = 'round'
     ctx.beginPath()
     let pen = false
+    let previous = 0
     for (let px = 0; px <= w; px += 1) {
       const x = fromX(px)
       const y = fn(x)
@@ -149,12 +156,15 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
         pen = false
         continue
       }
-      if (!pen) {
+      // Jumping from above the graph to below it means an asymptote, not a steep line.
+      const jumped = (previous < 0 && py > h) || (previous > h && py < 0)
+      if (!pen || jumped) {
         ctx.moveTo(px, py)
         pen = true
       } else {
         ctx.lineTo(px, py)
       }
+      previous = py
     }
     ctx.stroke()
     ctx.restore()

@@ -24,7 +24,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const x1 = w - 30
   const barY = h * 0.42
   const barH = 34
-  const at = (ph: number) => x0 + (ph / 14) * (x1 - x0)
+  // Fifteen colour blocks, 0 to 14: a whole-number pH points at the middle of its block.
+  const at = (ph: number) => x0 + ((ph + 0.5) / 15) * (x1 - x0)
 
   for (let i = 0; i < 15; i++) {
     ctx.fillStyle = COLORS[i]
@@ -38,8 +39,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillStyle = 'rgba(160, 190, 230, 0.65)'
   ctx.textAlign = 'center'
   for (let ph = 0; ph <= 14; ph += 2) {
-    const lx = Math.min(at(ph + 0.5), x1 - 8)
-    ctx.fillText(String(ph), lx, barY + barH + 18)
+    ctx.fillText(String(ph), at(ph), barY + barH + 18)
   }
   ctx.textAlign = 'left'
 

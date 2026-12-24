@@ -178,7 +178,8 @@ const shell = new SimShell({
 })
 
 function makeTarget(): number {
-  return Math.round((-0.2 + Math.random() * 1.2) * 100) / 100
+  // Full light and CO₂ give a net rate of about 0.6, so stay below that.
+  return Math.round((-0.2 + Math.random() * 0.75) * 100) / 100
 }
 
 function update(): void {

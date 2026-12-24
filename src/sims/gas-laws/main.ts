@@ -18,8 +18,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const botY = h - 56
   const halfW = Math.min(150, w * 0.2)
   const v = volume()
-  const frac = Math.max(0.12, Math.min(1, v / 140))
-  const gasH = (botY - topY) * frac
+  // The gas column is drawn to scale, so halving V really halves its height.
+  const gasH = Math.max(10, ((botY - topY) * v) / 140)
   const pistonY = botY - gasH
 
   ctx.strokeStyle = 'rgba(160, 190, 230, 0.5)'
@@ -30,17 +30,16 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillRect(cx - halfW, pistonY, halfW * 2, gasH)
 
   ctx.fillStyle = 'rgba(247, 178, 103, 0.9)'
-  ctx.fillRect(cx - halfW - 6, pistonY, halfW * 2 + 12, 12)
-  ctx.fillRect(cx - 5, topY - 34, 10, 34)
+  ctx.fillRect(cx - halfW - 6, pistonY - 12, halfW * 2 + 12, 12)
+  ctx.fillRect(cx - 5, topY - 34, 10, pistonY - 12 - (topY - 34))
 
-  const speedBase = Math.sqrt(state.temp / 300)
   for (let i = 0; i < 30; i++) {
     const phase = i * 2.399963
-    const px = cx + Math.sin(time * (1.2 + (i % 5) * 0.4) * speedBase + phase) * (halfW - 16)
+    const px = cx + Math.sin(time * (1.2 + (i % 5) * 0.4) + phase) * (halfW - 16)
     const spread = (i % 9) / 8
-    const py = pistonY + 16 + spread * Math.max(10, gasH - 30) + Math.sin(time * 2 * speedBase + phase * 2) * 4
+    const py = pistonY + 5 + spread * (gasH - 10) + Math.sin(time * 2 + phase * 2) * 4
     ctx.beginPath()
-    ctx.arc(px, Math.min(botY - 10, Math.max(pistonY + 14, py)), 4, 0, Math.PI * 2)
+    ctx.arc(px, Math.min(botY - 5, Math.max(pistonY + 5, py)), 4, 0, Math.PI * 2)
     ctx.fillStyle = 'rgba(232, 238, 247, 0.85)'
     ctx.fill()
   }
@@ -84,7 +83,7 @@ function loop(now: number): void {
   if (!lastTime) lastTime = now
   const dt = Math.min(0.04, (now - lastTime) / 1000)
   lastTime = now
-  time += dt
+  time += dt * Math.sqrt(state.temp / 300)
   shell.requestDraw()
   requestAnimationFrame(loop)
 }

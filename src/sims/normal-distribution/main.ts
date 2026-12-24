@@ -53,8 +53,10 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
       ctx.fillRect(px, y, 1, baseY - y)
     }
   }
-  shade(state.x, hi, 'rgba(242, 95, 92, 0.35)')
-  shade(lo, state.mean - (state.x - state.mean), 'rgba(242, 95, 92, 0.35)')
+  // The two-tailed p-value: everything at least as far from the mean as x, on both sides.
+  const distance = Math.abs(state.x - state.mean)
+  shade(state.mean + distance, hi, 'rgba(242, 95, 92, 0.35)')
+  shade(lo, state.mean - distance, 'rgba(242, 95, 92, 0.35)')
 
   ctx.beginPath()
   for (let px = x0; px <= x1; px += 1) {
@@ -160,7 +162,7 @@ function makeTarget(): number {
 
 function update(): void {
   shell.setEquation(
-    `\\begin{gathered} z = \\dfrac{x - \\mu}{\\sigma} = ${zScore().toFixed(2)} \\\\ p_{two} = ${pTwo().toFixed(3)} \\qquad p_{one} = ${pOne().toFixed(3)} \\end{gathered}`,
+    `\\begin{gathered} z = \\dfrac{x - \\mu}{\\sigma} = ${zScore().toFixed(2)} \\\\ p_{two} = ${pTwo().toFixed(3)} \\qquad P(X \\ge x) = ${pOne().toFixed(3)} \\end{gathered}`,
   )
   if (challenge && target !== null) {
     shell.showScore(true, Math.max(0, Math.round(100 - (Math.abs(pTwo() - target) / target) * 100)))

@@ -330,6 +330,8 @@ export const en: Record<string, string> = {
     <code>f_n = n v / 2L</code>.</p>
     <p>Try: double the string length. The pitch halves. Increase the wave speed and the
     pitch rises.</p>
+    <p><strong>Play tone</strong> sounds at ten times the frequency shown, because the
+    string itself is too low to hear well.</p>
     <p><strong>Challenge mode:</strong> match the target frequency.</p>
   `,
   'notes.unit-circle': `

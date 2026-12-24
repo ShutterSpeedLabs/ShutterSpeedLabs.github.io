@@ -167,7 +167,7 @@ const shell = new SimShell({
 function makeTarget(): { x: number } {
   const a = 1 + Math.floor(Math.random() * 5)
   const x = 1 + Math.floor(Math.random() * Math.min(6, Math.floor(20 / a)))
-  const b = Math.floor(Math.random() * (21 - a * x))
+  const b = Math.floor(Math.random() * (Math.min(10, 20 - a * x) + 1))
   const c = a * x + b
   state.a = a
   state.b = b

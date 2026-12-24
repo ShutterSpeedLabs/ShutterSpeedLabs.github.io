@@ -210,7 +210,8 @@ function animate(now: number): void {
     if (!mesh) continue
     const angle = (simTime / planet.period) * Math.PI * 2
     const radius = orbitRadius(planet.au)
-    mesh.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius)
+    // Seen from above the Sun's north pole, every planet orbits anticlockwise.
+    mesh.position.set(Math.cos(angle) * radius, 0, -Math.sin(angle) * radius)
     mesh.rotation.y += dt * 0.4
   }
 

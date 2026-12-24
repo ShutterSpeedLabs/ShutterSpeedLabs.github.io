@@ -44,24 +44,24 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     const to = from + sign
     const mid = toX((from + to) / 2)
     ctx.beginPath()
-    if (sign > 0) ctx.arc(mid, y, spacing / 2 - 1, Math.PI, 0, true)
-    else ctx.arc(mid, y, spacing / 2 - 1, 0, Math.PI, true)
+    ctx.arc(mid, y, spacing / 2 - 1, Math.PI, Math.PI * 2)
     ctx.strokeStyle = 'rgba(247, 178, 103, 0.85)'
     ctx.lineWidth = 2
     ctx.stroke()
 
     const tipX = toX(to)
-    const tipY = y - spacing / 2 + 1
+    const tipY = y - 7
+    const head = Math.min(5, spacing * 0.2)
     ctx.beginPath()
     ctx.moveTo(tipX, tipY)
-    ctx.lineTo(tipX - sign * 5, tipY - 6)
-    ctx.lineTo(tipX - sign * 5, tipY + 6)
+    ctx.lineTo(tipX - head, tipY - head * 1.5)
+    ctx.lineTo(tipX + head, tipY - head * 1.5)
     ctx.closePath()
     ctx.fillStyle = 'rgba(247, 178, 103, 0.9)'
     ctx.fill()
   }
 
-  const dot = (n: number, color: string, label: string) => {
+  const dot = (n: number, color: string, label: string, dy: number) => {
     const px = toX(n)
     ctx.beginPath()
     ctx.arc(px, y, 8, 0, Math.PI * 2)
@@ -70,11 +70,11 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.fillStyle = color
     ctx.font = '700 12px system-ui, sans-serif'
     ctx.textAlign = 'center'
-    ctx.fillText(label, px, y - 18)
+    ctx.fillText(label, px, y + dy)
     ctx.textAlign = 'left'
   }
-  dot(state.start, '#4cc9f0', L('start', 'शुरू'))
-  dot(result(), '#f7b267', L('land', 'पहुँचे'))
+  dot(state.start, '#4cc9f0', L('start', 'शुरू'), 40)
+  dot(result(), '#f7b267', L('land', 'पहुँचे'), 56)
 
   ctx.textAlign = 'center'
   ctx.font = '700 34px system-ui, sans-serif'

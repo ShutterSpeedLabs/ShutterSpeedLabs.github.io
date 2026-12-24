@@ -4,7 +4,9 @@ import { t, L } from '../../lib/i18n'
 
 const G = 9.8
 const state = { length: 2, mass: 1, k: 20 }
-let time = 0
+// Phases, not a shared clock, so changing a slider never makes the motion jump.
+let phaseP = 0
+let phaseS = 0
 let lastTime = 0
 let challenge = false
 let target: number | null = null
@@ -20,7 +22,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const px = w * 0.28
   const py = 64
   const lpx = 70 + ((state.length - 0.5) / 2.5) * (h * 0.34)
-  const theta = 0.4 * Math.cos(omegaP() * time)
+  const theta = 0.4 * Math.cos(phaseP)
   const bx = px + Math.sin(theta) * lpx
   const by = py + Math.cos(theta) * lpx
 
@@ -54,7 +56,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 
   const sx = w * 0.68
   const sy = 64
-  const massTop = sy + 110 + 26 * Math.cos(omegaS() * time)
+  const massTop = sy + 110 + 26 * Math.cos(phaseS)
   const massSize = 22 + state.mass * 5
 
   ctx.fillStyle = 'rgba(160, 190, 230, 0.5)'
@@ -104,7 +106,8 @@ function tick(now: number): void {
   if (!lastTime) lastTime = now
   const dt = Math.min(0.04, (now - lastTime) / 1000)
   lastTime = now
-  time += dt
+  phaseP += omegaP() * dt
+  phaseS += omegaS() * dt
   shell.requestDraw()
   requestAnimationFrame(tick)
 }

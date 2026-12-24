@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { driveToExtremes, latestFrame, openSim } from './helpers'
 
 const sims = [
   'function-transformer',
@@ -59,19 +60,29 @@ const sims = [
 ]
 
 for (const id of sims) {
-  test(`sim ${id} loads, renders and stays error-free`, async ({ page }) => {
+  test(`sim ${id} loads, renders and survives extreme settings`, async ({ page }) => {
     const errors: string[] = []
     page.on('console', (msg) => {
       if (msg.type() === 'error') errors.push(msg.text())
     })
     page.on('pageerror', (err) => errors.push(err.message))
 
-    await page.goto(`/sims/${id}/`)
+    await openSim(page, id)
     await expect(page.locator('canvas')).toBeVisible()
     await expect(page.locator('.equation')).not.toBeEmpty()
     await expect(page.locator('.notes')).toContainText('What to notice')
     await expect(page.locator('.controls input, .controls select').first()).toBeVisible()
     await expect(page.locator('.materials')).toHaveAttribute('href', `/teachers/#${id}`)
+
+    // Draw a frame with each dropdown option: a crash while drawing only shows up there.
+    for (const select of await page.locator('.controls select').all()) {
+      for (const option of await select.locator('option').all()) {
+        await select.selectOption((await option.getAttribute('value'))!)
+        await latestFrame(page)
+      }
+    }
+    expect(await page.evaluate(driveToExtremes)).toEqual([])
+    await latestFrame(page)
     expect(errors).toEqual([])
   })
 }

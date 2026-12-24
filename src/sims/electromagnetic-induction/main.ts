@@ -8,6 +8,7 @@ const AREA = 0.02
 let x = -3
 let dir = 1
 let lastTime = 0
+let lastEq = 0
 const history: number[] = []
 let challenge = false
 let target: number | null = null
@@ -138,6 +139,10 @@ function loop(now: number): void {
   history.push(emf())
   if (history.length > 160) history.shift()
   shell.requestDraw()
+  if (now - lastEq > 150) {
+    update()
+    lastEq = now
+  }
   requestAnimationFrame(loop)
 }
 

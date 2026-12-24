@@ -12,19 +12,12 @@ function stats() {
   const sorted = [...v].sort((a, b) => a - b)
   const median = sorted[Math.floor(sorted.length / 2)]
   const freq = new Map<number, number>()
-  let mode = sorted[0]
-  let modeCount = 0
-  for (const x of v) {
-    const c = (freq.get(x) ?? 0) + 1
-    freq.set(x, c)
-    if (c > modeCount) {
-      modeCount = c
-      mode = x
-    }
-  }
+  for (const x of sorted) freq.set(x, (freq.get(x) ?? 0) + 1)
+  const modeCount = Math.max(...freq.values())
+  const modes = [...freq].filter(([, count]) => count === modeCount).map(([x]) => x)
   const range = sorted[sorted.length - 1] - sorted[0]
   const sd = Math.sqrt(v.reduce((a, x) => a + (x - mean) ** 2, 0) / v.length)
-  return { mean, median, mode: modeCount > 1 ? String(mode) : 'none', range, sd }
+  return { mean, median, mode: modeCount > 1 ? modes.join(',\\ ') : `\\text{${L('none', 'नहीं')}}`, range, sd }
 }
 
 function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
@@ -67,7 +60,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   }
 
   const s = stats()
-  const marker = (value: number, color: string, label: string) => {
+  const marker = (value: number, color: string, label: string, dy: number) => {
     const x = toX(value)
     ctx.save()
     ctx.setLineDash([5, 5])
@@ -80,7 +73,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.restore()
     ctx.fillStyle = color
     ctx.font = '600 12px system-ui, sans-serif'
-    ctx.fillText(label, x + 5, h * 0.16 + 12)
+    ctx.fillText(label, x + 5, h * 0.16 + dy)
   }
 
   if (challenge && target !== null) {
@@ -97,8 +90,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.fillText(L('target', 'लक्ष्य'), toX(target) + 5, h * 0.1 + 10)
   }
 
-  marker(s.mean, '#4cc9f0', `mean ${s.mean.toFixed(1)}`)
-  marker(s.median, '#f7b267', `median ${s.median}`)
+  marker(s.mean, '#4cc9f0', `${L('mean', 'माध्य')} ${s.mean.toFixed(1)}`, 12)
+  marker(s.median, '#f7b267', `${L('median', 'माध्यिका')} ${s.median}`, 30)
 }
 
 const shell = new SimShell({

@@ -84,6 +84,33 @@ function resistorH(
   ctx.textAlign = 'left'
 }
 
+function resistorV(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y1: number,
+  y2: number,
+  label: string,
+  current: string,
+): void {
+  const my = (y1 + y2) / 2
+  const half = Math.min(32, (y2 - y1) * 0.32)
+  ctx.fillStyle = '#0a1220'
+  ctx.fillRect(x - 11, my - half - 2, 22, half * 2 + 4)
+  ctx.strokeStyle = 'rgba(232, 238, 247, 0.85)'
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.moveTo(x, my - half)
+  for (let i = 1; i <= 8; i++) {
+    ctx.lineTo(i === 8 ? x : x + (i % 2 === 0 ? -9 : 9), my - half + (i / 8) * half * 2)
+  }
+  ctx.stroke()
+  ctx.fillStyle = 'rgba(232, 238, 247, 0.85)'
+  ctx.font = '600 12px system-ui, sans-serif'
+  ctx.fillText(label, x + 14, my - 4)
+  ctx.fillStyle = 'rgba(76, 201, 240, 0.95)'
+  ctx.fillText(current, x + 14, my + 14)
+}
+
 function flowLine(
   ctx: CanvasRenderingContext2D,
   points: [number, number][],
@@ -103,7 +130,8 @@ function flowLine(
 function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.clearRect(0, 0, w, h)
   const left = w * 0.2
-  const right = w * 0.8
+  const right = w * (state.mode === 'series' ? 0.8 : 0.76)
+  const branch = w * 0.48
   const top = h * 0.3
   const bottom = h * 0.7
 
@@ -121,24 +149,25 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     flowLine(ctx, [[left, top], [right, top], [right, bottom], [left, bottom], [left, top]], 'rgba(76, 201, 240, 0.8)')
   } else {
     ctx.beginPath()
-    ctx.moveTo(left, top)
-    ctx.lineTo(right, top)
-    ctx.moveTo(left, bottom)
-    ctx.lineTo(right, bottom)
-    ctx.moveTo(left, top)
-    ctx.lineTo(left, bottom)
-    ctx.moveTo(right, top)
-    ctx.lineTo(right, bottom)
+    // R₁ and R₂ sit on separate branches between the same two rails.
+    ctx.rect(left, top, right - left, bottom - top)
+    ctx.moveTo(branch, top)
+    ctx.lineTo(branch, bottom)
     ctx.stroke()
-    flowLine(ctx, [[left, top], [right, top]], 'rgba(76, 201, 240, 0.8)')
-    flowLine(ctx, [[right, bottom], [left, bottom]], 'rgba(76, 201, 240, 0.8)')
+    flowLine(ctx, [[left, bottom], [left, top], [right, top], [right, bottom], [left, bottom]], 'rgba(76, 201, 240, 0.8)')
+    flowLine(ctx, [[branch, top], [branch, bottom]], 'rgba(76, 201, 240, 0.8)')
   }
 
   drawBattery(ctx, left, (top + bottom) / 2)
-  resistorH(ctx, left, right, top, `R₁ = ${state.r1} Ω`, -18)
-  resistorH(ctx, left, right, bottom, `R₂ = ${state.r2} Ω`, 24)
-
   const v = values()
+  if (state.mode === 'series') {
+    resistorH(ctx, left, right, top, `R₁ = ${state.r1} Ω`, -18)
+    resistorH(ctx, left, right, bottom, `R₂ = ${state.r2} Ω`, 24)
+  } else {
+    resistorV(ctx, branch, top, bottom, `R₁ = ${state.r1} Ω`, `I₁ = ${v.i1.toFixed(2)} A`)
+    resistorV(ctx, right, top, bottom, `R₂ = ${state.r2} Ω`, `I₂ = ${v.i2.toFixed(2)} A`)
+  }
+
   ctx.fillStyle = 'rgba(232, 238, 247, 0.7)'
   ctx.font = '12px system-ui, sans-serif'
   ctx.fillText(`I = ${v.i.toFixed(2)} A`, left + 26, (top + bottom) / 2 + 34)

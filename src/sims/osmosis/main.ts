@@ -7,6 +7,7 @@ const INSIDE_SOLUTE = 50
 const state = { outside: 50, cell: 'plant' as 'plant' | 'animal' }
 let volume = 1
 let lastTime = 0
+let lastEq = 0
 let challenge = false
 let target: number | null = null
 
@@ -43,6 +44,13 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const plant = state.cell === 'plant'
   const vis = Math.min(1.12, Math.max(0.5, volume))
 
+  // The cell and its arrows are 440 × 230 units; shrink them together on small screens.
+  const fit = Math.min(1, bw / 440, bh / 230)
+  ctx.save()
+  ctx.translate(cx, cy)
+  ctx.scale(fit, fit)
+  ctx.translate(-cx, -cy)
+
   if (plant) {
     ctx.beginPath()
     ctx.roundRect(cx - 130, cy - 95, 260, 190, 16)
@@ -74,28 +82,42 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillStyle = 'rgba(124, 92, 255, 0.75)'
   ctx.fill()
 
-  const out = state.outside
-  const inn = inside()
-  const diff = out - inn
-  const dirOut = diff > 0
-  const strength = Math.min(1, Math.abs(diff) / 60)
-  const len = 30 + strength * 50
-  for (let i = 0; i < 4; i++) {
-    const y = cy - 40 + i * 26
-    if (dirOut) arrow(ctx, cx + 160, y, cx + 160 - len, y, 'rgba(76, 201, 240, 0.85)', 2)
-    else arrow(ctx, cx - 160, y, cx - 160 + len, y, 'rgba(76, 201, 240, 0.85)', 2)
+  const diff = state.outside - inside()
+  const flowing = Math.abs(diff) >= 4
+  if (flowing) {
+    // Water moves towards the more concentrated side.
+    const len = 30 + Math.min(1, Math.abs(diff) / 60) * 50
+    for (const side of [-1, 1]) {
+      const near = cx + side * 140
+      const far = near + side * len
+      for (const dy of [-34, 0, 34]) {
+        if (diff > 0) arrow(ctx, near, cy + dy, far, cy + dy, 'rgba(76, 201, 240, 0.85)', 2)
+        else arrow(ctx, far, cy + dy, near, cy + dy, 'rgba(76, 201, 240, 0.85)', 2)
+      }
+    }
   }
 
-  ctx.fillStyle = 'rgba(232, 238, 247, 0.9)'
-  ctx.font = '600 14px system-ui, sans-serif'
-  const label = Math.abs(diff) < 4 ? L('isotonic', 'समपरासरणी') : dirOut ? L('hypertonic: water leaves', 'अतिपरासरणी: जल बाहर जाता है') : L('hypotonic: water enters', 'अल्पपरासरणी: जल भीतर आता है')
-  ctx.fillText(label, bx + 16, by + bh + 26)
-
-  if (plant && volume > 1) {
+  if (plant && volume > 1.01) {
     ctx.fillStyle = 'rgba(74, 222, 128, 0.9)'
     ctx.font = '600 12px system-ui, sans-serif'
-    ctx.fillText(L('turgor pressure', 'स्फीति दाब'), cx - 48, cy + 112)
+    ctx.fillText(L('turgor pressure', 'स्फीति दाब'), cx - 48, cy + 114)
   }
+  ctx.restore()
+
+  const kind =
+    state.outside > INSIDE_SOLUTE
+      ? L('hypertonic', 'अतिपरासरणी')
+      : state.outside < INSIDE_SOLUTE
+        ? L('hypotonic', 'अल्पपरासरणी')
+        : L('isotonic', 'समपरासरणी')
+  const flow = !flowing
+    ? L('no net water flow', 'जल का शुद्ध प्रवाह नहीं')
+    : diff > 0
+      ? L('water leaves', 'जल बाहर जाता है')
+      : L('water enters', 'जल भीतर आता है')
+  ctx.fillStyle = 'rgba(232, 238, 247, 0.9)'
+  ctx.font = '600 14px system-ui, sans-serif'
+  ctx.fillText(`${kind}: ${flow}`, bx + 16, by + bh + 26)
 
   if (challenge && target !== null) {
     ctx.fillStyle = 'rgba(247, 178, 103, 0.14)'
@@ -115,8 +137,13 @@ function loop(now: number): void {
   if (!lastTime) lastTime = now
   const dt = Math.min(0.05, (now - lastTime) / 1000)
   lastTime = now
+  const settling = Math.abs(eqVolume() - volume) > 0.0005
   volume += (eqVolume() - volume) * Math.min(1, dt * 1.5)
   shell.requestDraw()
+  if (settling && now - lastEq > 150) {
+    update()
+    lastEq = now
+  }
   requestAnimationFrame(loop)
 }
 

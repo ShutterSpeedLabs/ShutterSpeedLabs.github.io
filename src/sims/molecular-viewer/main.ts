@@ -13,7 +13,8 @@ interface Molecule {
   latex: string
   molarMass: number
   atoms: { el: El; pos: [number, number, number] }[]
-  bonds: [number, number][]
+  /** Atom, atom and, for double bonds, an order of 2. */
+  bonds: [number, number, number?][]
 }
 
 const MOLECULES: Molecule[] = [
@@ -54,7 +55,7 @@ const MOLECULES: Molecule[] = [
       { el: 'O', pos: [1.16, 0, 0] },
       { el: 'O', pos: [-1.16, 0, 0] },
     ],
-    bonds: [[0, 1], [0, 2]],
+    bonds: [[0, 1, 2], [0, 2, 2]],
   },
   {
     id: 'ethene', name: 'Ethene', hi: 'ईथीन', latex: 'C_2H_4', molarMass: 28,
@@ -66,7 +67,7 @@ const MOLECULES: Molecule[] = [
       { el: 'H', pos: [-1.24, 0.93, 0] },
       { el: 'H', pos: [-1.24, -0.93, 0] },
     ],
-    bonds: [[0, 1], [0, 2], [0, 3], [1, 4], [1, 5]],
+    bonds: [[0, 1, 2], [0, 2], [0, 3], [1, 4], [1, 5]],
   },
   {
     id: 'benzene', name: 'Benzene', hi: 'बेंजीन', latex: 'C_6H_6', molarMass: 78,
@@ -81,7 +82,7 @@ const MOLECULES: Molecule[] = [
       })),
     ],
     bonds: [
-      [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0],
+      [0, 1, 2], [1, 2], [2, 3, 2], [3, 4], [4, 5, 2], [5, 0],
       [0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11],
     ],
   },
@@ -202,15 +203,20 @@ function buildMolecule(): void {
   const positions = m.atoms.map((a) => new THREE.Vector3(...a.pos).multiplyScalar(scale))
 
   const bondMaterial = new THREE.MeshStandardMaterial({ color: 0x93a4bc, roughness: 0.6 })
-  for (const [i, j] of m.bonds) {
+  for (const [i, j, order = 1] of m.bonds) {
     const a = positions[i]
     const b = positions[j]
     const dir = new THREE.Vector3().subVectors(b, a)
     const len = dir.length()
-    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, len, 12), bondMaterial)
-    cyl.position.copy(a).add(b).multiplyScalar(0.5)
-    cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize())
-    group.add(cyl)
+    const thickness = order === 1 ? 0.07 : 0.05
+    const side = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 0, 1)).normalize()
+    for (let k = 0; k < order; k++) {
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(thickness, thickness, len, 12), bondMaterial)
+      cyl.position.copy(a).add(b).multiplyScalar(0.5)
+      if (order > 1) cyl.position.addScaledVector(side, (k - (order - 1) / 2) * 0.24)
+      cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize())
+      group.add(cyl)
+    }
   }
 
   m.atoms.forEach((atom, i) => {

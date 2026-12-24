@@ -190,7 +190,8 @@ const shell = new SimShell({
 
 function makeTarget(): number {
   maxSeen = 0
-  return Math.round((3 + Math.random() * 8) * 10) / 10
+  // Release heights of 1–6 m give top speeds of 4.4–10.8 m/s.
+  return Math.round((4.5 + Math.random() * 6.3) * 10) / 10
 }
 
 function update(): void {

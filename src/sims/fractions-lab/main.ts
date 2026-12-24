@@ -247,11 +247,15 @@ function makeTarget(): Frac {
   return { num: 1 + Math.floor(Math.random() * (den - 1)), den }
 }
 
+/** 3/4 is exactly 0.75, but 2/3 is only about 0.67. */
+const decimalLatex = (num: number, den: number) =>
+  `${Number.isInteger((num * 100) / den) ? '=' : '\\approx'} ${valueOf(num, den).toFixed(2)}`
+
 function update(): void {
   const vA = valueOf(state.numA, state.denA)
   const vB = valueOf(state.numB, state.denB)
   shell.setEquation(
-    `\\begin{gathered} \\dfrac{${state.numA}}{${state.denA}} = ${vA.toFixed(2)} \\qquad \\dfrac{${state.numB}}{${state.denB}} = ${vB.toFixed(2)} \\\\ \\dfrac{${state.numA}}{${state.denA}} ${symOf(vA, vB)} \\dfrac{${state.numB}}{${state.denB}} \\end{gathered}`,
+    `\\begin{gathered} \\dfrac{${state.numA}}{${state.denA}} ${decimalLatex(state.numA, state.denA)} \\qquad \\dfrac{${state.numB}}{${state.denB}} ${decimalLatex(state.numB, state.denB)} \\\\ \\dfrac{${state.numA}}{${state.denA}} ${symOf(vA, vB)} \\dfrac{${state.numB}}{${state.denB}} \\end{gathered}`,
   )
   if (challenge && target) {
     const score = Math.max(0, Math.round(100 - Math.abs(vA - target.num / target.den) * 100))

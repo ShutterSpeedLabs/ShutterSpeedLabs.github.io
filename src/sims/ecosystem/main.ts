@@ -7,6 +7,7 @@ let rabbits = 40
 let foxes = 10
 let time = 0
 let lastTime = 0
+let lastEq = 0
 let playing = true
 let avgRabbits = 40
 let avgFoxes = 10
@@ -16,13 +17,14 @@ let challenge = false
 let target: number | null = null
 
 function step(dt: number): void {
-  const sub = 6
+  // These equations trace closed loops. Plain Euler steps spiral outwards until every animal
+  // dies, so take leapfrog steps on ln R and ln F, which keep the cycle the same size.
+  const sub = 24
   const h = (dt * 6) / sub
   for (let i = 0; i < sub; i++) {
-    const dR = state.a * rabbits - state.b * rabbits * foxes
-    const dF = -state.c * foxes + state.d * rabbits * foxes
-    rabbits = Math.max(0, rabbits + dR * h)
-    foxes = Math.max(0, foxes + dF * h)
+    foxes *= Math.exp((h / 2) * (state.d * rabbits - state.c))
+    rabbits = Math.max(1e-6, rabbits * Math.exp(h * (state.a - state.b * foxes)))
+    foxes = Math.max(1e-6, foxes * Math.exp((h / 2) * (state.d * rabbits - state.c)))
   }
   avgRabbits += (rabbits - avgRabbits) * 0.004
   avgFoxes += (foxes - avgFoxes) * 0.004
@@ -116,6 +118,10 @@ function loop(now: number): void {
     time += dt
     step(dt)
     shell.requestDraw()
+    if (now - lastEq > 150) {
+      update()
+      lastEq = now
+    }
   }
   requestAnimationFrame(loop)
 }

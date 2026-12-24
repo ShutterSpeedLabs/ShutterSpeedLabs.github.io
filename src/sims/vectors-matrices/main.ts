@@ -148,7 +148,7 @@ function makeTarget(): { a: number; b: number; c: number; d: number } {
 
 function update(): void {
   shell.setEquation(
-    `\\begin{gathered} M = \\begin{pmatrix} ${state.a.toFixed(1)} & ${state.b.toFixed(1)} \\\\ ${state.c.toFixed(1)} & ${state.d.toFixed(1)} \\end{pmatrix} \\\\ \\det M = ${det().toFixed(2)} \\end{gathered}`,
+    `\\begin{gathered} M = \\begin{pmatrix} ${state.a.toFixed(2)} & ${state.b.toFixed(2)} \\\\ ${state.c.toFixed(2)} & ${state.d.toFixed(2)} \\end{pmatrix} \\\\ \\det M = ${det().toFixed(2)} \\end{gathered}`,
   )
   if (challenge && target) {
     const img = SQUARE.map(([x, y]) => apply(state, x, y))

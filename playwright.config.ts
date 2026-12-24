@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test'
 export default defineConfig({
   testDir: './tests',
   timeout: 30000,
+  fullyParallel: true,
   use: {
     baseURL: 'http://localhost:4173',
     channel: 'msedge',

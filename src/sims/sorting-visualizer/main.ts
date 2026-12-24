@@ -136,11 +136,12 @@ function loop(now: number): void {
   if (playing && index < frames.length - 1) {
     acc += dt
     const step = 0.35 / state.speed
+    const before = index
     while (acc >= step && index < frames.length - 1) {
       acc -= step
       index++
     }
-    shell.requestDraw()
+    if (index !== before) update()
   }
   requestAnimationFrame(loop)
 }
@@ -177,7 +178,11 @@ const shell = new SimShell({
     else if (id === 'size') {
       state.size = Number(value)
       base = randomArray(state.size)
-    } else if (id === 'speed') state.speed = Number(value)
+    } else if (id === 'speed') {
+      // A new speed applies to the sort in progress; only a new list or algorithm restarts it.
+      state.speed = Number(value)
+      return
+    }
     rebuild()
     update()
   },
@@ -226,7 +231,7 @@ function comparisonsFor(algo: Algo): number {
 function update(): void {
   const frame = frames[Math.min(index, frames.length - 1)]
   shell.setEquation(
-    `\\begin{gathered} \\text{${state.algo}} \\\\ \\text{comparisons} = ${frame?.comparisons ?? 0} \\qquad \\text{swaps} = ${frame?.swaps ?? 0} \\end{gathered}`,
+    `\\begin{gathered} \\text{${t(`sort.${state.algo}`)}} \\\\ \\text{comparisons} = ${frame?.comparisons ?? 0} \\qquad \\text{swaps} = ${frame?.swaps ?? 0} \\end{gathered}`,
   )
   if (challenge) {
     const chosen = comparisonsFor(state.algo)

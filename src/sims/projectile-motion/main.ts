@@ -1,7 +1,7 @@
 import '../../styles/global.css'
 import { SimShell } from '../../lib/shell'
 import { arrow } from '../../lib/draw'
-import { t } from '../../lib/i18n'
+import { L, t } from '../../lib/i18n'
 
 const GRAVITIES = { earth: 9.8, moon: 1.6 } as const
 type GravityKey = keyof typeof GRAVITIES
@@ -34,18 +34,27 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const right = w - 24
   const tMax = flightTime()
   const yMax = Math.max(apex() * 1.2, 5)
-  const xMax = Math.max(range() * 1.12, (targetX ?? 0) * 1.1, 10)
-  const toX = (x: number) => left + (x / xMax) * (right - left)
-  const toY = (y: number) => groundY - (y / yMax) * (groundY - 30)
+  const xMax = Math.max(range() * 1.12, challenge && targetX !== null ? targetX * 1.1 : 0, 10)
+  // One scale for both axes, so 45° looks like 45° and the velocity arrow follows the path.
+  const scale = Math.min((right - left) / xMax, (groundY - 30) / yMax)
+  const toX = (x: number) => left + x * scale
+  const toY = (y: number) => groundY - y * scale
 
-  const xStep = xMax > 40 ? 20 : xMax > 18 ? 5 : 2
+  const step = [1, 2, 5, 10, 20, 50, 100, 200].find((s) => s * scale >= 40) ?? 500
+  const xView = (right - left) / scale
+  const yView = (groundY - 24) / scale
   ctx.lineWidth = 1
   ctx.strokeStyle = 'rgba(120, 160, 220, 0.12)'
   ctx.beginPath()
-  for (let x = xStep; x <= xMax; x += xStep) {
+  for (let x = step; x <= xView; x += step) {
     const px = Math.round(toX(x)) + 0.5
     ctx.moveTo(px, 24)
     ctx.lineTo(px, groundY)
+  }
+  for (let y = step; y <= yView; y += step) {
+    const py = Math.round(toY(y)) + 0.5
+    ctx.moveTo(left, py)
+    ctx.lineTo(right, py)
   }
   ctx.stroke()
 
@@ -58,7 +67,9 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillStyle = 'rgba(160, 190, 230, 0.65)'
   ctx.font = '12px system-ui, sans-serif'
   ctx.textAlign = 'center'
-  for (let x = xStep; x <= xMax; x += xStep) ctx.fillText(String(x), toX(x), groundY + 18)
+  for (let x = step; x <= xView; x += step) ctx.fillText(String(x), toX(x), groundY + 18)
+  ctx.textAlign = 'right'
+  for (let y = step; y <= yView; y += step) ctx.fillText(String(y), left - 14, toY(y) + 4)
   ctx.textAlign = 'left'
 
   const baseX = toX(0)
@@ -199,9 +210,9 @@ const shell = new SimShell({
     if (id === 'launch') {
       if (playing) {
         playing = false
-        shell.setButtonLabel('launch', t('proj.launch'))
+        shell.setButtonLabel('launch', L('Resume', 'जारी रखें'))
       } else {
-        elapsed = 0
+        if (elapsed >= flightTime()) elapsed = 0
         lastTime = 0
         lastEq = 0
         playing = true

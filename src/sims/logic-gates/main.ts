@@ -23,8 +23,19 @@ function evaluate(gate: Gate, a: number, b: number): number {
   }
 }
 
+/** The outline each gate shares with its non-inverted partner. */
+const BODY: Record<Gate, 'AND' | 'OR' | 'XOR' | 'NOT'> = {
+  AND: 'AND',
+  NAND: 'AND',
+  OR: 'OR',
+  NOR: 'OR',
+  XOR: 'XOR',
+  XNOR: 'XOR',
+  NOT: 'NOT',
+}
+
 function gateBody(ctx: CanvasRenderingContext2D, x: number, y: number, gate: Gate): number {
-  const base = gate === 'NOT' ? 'NOT' : gate === 'NAND' || gate === 'NOR' || gate === 'XNOR' ? gate.slice(1) : gate
+  const base = BODY[gate]
   const height = 80
   ctx.beginPath()
   if (base === 'AND') {
@@ -112,12 +123,13 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   const y = h * 0.4
   const out = evaluate(state.gate, state.a, state.b)
   const hasB = state.gate !== 'NOT'
+  const inputA = hasB ? y - 20 : y
 
   ctx.strokeStyle = 'rgba(160, 190, 230, 0.6)'
   ctx.lineWidth = 2
   ctx.beginPath()
-  ctx.moveTo(x - 70, y - 20)
-  ctx.lineTo(x, y - 20)
+  ctx.moveTo(x - 70, inputA)
+  ctx.lineTo(x, inputA)
   if (hasB) {
     ctx.moveTo(x - 70, y + 20)
     ctx.lineTo(x, y + 20)
@@ -139,7 +151,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.fillStyle = 'rgba(232, 238, 247, 0.85)'
     ctx.fillText(label, px - 46, py + 4)
   }
-  inputDot(x - 84, y - 20, state.a, 'A')
+  inputDot(x - 84, inputA, state.a, 'A')
   if (hasB) inputDot(x - 84, y + 20, state.b, 'B')
 
   const tip = gateBody(ctx, x, y, state.gate)
@@ -241,9 +253,10 @@ function makeTarget(): Gate {
 
 function update(): void {
   const out = evaluate(state.gate, state.a, state.b)
-  shell.setEquation(
-    `\\begin{gathered} Y = A\\ ${state.gate === 'NOT' ? '\\text{NAND}' : '\\text{' + state.gate + '}'}\\ B \\\\ A = ${state.a},\\ B = ${state.b},\\ Y = ${out} \\end{gathered}`,
-  )
+  const unary = state.gate === 'NOT'
+  const expression = unary ? 'Y = \\overline{A}' : `Y = A\\ \\text{${state.gate}}\\ B`
+  const inputs = unary ? `A = ${state.a}` : `A = ${state.a},\\ B = ${state.b}`
+  shell.setEquation(`\\begin{gathered} ${expression} \\\\ ${inputs},\\ Y = ${out} \\end{gathered}`)
   if (challenge && targetGate) {
     shell.showScore(true, state.gate === targetGate ? 100 : 0)
   } else {

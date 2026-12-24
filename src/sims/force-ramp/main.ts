@@ -14,6 +14,7 @@ let challenge = false
 let targetA: number | null = null
 let lastTime = 0
 let lastEq = 0
+let restTime = 0
 
 interface Forces {
   N: number
@@ -37,6 +38,16 @@ function physics(): Forces {
   const net = along + friction
   const held = Math.abs(velocity) <= 0.02 && Math.abs(along) <= maxFriction
   return { N, maxFriction, friction, net, acceleration: held ? 0 : net / state.mass }
+}
+
+/** Put the block where it has the whole ramp ahead of it, so it can slide either way. */
+function restart(): void {
+  const along = state.mass * G * Math.sin(state.angle * DEG) - state.applied
+  const maxFriction = state.friction * state.mass * G * Math.cos(state.angle * DEG)
+  position = Math.abs(along) <= maxFriction ? RAMP_LENGTH / 2 : along > 0 ? 0 : RAMP_LENGTH
+  velocity = 0
+  lastTime = 0
+  restTime = 0
 }
 
 function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
@@ -142,13 +153,12 @@ function tick(now: number): void {
   const { acceleration } = physics()
   velocity += acceleration * dt
   position += velocity * dt
-  if (position < 0) {
-    position = 0
-    velocity = Math.max(0, velocity)
-  }
-  if (position > RAMP_LENGTH) {
-    position = RAMP_LENGTH
+  if (position < 0 || position > RAMP_LENGTH) {
+    // Rest at the end for a moment, then run again.
+    position = Math.min(RAMP_LENGTH, Math.max(0, position))
     velocity = 0
+    restTime += dt
+    if (restTime > 1) restart()
   }
   const moving = Math.abs(velocity) > 0.01 || Math.abs(acceleration) > 0.01
   if (moving) {
@@ -181,9 +191,7 @@ const shell = new SimShell({
     else if (id === 'mass') state.mass = Number(value)
     else if (id === 'friction') state.friction = Number(value)
     else if (id === 'applied') state.applied = Number(value)
-    position = 0
-    velocity = 0
-    lastTime = 0
+    restart()
     update()
   },
   onButton: (id) => {
@@ -205,9 +213,7 @@ const shell = new SimShell({
       shell.setValue('friction', 0.2)
       shell.setValue('applied', 0)
       shell.setButtonLabel('challenge', t('shell.challenge'))
-      position = 0
-      velocity = 0
-      lastTime = 0
+      restart()
     }
     update()
   },

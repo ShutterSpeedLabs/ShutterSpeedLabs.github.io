@@ -6,6 +6,7 @@ const state = { kf: 0.6, kr: 0.3, initialA: 6 }
 let A = state.initialA
 let B = 0
 let lastTime = 0
+let lastEq = 0
 const history: { a: number; b: number }[] = []
 let challenge = false
 let target: number | null = null
@@ -116,6 +117,10 @@ function loop(now: number): void {
   history.push({ a: A, b: B })
   if (history.length > 400) history.shift()
   shell.requestDraw()
+  if (now - lastEq > 150) {
+    update()
+    lastEq = now
+  }
   requestAnimationFrame(loop)
 }
 
@@ -172,7 +177,7 @@ function makeTarget(): number {
 
 function update(): void {
   shell.setEquation(
-    `\\begin{gathered} A \\rightleftharpoons B \\qquad K = \\dfrac{[B]}{[A]} = \\dfrac{k_f}{k_r} = ${K().toFixed(2)} \\\\ [A] = ${A.toFixed(2)} \\qquad [B] = ${B.toFixed(2)} \\end{gathered}`,
+    `\\begin{gathered} A \\rightleftharpoons B \\qquad K = \\dfrac{k_f}{k_r} = ${K().toFixed(2)} \\\\ [A] = ${A.toFixed(2)} \\qquad [B] = ${B.toFixed(2)} \\\\ Q = \\dfrac{[B]}{[A]} = ${(B / A).toFixed(2)} \\end{gathered}`,
   )
   if (challenge && target !== null) {
     shell.showScore(true, Math.max(0, Math.round(100 - (Math.abs(K() - target) / target) * 100)))

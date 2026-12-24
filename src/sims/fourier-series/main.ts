@@ -49,7 +49,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     const nx = cx + r * Math.cos(angle)
     const ny = cyy + r * Math.sin(angle)
     ctx.beginPath()
-    ctx.arc(cx, cyy, r, 0, Math.PI * 2)
+    // Sawtooth and triangle waves have negative amplitudes; a circle's radius cannot be.
+    ctx.arc(cx, cyy, Math.abs(r), 0, Math.PI * 2)
     ctx.strokeStyle = `rgba(76, 201, 240, ${Math.max(0.15, 0.55 - i * 0.025)})`
     ctx.lineWidth = 1.2
     ctx.stroke()
@@ -184,6 +185,7 @@ const shell = new SimShell({
     if (id === 'challenge') {
       challenge = !challenge
       shell.setSliderBounds('n', 1, challenge ? 10 : 20)
+      state.n = Number(shell.values.n)
       shell.setButtonLabel('challenge', challenge ? t('shell.exitChallenge') : t('shell.challenge'))
     }
     if (id === 'new') {

@@ -12,13 +12,21 @@ let u2 = state.v2
 let collided = false
 let flash = 0
 let lastTime = 0
+let runTime = 0
+let sinceHit = 0
 
+// Cart 1 starts on the left, so the carts only meet if it closes the gap.
+const willCollide = () => state.v1 > state.v2
 const finalV1 = () =>
-  ((state.m1 - state.e * state.m2) * state.v1 + (1 + state.e) * state.m2 * state.v2) /
-  (state.m1 + state.m2)
+  willCollide()
+    ? ((state.m1 - state.e * state.m2) * state.v1 + (1 + state.e) * state.m2 * state.v2) /
+      (state.m1 + state.m2)
+    : state.v1
 const finalV2 = () =>
-  ((state.m2 - state.e * state.m1) * state.v2 + (1 + state.e) * state.m1 * state.v1) /
-  (state.m1 + state.m2)
+  willCollide()
+    ? ((state.m2 - state.e * state.m1) * state.v2 + (1 + state.e) * state.m1 * state.v1) /
+      (state.m1 + state.m2)
+    : state.v2
 
 function resetPositions(): void {
   x1 = -6
@@ -27,6 +35,8 @@ function resetPositions(): void {
   u2 = state.v2
   collided = false
   flash = 0
+  runTime = 0
+  sinceHit = 0
 }
 
 function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
@@ -85,7 +95,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.stroke()
   }
 
-  if (challengeTarget !== null) {
+  if (challenge && challengeTarget !== null) {
     ctx.fillStyle = 'rgba(247, 178, 103, 0.14)'
     ctx.strokeStyle = 'rgba(247, 178, 103, 0.6)'
     ctx.lineWidth = 1.5
@@ -114,7 +124,11 @@ function tick(now: number): void {
     update()
   }
   flash = Math.max(0, flash - dt * 2)
-  if ((x1 > 11 && x2 > 11) || (x1 < -11 && x2 < -11)) resetPositions()
+  runTime += dt
+  if (collided) sinceHit += dt
+  // Replay once both carts have left the track, on either side, or nothing more will happen.
+  const bothGone = Math.abs(x1) > 11 && Math.abs(x2) > 11
+  if (bothGone || sinceHit > 6 || (!willCollide() && runTime > 6)) resetPositions()
   shell.requestDraw()
   requestAnimationFrame(tick)
 }
@@ -185,9 +199,10 @@ function update(): void {
   const keBefore = 0.5 * state.m1 * state.v1 ** 2 + 0.5 * state.m2 * state.v2 ** 2
   const keAfter = 0.5 * state.m1 * v1f ** 2 + 0.5 * state.m2 * v2f ** 2
   shell.setEquation(
-    `\\begin{gathered} p = m_1v_1 + m_2v_2 = ${p.toFixed(1)}\\ \\text{kg·m/s} \\\\ v_1' = ${v1f.toFixed(2)}\\ \\text{m/s} \\qquad v_2' = ${v2f.toFixed(2)}\\ \\text{m/s} \\\\ KE = ${keBefore.toFixed(1)}\\ \\text{J} \\to ${keAfter.toFixed(1)}\\ \\text{J} \\end{gathered}`,
+    `\\begin{gathered} p = m_1v_1 + m_2v_2 = ${p.toFixed(1)}\\ \\text{kg·m/s} \\\\ v_1' = ${v1f.toFixed(2)}\\ \\text{m/s} \\qquad v_2' = ${v2f.toFixed(2)}\\ \\text{m/s} \\\\ KE = ${keBefore.toFixed(1)}\\ \\text{J} \\to ${keAfter.toFixed(1)}\\ \\text{J}${willCollide() ? '' : ` \\\\ \\text{${L('the carts never meet', 'गाड़ियाँ कभी नहीं टकरातीं')}}`} \\end{gathered}`,
   )
-  if (challenge && challengeTarget !== null) shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(v2f - challengeTarget) * 10)))
+  if (challenge && challengeTarget !== null)
+    shell.showScore(true, willCollide() ? Math.max(0, Math.round(100 - Math.abs(v2f - challengeTarget) * 10)) : 0)
   else shell.showScore(false)
   shell.requestDraw()
 }

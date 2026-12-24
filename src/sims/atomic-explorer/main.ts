@@ -10,7 +10,7 @@ interface ElementInfo {
 }
 
 const ELEMENTS: ElementInfo[] = [
-  { symbol: 'H', name: 'Hydrogen', z: 1, neutrons: 1 },
+  { symbol: 'H', name: 'Hydrogen', z: 1, neutrons: 0 },
   { symbol: 'He', name: 'Helium', z: 2, neutrons: 2 },
   { symbol: 'Li', name: 'Lithium', z: 3, neutrons: 4 },
   { symbol: 'Be', name: 'Beryllium', z: 4, neutrons: 5 },

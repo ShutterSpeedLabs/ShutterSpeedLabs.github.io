@@ -79,62 +79,93 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     label(L('rift', 'भ्रंश'), cx, crustY - 40)
     label(L('magma rises', 'मैग्मा ऊपर'), cx + 70, crustY + 90, 'rgba(247, 178, 103, 0.9)')
   } else if (state.type === 'convergent') {
-    ctx.fillRect(cx + 20, crustY, w - cx - 20, crustH)
+    // The oceanic plate on the left bends and dives under the continent on the right.
+    const depth = Math.min(230, (h - crustY) * 0.72)
+    const reach = depth * 0.85
+    ctx.beginPath()
+    ctx.moveTo(cx + 2, crustY)
+    ctx.lineTo(w, crustY)
+    ctx.lineTo(w, crustY + crustH)
+    ctx.lineTo(cx + 24, crustY + crustH)
+    ctx.closePath()
+    ctx.fill()
+
+    ctx.fillStyle = 'rgb(84, 108, 134)'
     ctx.beginPath()
     ctx.moveTo(0, crustY)
-    ctx.lineTo(cx + 20, crustY)
-    ctx.lineTo(cx - 40, h * 0.86)
-    ctx.lineTo(cx - 130, h * 0.86)
-    ctx.lineTo(0, crustY + 120)
+    ctx.lineTo(cx - 24, crustY)
+    ctx.quadraticCurveTo(cx, crustY, cx + 14, crustY + 18)
+    ctx.lineTo(cx + reach, crustY + depth)
+    ctx.lineTo(cx + reach - 22, crustY + depth + 10)
+    ctx.lineTo(cx - 8, crustY + crustH + 14)
+    ctx.quadraticCurveTo(cx - 14, crustY + crustH, cx - 34, crustY + crustH)
+    ctx.lineTo(0, crustY + crustH)
     ctx.closePath()
     ctx.fill()
     ctx.stroke()
-    ctx.beginPath()
-    for (let i = 0; i < 4; i++) {
-      const px = cx - 20 - i * 26
-      const py = crustY + 40 + i * 44
-      star(px, py, 6 - i * 0.6)
-    }
-    ctx.beginPath()
-    ctx.moveTo(cx + 46, crustY)
-    ctx.lineTo(cx + 26, crustY - 46)
-    ctx.lineTo(cx + 76, crustY)
-    ctx.closePath()
-    ctx.fillStyle = 'rgba(139, 110, 86, 0.95)'
-    ctx.fill()
-    ctx.beginPath()
-    ctx.moveTo(cx + 44, crustY - 46)
-    ctx.lineTo(cx + 54, crustY - 88)
+
+    const vx = cx + reach * 0.6
+    ctx.save()
+    ctx.setLineDash([6, 5])
     ctx.strokeStyle = 'rgba(242, 95, 92, 0.85)'
-    ctx.lineWidth = 4
-    ctx.stroke()
+    ctx.lineWidth = 3
     ctx.beginPath()
-    ctx.arc(cx + 54, crustY - 92, 10, 0, Math.PI * 2)
-    ctx.fillStyle = 'rgba(247, 178, 103, 0.95)'
+    ctx.moveTo(vx, crustY + depth * 0.6)
+    ctx.lineTo(vx, crustY - 34)
+    ctx.stroke()
+    ctx.restore()
+    ctx.beginPath()
+    ctx.moveTo(vx - 32, crustY)
+    ctx.lineTo(vx - 6, crustY - 40)
+    ctx.lineTo(vx + 6, crustY - 40)
+    ctx.lineTo(vx + 32, crustY)
+    ctx.closePath()
+    ctx.fillStyle = 'rgb(139, 110, 86)'
     ctx.fill()
-    arrow(ctx, cx - 120, crustY - 34, cx - 60, crustY - 34, '#4cc9f0', 2.5)
-    arrow(ctx, cx + 120, crustY - 34, cx + 60, crustY - 34, '#4cc9f0', 2.5)
-    label(L('trench', 'खाई'), cx + 8, crustY + 24, 'rgba(160, 190, 230, 0.9)')
-    label(L('volcano', 'ज्वालामुखी'), cx + 100, crustY - 96, 'rgba(247, 178, 103, 0.95)')
+    ctx.fillStyle = 'rgba(247, 178, 103, 0.9)'
+    for (const [dx, dy, r] of [[0, 44, 5], [4, 54, 6], [-2, 66, 8]]) {
+      ctx.beginPath()
+      ctx.arc(vx + dx, crustY - dy, r, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Earthquakes get deeper along the sinking plate.
+    for (let i = 0; i < 4; i++) {
+      const along = 0.12 + i * 0.26
+      star(cx + 14 + (reach - 14) * along - 5, crustY + 18 + (depth - 18) * along + 6, 7 - i * 0.6)
+    }
+    arrow(ctx, cx - 150, crustY - 16, cx - 90, crustY - 16, '#4cc9f0', 2.5)
+    arrow(ctx, w - 20, crustY - 16, w - 70, crustY - 16, '#4cc9f0', 2.5)
+    label(L('trench', 'खाई'), cx - 8, crustY - 12, 'rgba(160, 190, 230, 0.9)')
+    label(L('volcano', 'ज्वालामुखी'), vx + 52, crustY - 42, 'rgba(247, 178, 103, 0.95)')
   } else {
-    ctx.fillRect(0, crustY, cx, crustH)
-    ctx.fillRect(cx, crustY + 12, w - cx, crustH)
+    // Seen from above: the plates slide past each other and offset anything built across them.
+    const offset = 8 + state.speed * 4
+    const roadY = h * 0.62
+    ctx.fillStyle = 'rgb(74, 63, 54)'
+    ctx.fillRect(0, 0, cx, h)
+    ctx.fillStyle = 'rgb(96, 80, 66)'
+    ctx.fillRect(cx, 0, w - cx, h)
+    ctx.fillStyle = 'rgba(232, 238, 247, 0.6)'
+    ctx.fillRect(0, roadY - offset, cx, 12)
+    ctx.fillRect(cx, roadY + offset, w - cx, 12)
     ctx.strokeStyle = 'rgba(242, 95, 92, 0.9)'
     ctx.lineWidth = 3
     ctx.beginPath()
-    ctx.moveTo(cx, crustY - 10)
+    ctx.moveTo(cx, 0)
     ctx.lineTo(cx, h)
     ctx.stroke()
-    arrow(ctx, cx - 60, crustY - 30, cx - 10, crustY - 30, '#4cc9f0', 2.5)
-    arrow(ctx, cx + 60, crustY - 30, cx + 10, crustY - 30, '#4cc9f0', 2.5)
-    star(cx - 12, crustY + 60, 7)
-    star(cx + 14, crustY + 96, 6)
-    label(L('fault', 'भ्रंश'), cx, crustY - 40, 'rgba(242, 95, 92, 0.95)')
+    arrow(ctx, cx - 44, h * 0.48, cx - 44, h * 0.48 - 60, '#4cc9f0', 2.5)
+    arrow(ctx, cx + 44, h * 0.48 - 60, cx + 44, h * 0.48, '#4cc9f0', 2.5)
+    star(cx, h * 0.34, 8)
+    star(cx, h * 0.84, 7)
+    label(L('fault', 'भ्रंश'), cx - 30, 24, 'rgba(255, 160, 158, 0.95)')
+    label(L('offset road', 'विस्थापित सड़क'), cx + 90, roadY + offset + 28)
   }
 
   ctx.fillStyle = 'rgba(160, 190, 230, 0.75)'
   ctx.font = '12px system-ui, sans-serif'
-  ctx.fillText(`${t('plate.mantle')}`, 16, h - 20)
+  ctx.fillText(state.type === 'transform' ? L('map view, from above', 'ऊपर से मानचित्र दृश्य') : t('plate.mantle'), 16, h - 20)
 
   if (challenge && target) {
     ctx.fillStyle = 'rgba(247, 178, 103, 0.14)'

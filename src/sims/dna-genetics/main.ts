@@ -45,16 +45,19 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.fillStyle = 'rgba(76, 201, 240, 0.95)'
     ctx.fillText(mMother[i], x0 + cellSize * 0.5, y0 + cellSize * (i + 1.5))
   }
-  ctx.fillStyle = 'rgba(160, 190, 230, 0.7)'
-  ctx.font = '13px system-ui, sans-serif'
-  ctx.fillText(L('mother', 'माता'), x0 + cellSize * 0.5, y0 - 14)
-  ctx.fillText(L('father', 'पिता'), x0 + cellSize * 1.5, y0 - 14)
+  ctx.font = '12px system-ui, sans-serif'
+  ctx.fillStyle = 'rgba(247, 178, 103, 0.95)'
+  ctx.fillText(`${L('father', 'पिता')} →`, x0 + cellSize * 0.5, y0 + cellSize * 0.34)
+  ctx.fillStyle = 'rgba(76, 201, 240, 0.95)'
+  ctx.fillText(`${L('mother', 'माता')} ↓`, x0 + cellSize * 0.5, y0 + cellSize * 0.68)
 
+  // Rows follow the mother's gametes on the left, columns the father's along the top.
+  ctx.font = `700 ${Math.max(16, cellSize * 0.32)}px system-ui, sans-serif`
   for (let i = 0; i < 2; i++) {
     for (let j = 0; j < 2; j++) {
       const g = offspring(mMother[i], mFather[j])
-      const x = x0 + cellSize * (i + 1)
-      const y = y0 + cellSize * (j + 1)
+      const x = x0 + cellSize * (j + 1)
+      const y = y0 + cellSize * (i + 1)
       ctx.fillStyle = isTall(g) ? 'rgba(76, 201, 240, 0.18)' : 'rgba(247, 178, 103, 0.18)'
       ctx.fillRect(x + 2, y + 2, cellSize - 4, cellSize - 4)
       ctx.strokeStyle = isTall(g) ? 'rgba(76, 201, 240, 0.55)' : 'rgba(247, 178, 103, 0.55)'

@@ -10,28 +10,36 @@ interface El {
   row: number
 }
 
+// Calculated atomic radii (Clementi et al., 1967), one consistent set so trends compare fairly.
 const ELEMENTS: El[] = [
   { symbol: 'H', name: 'Hydrogen', radius: 53, col: 0, row: 0 },
   { symbol: 'He', name: 'Helium', radius: 31, col: 7, row: 0 },
   { symbol: 'Li', name: 'Lithium', radius: 167, col: 0, row: 1 },
   { symbol: 'Be', name: 'Beryllium', radius: 112, col: 1, row: 1 },
-  { symbol: 'B', name: 'Boron', radius: 90, col: 2, row: 1 },
-  { symbol: 'C', name: 'Carbon', radius: 77, col: 3, row: 1 },
-  { symbol: 'N', name: 'Nitrogen', radius: 75, col: 4, row: 1 },
-  { symbol: 'O', name: 'Oxygen', radius: 73, col: 5, row: 1 },
-  { symbol: 'F', name: 'Fluorine', radius: 71, col: 6, row: 1 },
-  { symbol: 'Ne', name: 'Neon', radius: 69, col: 7, row: 1 },
+  { symbol: 'B', name: 'Boron', radius: 87, col: 2, row: 1 },
+  { symbol: 'C', name: 'Carbon', radius: 67, col: 3, row: 1 },
+  { symbol: 'N', name: 'Nitrogen', radius: 56, col: 4, row: 1 },
+  { symbol: 'O', name: 'Oxygen', radius: 48, col: 5, row: 1 },
+  { symbol: 'F', name: 'Fluorine', radius: 42, col: 6, row: 1 },
+  { symbol: 'Ne', name: 'Neon', radius: 38, col: 7, row: 1 },
   { symbol: 'Na', name: 'Sodium', radius: 190, col: 0, row: 2 },
   { symbol: 'Mg', name: 'Magnesium', radius: 145, col: 1, row: 2 },
   { symbol: 'Al', name: 'Aluminium', radius: 118, col: 2, row: 2 },
   { symbol: 'Si', name: 'Silicon', radius: 111, col: 3, row: 2 },
-  { symbol: 'P', name: 'Phosphorus', radius: 107, col: 4, row: 2 },
-  { symbol: 'S', name: 'Sulfur', radius: 105, col: 5, row: 2 },
-  { symbol: 'Cl', name: 'Chlorine', radius: 99, col: 6, row: 2 },
+  { symbol: 'P', name: 'Phosphorus', radius: 98, col: 4, row: 2 },
+  { symbol: 'S', name: 'Sulfur', radius: 88, col: 5, row: 2 },
+  { symbol: 'Cl', name: 'Chlorine', radius: 79, col: 6, row: 2 },
   { symbol: 'Ar', name: 'Argon', radius: 71, col: 7, row: 2 },
   { symbol: 'K', name: 'Potassium', radius: 243, col: 0, row: 3 },
   { symbol: 'Ca', name: 'Calcium', radius: 194, col: 1, row: 3 },
 ]
+
+/** Modern groups run 1–18. UK courses still use 1–7 and 0, so show both where they differ. */
+function groupLatex({ col }: El): string {
+  const group = col < 2 ? col + 1 : col + 11
+  const uk = col === 7 ? 0 : col + 1
+  return group === uk ? String(group) : `${group}\\ (\\text{UK: } ${uk})`
+}
 
 const state = { z: 6 }
 let challenge = false
@@ -145,7 +153,7 @@ function makeTarget(): El {
 function update(): void {
   const cur = el()
   shell.setEquation(
-    `\\begin{gathered} {}_{${state.z}}\\mathrm{${cur.symbol}} \\qquad r \\approx ${cur.radius}\\ \\text{pm} \\\\ \\text{period} = ${cur.row + 1} \\qquad \\text{group} = ${cur.col + 1} \\end{gathered}`,
+    `\\begin{gathered} {}_{${state.z}}\\mathrm{${cur.symbol}} \\qquad r \\approx ${cur.radius}\\ \\text{pm} \\\\ \\text{period} = ${cur.row + 1} \\qquad \\text{group} = ${groupLatex(cur)} \\end{gathered}`,
   )
   if (challenge && target) shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(state.z - (ELEMENTS.indexOf(target) + 1)) * 8)))
   else shell.showScore(false)

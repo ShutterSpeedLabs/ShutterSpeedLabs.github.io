@@ -129,7 +129,8 @@ function playTone(): void {
   const osc = audio.createOscillator()
   const gain = audio.createGain()
   osc.type = 'sine'
-  osc.frequency.value = 110 * state.n
+  // The string's real frequency is too low to hear well, so play it ten times higher.
+  osc.frequency.value = 10 * frequency()
   gain.gain.setValueAtTime(0.12, audio.currentTime)
   gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.9)
   osc.connect(gain)

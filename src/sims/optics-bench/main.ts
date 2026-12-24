@@ -93,7 +93,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.closePath()
     ctx.fill()
     ctx.font = '600 11px system-ui, sans-serif'
-    ctx.fillText(real ? 'image' : 'virtual image', imgX - 16, cy + 24)
+    ctx.fillText(real ? L('image', 'प्रतिबिंब') : L('virtual image', 'आभासी प्रतिबिंब'), imgX - 16, cy + 24)
     ctx.restore()
   }
 
@@ -109,8 +109,11 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   }
 
   const hImg = mag() * state.h0
-  ray([[-state.d0, state.h0], [0, state.h0], [Math.max(d, 0) + 8, hImg]], 'rgba(76, 201, 240, 0.6)')
-  ray([[-state.d0, state.h0], [0, 0], [8, -state.h0 * 8 / state.d0]], 'rgba(247, 178, 103, 0.6)')
+  // Follow each ray to the edge of the bench. The parallel ray bends through F' and the
+  // central ray goes straight on; real rays cross exactly at the image.
+  const edge = (w / 2 - 20) / scale
+  ray([[-state.d0, state.h0], [0, state.h0], [edge, state.h0 * (1 - edge / state.f)]], 'rgba(76, 201, 240, 0.6)')
+  ray([[-state.d0, state.h0], [edge, (-state.h0 * edge) / state.d0]], 'rgba(247, 178, 103, 0.6)')
   if (d < 0) {
     ray([[0, state.h0], [d, hImg]], 'rgba(76, 201, 240, 0.35)', [4, 4])
     ray([[0, 0], [d, hImg]], 'rgba(247, 178, 103, 0.35)', [4, 4])
@@ -177,7 +180,14 @@ const shell = new SimShell({
 })
 
 function makeTarget(): number {
-  return Math.round((Math.random() * 90 - 30) * 2) / 2
+  // Start from a real lens setup, so the sliders can always reach the target.
+  for (let i = 0; i < 100; i++) {
+    const f = 5 + Math.floor(Math.random() * 26)
+    const d0 = 5 + Math.floor(Math.random() * 41)
+    const d = (f * d0) / (d0 - f)
+    if (d >= -30 && d <= 60) return Math.round(d * 2) / 2
+  }
+  return 30
 }
 
 function update(): void {

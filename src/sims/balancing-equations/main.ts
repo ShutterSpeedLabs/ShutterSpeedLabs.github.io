@@ -89,6 +89,9 @@ function imbalance(): number {
   return diff
 }
 
+/** All zeros also "match", but a reaction with no molecules is not balanced. */
+const isBalanced = () => state.coeffs.every((c) => c > 0) && imbalance() === 0
+
 function drawSpecies(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -102,7 +105,7 @@ function drawSpecies(
   let px = x
   const py = y + 22
   for (const [el, n] of Object.entries(formula.atoms)) {
-    for (let i = 0; i < n * Math.max(1, Math.min(coeff, 3)); i++) {
+    for (let i = 0; i < n * Math.min(coeff, 3); i++) {
       ctx.beginPath()
       ctx.arc(px + 6, py + 8, 5, 0, Math.PI * 2)
       ctx.fillStyle = ELEMENT_COLORS[el] ?? '#93a4bc'
@@ -150,7 +153,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.fillText(`${el}: ${lx} = ${rx}`, 30, h * 0.62 + 24 + i * 20)
   })
 
-  if (imbalance() === 0) {
+  if (isBalanced()) {
     ctx.fillStyle = '#4ade80'
     ctx.font = '700 17px system-ui, sans-serif'
     ctx.fillText(L('Balanced!', 'संतुलित!'), midX - 42, 34)
@@ -240,8 +243,14 @@ function sideLatex(formulas: Formula[], coeffs: number[]): string {
 function update(): void {
   const r = state.reaction
   const eq = `${sideLatex(r.reactants, state.coeffs.slice(0, 2))} \\to ${sideLatex(r.products, state.coeffs.slice(2, 4))}`
-  shell.setEquation(`\\begin{gathered} ${eq} \\\\ ${imbalance() === 0 ? '\\checkmark' : `\\text{Δ} = ${imbalance()}`} \\end{gathered}`)
-  if (challenge) shell.showScore(true, Math.max(0, Math.round(100 - imbalance() * 6)))
+  const missing = state.coeffs.some((c) => c === 0)
+  const status = isBalanced()
+    ? '\\checkmark'
+    : missing
+      ? `\\text{${L('every coefficient must be at least 1', 'हर गुणांक कम से कम 1 होना चाहिए')}}`
+      : `\\text{Δ} = ${imbalance()}`
+  shell.setEquation(`\\begin{gathered} ${eq} \\\\ ${status} \\end{gathered}`)
+  if (challenge) shell.showScore(true, missing ? 0 : Math.max(0, Math.round(100 - imbalance() * 6)))
   else shell.showScore(false)
   shell.requestDraw()
 }
