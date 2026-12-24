@@ -79,11 +79,11 @@ function recordCanvas(): void {
 
 const recorded = new WeakSet<Page>()
 
-export async function openSim(page: Page, id: string): Promise<void> {
+export async function openSim(page: Page, id: string, query = ''): Promise<void> {
   // Init scripts add up, and a second recorder would list everything twice.
   if (!recorded.has(page)) await page.addInitScript(recordCanvas)
   recorded.add(page)
-  await page.goto(`/sims/${id}/`)
+  await page.goto(`/sims/${id}/${query}`)
 }
 
 /** Move sliders and dropdowns the way a visitor would. */

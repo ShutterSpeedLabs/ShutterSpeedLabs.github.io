@@ -1,0 +1,360 @@
+import { expect, test } from '@playwright/test'
+import { sims } from '../src/lib/registry'
+import { worksheets } from '../src/lib/worksheets'
+import { worksheetsHi } from '../src/lib/worksheets-hi'
+import { canvasText, equation, latestFrame, openSim } from './helpers'
+
+/**
+ * Worksheet answers that a student can read off the simulation:
+ * the settings from the question, then what the panel or picture has to show (spaces ignored).
+ */
+const READINGS: Record<string, [settings: string, shows: string][]> = {
+  'unit-circle': [
+    ['angle=0', 'sinθ=0.00 cosθ=1.00'],
+    ['angle=30', 'sinθ=0.50'],
+    ['angle=225', 'sinθ=-0.71 cosθ=-0.71'],
+    ['angle=140', 'sinθ=0.64'],
+  ],
+  'fractions-lab': [
+    ['denA=5,denB=8,numA=3,numB=3', '\\dfrac{3}{5}>\\dfrac{3}{8}'],
+  ],
+  'area-under-curve': [
+    ['fn=square', 'exact=2.667'],
+    ['fn=square,rule=left,n=4', '1.750'],
+    ['fn=square,rule=trap,n=4', '2.750'],
+  ],
+  'balance-equations': [
+    ['a=1,b=4,c=9,x=5', 'left=9 right=9'],
+    ['a=3,b=2,c=14,x=4', 'left=14 right=14'],
+    ['a=4,b=5,c=18,x=3', 'left=17 right=18'],
+    ['a=2,b=3,c=15,x=6', 'left=15 right=15'],
+  ],
+  'coordinate-plane': [
+    ['m=0.5,b=3,px=4', '(4,5.0)'],
+    ['m=2,b=3,px=1', '(1,5.0)'],
+    ['m=-1,b=4,px=1', '(1,3.0)'],
+  ],
+  'quadratic-explorer': [
+    ['a=1,b=0,c=3', '(0.0,3.0)'],
+    ['a=1,b=-5,c=6', 'x=3.00,2.00'],
+    ['a=1,b=2,c=5', 'D=-16.00'],
+    ['a=1,b=-4,c=1', '(2.0,-3.0)'],
+    ['a=1,b=4,c=4', 'D=0.00'],
+  ],
+  'ratio-percent': [
+    ['percent=10,total=80', 'of80=8'],
+    ['percent=35,total=60', 'of60=21'],
+    ['percent=30,total=40', 'of40=12'],
+    ['percent=30,total=150', 'of150=45'],
+    ['percent=15,total=80', 'of80=12'],
+  ],
+  'circle-pi': [
+    ['r=4,n=6', 'p=24.00'],
+  ],
+  'derivative-visualizer': [
+    ['fn=square,a=3', "f'(a)=6.00"],
+    ['fn=square,a=1,h=1', 'secant=3.00'],
+    ['fn=cube,a=-1', "f'(a)=3.00"],
+  ],
+  'geometry-transformations': [
+    ['dx=4,dy=2', "A'(1,1)"],
+    ['angle=90', "A'(1,-3)"],
+  ],
+  'probability-lab': [
+    ['rows=8,p=0.5', 'np=4.00'],
+    ['rows=12,p=0.25', 'np=3.00'],
+  ],
+  'data-distributions': [
+    ['v1=3,v2=7,v3=7,v4=12,v5=18', '9.4'],
+    ['v1=3', 'range=15'],
+    ['v1=8,v2=8,v3=8,v4=8,v5=8', 'sigma=0.0'],
+    ['v1=4,v2=6,v3=8,v4=10,v5=12', '8.0'],
+  ],
+  'normal-distribution': [
+    ['mean=1,sd=2,x=4', '1.50'],
+    ['mean=0,sd=1,x=2', '0.046'],
+    ['mean=0,sd=1,x=2', '0.023'],
+  ],
+  'vectors-matrices': [
+    ['a=2,b=0,c=0,d=1.5', 'detM=3.00'],
+    ['a=0,b=-1,c=1,d=0', 'detM=1.00'],
+    ['a=1,b=2,c=0.5,d=1', 'detM=0.00'],
+  ],
+  'number-line': [
+    ['op=+,start=6,jump=2', '6+2=8'],
+    ['op=+,start=10,jump=5', '10+5=15'],
+    ['op=-,start=12,jump=4', '12-4=8'],
+    ['op=+,start=7,jump=3', '7+3=10'],
+  ],
+  'place-value': [
+    ['number=253', '253=2times100+5times10+3times1'],
+  ],
+  'shapes': [
+    ['sides=3', 'sides=3 Triangle'],
+    ['sides=4', 'corners=4'],
+    ['sides=8', 'corners=8 Octagon'],
+    ['sides=7', 'Heptagon'],
+  ],
+  'fourier-series': [
+    ['wave=square,n=5', '3terms'],
+  ],
+  'projectile-motion': [
+    ['speed=20,angle=45,height=0,gravity=earth', 'range=40.8'],
+    ['speed=20,angle=30,height=0,gravity=earth', 'h_{max}=5.1'],
+  ],
+  'wave-interference': [
+    ['separation=3,wavelength=1.5', '2.00'],
+    ['separation=3,wavelength=1.2', '2.50'],
+  ],
+  'circuit-builder': [
+    ['mode=series,r1=10,r2=10', 'R_{eq}=20.0'],
+    ['mode=parallel,r1=10,r2=10', 'R_{eq}=5.0'],
+    ['mode=series,voltage=12,r1=4,r2=8', 'V_1=4.0 V_2=8.0'],
+    ['mode=parallel,voltage=12,r1=4,r2=8', '4.50'],
+  ],
+  'force-ramp': [
+    ['angle=30,mass=4,friction=0,applied=0', 'a=4.90'],
+    ['angle=25,mass=4,friction=0.2,applied=0', 'a=2.37'],
+  ],
+  'optics-bench': [
+    ['f=15,d0=30', 'd_i=30.0'],
+    ['f=10,d0=15', 'd_i=30.0 m=-2.00'],
+    ['f=15,d0=10', 'd_i=-30.0 m=3.00'],
+  ],
+  'collisions-lab': [
+    ['m1=2,m2=2,v1=4,v2=0,e=1', "v_2'=4.00"],
+    ['m1=2,m2=2,v1=4,v2=0,e=0', "v_1'=2.00 v_2'=2.00"],
+    ['m1=2,m2=2,v1=4,v2=0,e=0', '16.0 8.0'],
+    ['m1=2,m2=4,v1=4,v2=-2', '=0.0'],
+  ],
+  'pendulum-springs': [
+    ['length=1', '2.01'],
+    ['mass=1,k=20', '1.40'],
+  ],
+  'sound-harmonics': [
+    ['n=1,length=2,speed=40', '10.0'],
+    ['n=1,length=2', '4.00'],
+    ['n=1,length=1.5,speed=60', '20.0'],
+  ],
+  'solar-system': [
+    ['focus=mars', 'T=1.88'],
+    ['focus=neptune', 'T=164.80'],
+    ['focus=jupiter', 'T^2=140.66 a^3=140.61'],
+  ],
+  'ac-circuits': [
+    ['f=50,L=0.2', 'X_L=62.8'],
+    ['L=0.2,C=10', 'f_0=112.5'],
+  ],
+  'rotational-motion': [
+    ['mass=2,radius=1', '1.00'],
+    ['mass=2,radius=1,torque=10', '10.00'],
+    ['mass=2,radius=2,torque=10', '4.00 2.50'],
+  ],
+  'half-life': [
+    ['halfLife=4,time=4', 'N=60.0'],
+    ['halfLife=4,time=8', '2.00 25.0'],
+  ],
+  'photoelectric-effect': [
+    ['metal=sodium,frequency=10', 'E=hf=4.14'],
+    ['metal=sodium,frequency=10', '1.86'],
+  ],
+  'photosynthesis': [
+    ['light=0,co2=60', '-0.35'],
+    ['light=15,co2=60', 'O_2=0.01'],
+  ],
+  'osmosis': [
+    ['outside=50', 'volume=100\\%'],
+    ['outside=100', 'volume=50\\%'],
+  ],
+  'dna-genetics': [
+    ['mother=Tt,father=tt', 'tall:short=2:2'],
+  ],
+  'logic-gates': [
+    ['gate=AND,a=1,b=0', 'Y=0'],
+    ['gate=OR,a=1,b=0', 'Y=1'],
+    ['gate=NAND,a=1,b=1', 'Y=0'],
+    ['gate=NOR,a=0,b=0', 'Y=1'],
+  ],
+  'neural-network': [
+    ['dataset=or,w1=1,w2=1,b=-0.5', '100%'],
+    ['dataset=nand,w1=-1,w2=-1,b=1.5', '100%'],
+    ['dataset=xor,w1=1,w2=1,b=-0.5', '75%'],
+  ],
+  'ph-scale': [
+    ['ph=7', 'pH=7.0 Neutral'],
+    ['ph=2', 'Litmus:red'],
+    ['ph=4', '10^{-4}'],
+    ['ph=10', 'Turmeric:reddish'],
+  ],
+  'balancing-equations': [
+    ['reaction=propane,c1=1,c2=5,c3=3,c4=4', 'C:3=3 H:8=8 O:10=10'],
+    ['reaction=ethane,c1=2,c2=7,c3=4,c4=6', 'C:4=4 H:12=12 O:14=14'],
+    ['reaction=photosynthesis,c1=6,c2=6,c3=1,c4=6', 'C:6=6 H:12=12 O:18=18'],
+  ],
+  'atomic-explorer': [
+    ['element=6', 'Z=6'],
+    ['element=11,neutrons=12', 'A=23'],
+    ['element=17', '2,8,7'],
+    ['element=6,neutrons=8', 'A=14'],
+  ],
+  'periodic-trends': [
+    ['z=3', '167'],
+    ['z=11', 'group=1 period=3'],
+    ['z=19', '243'],
+  ],
+  'gas-laws': [
+    ['amount=1,pressure=100,temp=300', '24.9'],
+  ],
+  'titration-lab': [
+    ['acidVol=25,baseVol=0', 'colourless'],
+    ['acidVol=25,baseVol=25', '7.00'],
+    ['acidVol=25,baseVol=0', '1.00'],
+    ['acidVol=25,baseVol=20', '1.95'],
+  ],
+  'solutions-concentration': [
+    ['solute=glucose,mass=90,volume=2', '0.25'],
+    ['solute=urea,mass=60,volume=0.5', '2.00'],
+  ],
+  'carbon-compounds': [
+    ['carbons=1', '16g/mol'],
+    ['carbons=4', 'C_{4}H_{10}'],
+    ['carbons=3', 'M=44'],
+  ],
+  'mole-concept': [
+    ['substance=water,mass=36', '2.00'],
+    ['substance=carbondioxide,mass=44', '1.00'],
+    ['substance=oxygen,mass=16', '3.01'],
+    ['substance=glucose,mass=45', '0.25'],
+    ['substance=carbondioxide,mass=32', '0.73'],
+  ],
+  'molecular-viewer': [
+    ['molecule=ethene', '6atoms'],
+    ['molecule=benzene', 'M=78'],
+  ],
+  'chemical-equilibrium': [
+    ['kf=0.6,kr=0.3', '=2.00'],
+    ['kf=1.2,kr=0.6', '=2.00'],
+  ],
+}
+
+const plain = (tex: string) =>
+  tex
+    .replace(/\\(?:text|mathrm)\{([^}]*)\}/g, '$1')
+    .replace(/\\theta/g, 'θ')
+    .replace(/\\(?:qquad|quad| )/g, ' ')
+    .replace(/\\(sin|cos|det|sigma|times)/g, '$1')
+    .replace(/\s+/g, '')
+
+test.describe('Worksheet answers match the simulation', () => {
+  for (const [id, readings] of Object.entries(READINGS)) {
+    test(id, async ({ page }) => {
+      for (const [settings, shows] of readings) {
+        const query = new URLSearchParams(settings.split(',').map((pair) => pair.split('=')))
+        await openSim(page, id, `?${query}`)
+        // Some simulations take a moment to settle, such as a cell losing water.
+        await expect
+          .poll(
+            async () => {
+              const shown = plain(await equation(page)) + '|' + canvasText(await latestFrame(page)).replace(/\s+/g, '')
+              return shows.split(' ').filter((part) => !shown.includes(part))
+            },
+            { message: `${settings} should show ${shows}`, timeout: 15000 },
+          )
+          .toEqual([])
+      }
+    })
+  }
+})
+
+test('every worksheet is complete in both languages', () => {
+  for (const { id } of sims) {
+    const en = worksheets[id]
+    const hi = worksheetsHi[id]
+    expect(en.questions.length, id).toBe(10)
+    expect(new Set(en.questions.map(([question]) => question)).size, id).toBe(10)
+    for (const part of ['objectives', 'activity', 'questions'] as const) expect(hi[part].length, `${id} ${part}`).toBe(en[part].length)
+    hi.questions.forEach(([question], i) => expect(question, `${id} question ${i + 1}`).toMatch(/[\u0900-\u097f]/))
+  }
+})
+
+test.describe('Teacher page', () => {
+  test('search, class and subject narrow the list', async ({ page }) => {
+    await page.goto('/teachers/')
+    const rows = page.locator('.ws-row:visible')
+    await expect(rows).toHaveCount(sims.length)
+    await page.fill('#ws-search', 'lens')
+    await expect(rows).toHaveCount(1)
+    await page.fill('#ws-search', '')
+    await page.selectOption('#ws-class', '1')
+    await page.selectOption('#ws-subject', 'math')
+    await expect(rows).toHaveCount(3)
+    await page.selectOption('#ws-subject', 'physics')
+    await expect(rows).toHaveCount(0)
+    await expect(page.locator('#ws-count')).toContainText('No worksheet matches')
+  })
+
+  test('the student copy hides the answers and the teacher copy shows them', async ({ page }) => {
+    await page.goto('/teachers/')
+    await page.click('.ws-row[href="#unit-circle"]')
+    await expect(page.locator('.questions > li')).toHaveCount(10)
+    await expect(page.locator('.answer')).toHaveCount(0)
+    expect(await page.locator('.ws').textContent()).not.toContain('3π/2')
+    expect(await page.locator('.questions .line').count()).toBeGreaterThanOrEqual(10)
+    await expect(page.locator('.ws-who')).toContainText('Name')
+
+    await page.click('.copies a >> text=With answers')
+    await expect(page.locator('.answer')).toHaveCount(10)
+    await expect(page.locator('.ws')).toContainText('3π/2')
+    await expect(page.locator('.ws table')).toContainText('CBSE')
+    await expect(page).toHaveTitle(/answers/)
+
+    await page.click('.back')
+    await expect(page.locator('#list')).toBeVisible()
+    await expect(page.locator('#sheet')).toBeHidden()
+    await page.goBack()
+    await expect(page.locator('.answer')).toHaveCount(10)
+  })
+
+  test('only the sheet is printed, on white paper, from dark mode too', async ({ page }) => {
+    await page.goto('/teachers/#ph-scale')
+    await page.emulateMedia({ media: 'print' })
+    for (const part of ['.site-header', '.sheet-bar', '.site-footer', '#list']) await expect(page.locator(part)).toBeHidden()
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+    await expect(page.locator('.ws')).toHaveCSS('color', 'rgb(22, 32, 46)')
+  })
+
+  test('a Hindi worksheet links to the Hindi simulation', async ({ page }) => {
+    await page.goto('/teachers/?lang=hi#gas-laws')
+    await expect(page.locator('.questions')).toContainText('केल्विन')
+    await expect(page.locator('.ws-link a')).toHaveAttribute('href', '/sims/gas-laws/?lang=hi')
+  })
+
+  for (const lang of ['en', 'hi']) {
+    test(`a student copy fits two pages and an answer copy one (${lang})`, async ({ page }) => {
+      await page.emulateMedia({ media: 'print' })
+      // The width of US Letter between the margins; A4 is a little narrower but longer.
+      await page.setViewportSize({ width: 710, height: 1000 })
+      await page.goto(`/teachers/?lang=${lang}`)
+      await expect(page.locator('.ws-row')).toHaveCount(sims.length)
+      const byHeight = await page.evaluate(async (ids) => {
+        const sizes: { hash: string; height: number }[] = []
+        for (const hash of ids.flatMap((id) => [id, `${id}/answers`])) {
+          location.hash = hash
+          await new Promise((done) => addEventListener('hashchange', done, { once: true }))
+          sizes.push({ hash, height: document.querySelector<HTMLElement>('.ws')!.offsetHeight })
+        }
+        return sizes.sort((a, b) => b.height - a.height)
+      }, sims.map((sim) => sim.id))
+      // Printing takes a while, so only the longest of each kind go through it.
+      const longest = [byHeight.filter((s) => !s.hash.includes('/')), byHeight.filter((s) => s.hash.includes('/'))]
+      for (const { hash } of longest.flatMap((sizes) => sizes.slice(0, 3))) {
+        await page.goto(`/teachers/?lang=${lang}#${hash}`)
+        await expect(page.locator('.ws')).toBeVisible()
+        for (const format of ['A4', 'Letter']) {
+          const pdf = (await page.pdf({ format })).toString('latin1')
+          expect(pdf.match(/\/Type\s*\/Page\b/g)!.length, `${hash} on ${format}`).toBeLessThanOrEqual(hash.includes('/') ? 1 : 2)
+        }
+      }
+    })
+  }
+})

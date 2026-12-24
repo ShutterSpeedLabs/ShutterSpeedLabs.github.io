@@ -102,7 +102,7 @@ test('home catalog lists every sim', async ({ page }) => {
 
 test('teachers page has a worksheet per sim', async ({ page }) => {
   await page.goto('/teachers/')
-  await expect(page.locator('.ws')).toHaveCount(sims.length)
+  await expect(page.locator('.ws-row')).toHaveCount(sims.length)
 })
 
 test('score row stays hidden outside challenge mode', async ({ page }) => {
@@ -112,11 +112,11 @@ test('score row stays hidden outside challenge mode', async ({ page }) => {
 
 test('Hindi worksheets render on the teachers page', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('k12.locale', 'hi'))
-  await page.goto('/teachers/')
-  const first = page.locator('.ws').first()
-  await expect(first).toContainText('अधिगम उद्देश्य')
-  await expect(first).toContainText('निर्देशित गतिविधि')
-  await expect(first.locator('.answer').first()).toContainText('उत्तर:')
+  await page.goto('/teachers/#function-transformer/answers')
+  const sheet = page.locator('.ws')
+  await expect(sheet).toContainText('अधिगम उद्देश्य')
+  await expect(sheet).toContainText('निर्देशित गतिविधि')
+  await expect(sheet.locator('.answer').first()).toContainText('हर बिंदु')
 })
 
 test('home search filters sims by text', async ({ page }) => {

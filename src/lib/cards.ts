@@ -23,6 +23,12 @@ export const simDescription = (sim: SimMeta) =>
   getLocale() === 'hi' ? (descriptionsHi[sim.id] ?? sim.description) : sim.description
 export const simCount = (n: number) => `${n} ${n === 1 ? L('simulation', 'सिमुलेशन') : L('simulations', 'सिमुलेशन')}`
 
+/** Everything the search boxes look through, in lower case; English titles are found in Hindi mode too. */
+export const searchText = (sim: SimMeta) =>
+  [sim.title, simTitle(sim), sim.description, simDescription(sim), subjectLabel(sim.subject), t(`topic.${sim.topic}`)]
+    .join(' ')
+    .toLowerCase()
+
 /** Grades are written "K–2" or "8–11"; kindergarten counts as 0. */
 export function suitsClass(sim: SimMeta, n: number): boolean {
   const [from, to] = sim.grades.split('–').map((grade) => (grade.trim() === 'K' ? 0 : Number(grade)))

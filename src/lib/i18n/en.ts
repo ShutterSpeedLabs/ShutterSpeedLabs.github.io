@@ -155,13 +155,10 @@ export const en: Record<string, string> = {
     'home.footer': 'Runs fully in your browser · No accounts · No tracking',
     'home.teacherMaterials': 'Teacher materials',
     'teachers.title': 'Teacher materials',
-    'teachers.lede': 'A worksheet and standards mapping for every simulation: learning objectives, a guided activity, and practice questions with answers. Print this page or share the link to a single section.',
-    'teachers.print': 'Print this page',
-    'ws.open': 'Open simulation',
+    'teachers.lede': 'A worksheet for every simulation: learning goals, a guided activity and 10 questions. Print a copy for your students and one with the answers for yourself.',
     'ws.objectives': 'Learning objectives',
     'ws.activity': 'Guided activity',
     'ws.questions': 'Practice questions',
-    'ws.answer': 'Answer',
   'notes.area-under-curve': `
     <p><strong>What to notice:</strong> each rectangle approximates a thin slice of area.
     As <code>n</code> grows, the rectangles hug the curve and the sum approaches the exact

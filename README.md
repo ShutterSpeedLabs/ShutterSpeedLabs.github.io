@@ -4,7 +4,7 @@ Interactive simulations for kindergarten to Class 12 that run entirely in the br
 No accounts, no backend, no tracking.
 
 The catalog has 55 simulations (math, physics, chemistry, biology and computer science)
-in English and Hindi, each with a worksheet and standards mapping at `/teachers/`.
+in English and Hindi, each with a printable worksheet at `/teachers/`: 10 questions, a student copy and a copy with answers.
 
 ## Stack
 
@@ -38,7 +38,7 @@ src/
     theme.ts                   light and dark mode, including canvas colours
     i18n.ts                    UI strings (en, hi)
     registry.ts                simulation catalog + curriculum tags
-    worksheets.ts              teacher worksheet content
+    worksheets.ts              worksheet content (Hindi in worksheets-hi.ts)
     draw.ts                    shared canvas helpers (axes, curves, arrows)
     render.ts                  KaTeX helper
   pages/home.ts                catalog page logic
@@ -53,7 +53,8 @@ public/                        copied as-is (favicon, 404, .htaccess)
 1. Add `sims/<id>/index.html` pointing at `/src/sims/<id>/main.ts`.
 2. Build the sim in `src/sims/<id>/main.ts` with `SimShell` from `src/lib/shell.ts`.
 3. Register it in `src/lib/registry.ts` (title, grades, curriculum tags).
-4. Add its id to the list in `tests/smoke.spec.ts`.
+4. Add its id to the list in `tests/smoke.spec.ts`, and its worksheet (10 questions) to `worksheets.ts` and
+   `worksheets-hi.ts`. Answers that can be read off the simulation go in `tests/worksheets.spec.ts` too.
 5. Build, run the preview, and take its pictures: `npm run thumbs <id>`.
 
 Draw for a dark stage about 760 × 475 units in size. The shell enlarges the drawing on big

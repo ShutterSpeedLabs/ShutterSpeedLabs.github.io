@@ -1,6 +1,6 @@
 import '../styles/global.css'
 import '../styles/browse.css'
-import { card, CLASSES, classLabel, simCount, simDescription, simTitle, siteFooter, SUBJECTS, subjectLabel, suitsClass, thumbnail, TOPICS } from '../lib/cards'
+import { card, CLASSES, classLabel, searchText, simCount, simTitle, siteFooter, SUBJECTS, subjectLabel, suitsClass, thumbnail, TOPICS } from '../lib/cards'
 import { bindHeader, headerHtml } from '../lib/header'
 import { L, t } from '../lib/i18n'
 import { sims, type SimMeta } from '../lib/registry'
@@ -76,15 +76,6 @@ if (subjectChips.some((chip) => chip.dataset.subject === params.get('subject')))
 // An unknown value leaves a dropdown blank; show everything instead.
 for (const filter of [classFilter, topicFilter]) if (filter.selectedIndex < 0) filter.value = ''
 
-const searchText = new Map(
-  sims.map((sim) => [
-    sim.id,
-    [sim.title, simTitle(sim), sim.description, simDescription(sim), subjectLabel(sim.subject), t(`topic.${sim.topic}`)]
-      .join(' ')
-      .toLowerCase(),
-  ]),
-)
-
 function render(): void {
   const words = search.value.trim().toLowerCase().split(/\s+/)
   // Everything except the subject, so each subject button can say how many it would show.
@@ -92,7 +83,7 @@ function render(): void {
     (sim) =>
       (!topicFilter.value || sim.topic === topicFilter.value) &&
       (!classFilter.value || suitsClass(sim, Number(classFilter.value))) &&
-      words.every((word) => searchText.get(sim.id)!.includes(word)),
+      words.every((word) => searchText(sim).includes(word)),
   )
   const shown = matching.filter((sim) => !subject || sim.subject === subject)
 
