@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { sims as catalog } from '../src/lib/registry'
 import { driveToExtremes, latestFrame, openSim } from './helpers'
 
 const sims = [
@@ -57,6 +58,12 @@ const sims = [
   'place-value',
   'plate-tectonics',
   'shapes',
+  'times-tables',
+  'clock-time',
+  'area-perimeter',
+  'states-of-matter',
+  'day-night',
+  'food-chain',
 ]
 
 for (const id of sims) {
@@ -134,7 +141,7 @@ test('browse pages exist for class, subject and topic', async ({ page }) => {
   await expect(page.locator('.cards .card').first()).toBeVisible()
 
   await page.goto('/subject/chemistry/')
-  await expect(page.locator('.cards .card')).toHaveCount(12)
+  await expect(page.locator('.cards .card')).toHaveCount(catalog.filter((sim) => sim.subject === 'chemistry').length)
 
   await page.goto('/topic/acids-bases/')
   await expect(page.locator('.cards .card')).toHaveCount(2)

@@ -806,4 +806,46 @@ export const en: Record<string, string> = {
     <p>Try: start at 3 and add one side at a time. Which shape do you reach at 8?</p>
     <p><strong>Challenge mode:</strong> build the target number of sides.</p>
   `,
+  'title.times-tables': 'Times Tables',
+  'sub.times-tables': 'See every multiplication as equal rows of dots.',
+  'notes.times-tables': `
+    <p><strong>What to notice:</strong> 3 rows of 5 and 5 rows of 3 have the same number of dots. The numbers at the ends of the rows count in steps, as in the table.</p>
+    <p><strong>Try:</strong> Which numbers can be made as a square, with as many rows as dots in a row?</p>
+    <p><strong>Challenge mode:</strong> make the target number of dots.</p>
+  `,
+  'title.clock-time': 'Clock and Time',
+  'sub.clock-time': 'Move the hands and read the time in numbers and words.',
+  'notes.clock-time': `
+    <p><strong>What to notice:</strong> the short hand moves too. At half past 3 it stands halfway between 3 and 4. The small numbers outside count the minutes in fives.</p>
+    <p><strong>Try:</strong> Drag the long hand once around. How far does the short hand move?</p>
+    <p><strong>Challenge mode:</strong> set the clock to the target time.</p>
+  `,
+  'title.area-perimeter': 'Area and Perimeter',
+  'sub.area-perimeter': 'Stretch a rectangle, count its squares and measure its edge.',
+  'notes.area-perimeter': `
+    <p><strong>What to notice:</strong> area counts the squares inside, perimeter measures the edge around. One can change while the other stays the same.</p>
+    <p><strong>Try:</strong> Keep the perimeter at 16 cm. Which rectangle has the largest area?</p>
+    <p><strong>Challenge mode:</strong> build the rectangle with the target area and perimeter.</p>
+  `,
+  'title.states-of-matter': 'States of Matter',
+  'sub.states-of-matter': 'Warm and cool water and watch its particles.',
+  'notes.states-of-matter': `
+    <p><strong>What to notice:</strong> the number of particles never changes. Only how they move and how close they are changes. The picture is a model: real particles are far smaller and far more.</p>
+    <p><strong>Try:</strong> Stop at exactly 0 °C and at exactly 100 °C. What is special there?</p>
+    <p><strong>Challenge mode:</strong> bring the water to the target state.</p>
+  `,
+  'title.day-night': 'Day and Night',
+  'sub.day-night': 'Turn the Earth and see when a child has day, night, sunrise and sunset.',
+  'notes.day-night': `
+    <p><strong>What to notice:</strong> the Sun stays where it is and the Earth turns. Half of the Earth is always bright. The picture shows a day with 12 hours of light; in summer and winter the length differs. Sizes and distances are not to scale.</p>
+    <p><strong>Try:</strong> Find the hour when the child just turns into the light.</p>
+    <p><strong>Challenge mode:</strong> bring the child to the target time of day.</p>
+  `,
+  'title.food-chain': 'Food Chains',
+  'sub.food-chain': 'Take one living thing away and see what happens to the others.',
+  'notes.food-chain': `
+    <p><strong>What to notice:</strong> a change travels along the whole chain. Fewer hunters means more of what they hunt, and that means less of what is eaten next. In nature many chains join into a food web, so real effects are milder.</p>
+    <p><strong>Try:</strong> Take away each living thing in turn. Which one matters most?</p>
+    <p><strong>Challenge mode:</strong> find out which one to take away to reach the target.</p>
+  `,
 }

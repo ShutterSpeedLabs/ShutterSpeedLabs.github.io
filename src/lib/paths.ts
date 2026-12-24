@@ -10,15 +10,15 @@ export const countryLabel = (country: Country) =>
 
 /** The order in which topics build on each other. */
 const ORDER = [
-  'shapes', 'number-line', 'place-value', 'fractions-lab', 'ratio-percent', 'balance-equations', 'coordinate-plane',
+  'shapes', 'number-line', 'place-value', 'clock-time', 'times-tables', 'area-perimeter', 'fractions-lab', 'ratio-percent', 'balance-equations', 'coordinate-plane',
   'geometry-transformations', 'circle-pi', 'data-distributions', 'probability-lab', 'quadratic-explorer', 'function-transformer',
   'unit-circle', 'derivative-visualizer', 'area-under-curve', 'normal-distribution', 'vectors-matrices', 'fourier-series',
-  'solar-system', 'plate-tectonics', 'force-ramp', 'energy-skate-park', 'circuit-builder', 'optics-bench', 'projectile-motion',
+  'day-night', 'solar-system', 'plate-tectonics', 'force-ramp', 'energy-skate-park', 'circuit-builder', 'optics-bench', 'projectile-motion',
   'collisions-lab', 'rotational-motion', 'pendulum-springs', 'sound-harmonics', 'wave-interference', 'electromagnetic-induction',
   'ac-circuits', 'photoelectric-effect', 'half-life',
-  'atomic-explorer', 'periodic-trends', 'ph-scale', 'balancing-equations', 'carbon-compounds', 'mole-concept', 'molecular-viewer',
+  'states-of-matter', 'atomic-explorer', 'periodic-trends', 'ph-scale', 'balancing-equations', 'carbon-compounds', 'mole-concept', 'molecular-viewer',
   'gas-laws', 'solutions-concentration', 'chemical-equilibrium', 'titration-lab', 'electrolysis-water',
-  'cell-explorer', 'osmosis', 'photosynthesis', 'ecosystem', 'dna-genetics',
+  'food-chain', 'cell-explorer', 'osmosis', 'photosynthesis', 'ecosystem', 'dna-genetics',
   'logic-gates', 'sorting-visualizer', 'neural-network',
 ]
 
@@ -42,7 +42,7 @@ function place(country: Country, entry: string): { ids: string[]; topic: string 
     return { ids: [head.replace('CBSE ', '')], topic: getLocale() === 'hi' ? chapterInHindi(topic) : topic }
   }
   if (country === 'uk') return { ids: ['KS1', 'KS2', 'KS3', 'GCSE', 'A-level'].filter((id) => head.includes(id)), topic }
-  const id = /^(K|1|2)\./.test(entry) ? 'k2' : /^[345]\./.test(entry) ? 'g35' : /^([678]\.|MS-)/.test(entry) ? 'g68' : /^(AP|CSP)/.test(entry) ? 'ap' : 'hs'
+  const id = /^(K|1|2)[.-]/.test(entry) ? 'k2' : /^[345][.-]/.test(entry) ? 'g35' : /^([678]\.|MS-)/.test(entry) ? 'g68' : /^(AP|CSP)/.test(entry) ? 'ap' : 'hs'
   return { ids: [id], topic }
 }
 

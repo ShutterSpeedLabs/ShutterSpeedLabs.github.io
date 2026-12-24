@@ -38,8 +38,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <a class="crumb" href="/teachers/">← ${L('Teacher materials', 'शिक्षक सामग्री')}</a>
       <h1>${L('Make a test paper', 'प्रश्नपत्र बनाएँ')}</h1>
       <p class="lede">${L(
-        'Choose topics and get a printable test with its own answer key, from 550 questions.',
-        'विषय चुनें और उत्तर कुंजी सहित छपने योग्य प्रश्नपत्र पाएँ, 550 प्रश्नों में से।',
+        `Choose topics and get a printable test with its own answer key, from ${sims.length * 10} questions.`,
+        `विषय चुनें और उत्तर कुंजी सहित छपने योग्य प्रश्नपत्र पाएँ, ${sims.length * 10} प्रश्नों में से।`,
       )}</p>
       <h2>1. ${L('Choose the topics', 'विषय चुनें')}</h2>
       ${pickerHtml()}

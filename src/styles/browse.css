@@ -14,6 +14,10 @@
 
 /* Home hero */
 .home-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+.hero-links a { padding: 11px 20px; border: 1px solid var(--line-strong); border-radius: 12px; font-weight: 650; }
+.hero-links a:hover { border-color: var(--accent); }
+.hero-links .cta { color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), var(--violet)); border-color: transparent; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
 .facts strong { color: var(--text); font-size: 18px; }
 .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

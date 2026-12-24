@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { sims } from '../src/lib/registry'
 import { equation, latestFrame, openSim, press, setControls, type Frame, type Point } from './helpers'
 
 const valueOf = (page: Page, id: string) =>
@@ -124,6 +125,41 @@ test.describe('dragging on the picture', () => {
     const { width, height } = await latestFrame(page)
     await drag(page, { x: width / 2, y: height * 0.42 + 10 }, { x: 34, y: height * 0.42 + 10 })
     expect(await valueOf(page, 'ph')).toBe(0)
+  })
+
+  test('the simulations for young classes', async ({ page }) => {
+    await openSim(page, 'times-tables')
+    let frame = await latestFrame(page)
+    const cell = frame.arcs[1].x - frame.arcs[0].x
+    const corner = handles(frame).at(-1)!
+    await drag(page, corner, { x: corner.x + cell * 2, y: corner.y - cell })
+    expect(await equation(page)).toContain('3 \\times 8 = 24')
+
+    await openSim(page, 'area-perimeter')
+    await drag(page, handles(await latestFrame(page))[0], { x: 5000, y: 5000 })
+    expect(await equation(page)).toContain('= 96')
+
+    // Turning the long hand forward past 12 moves the hour on, and back again.
+    await openSim(page, 'clock-time')
+    await setControls(page, { hour: 12, minute: 55 })
+    const minute = async () => handles(await latestFrame(page)).at(-1)!
+    frame = await latestFrame(page)
+    const face = frame.arcs.reduce((a, b) => (b.r > a.r ? b : a))
+    const reach = Math.hypot((await minute()).x - face.x, (await minute()).y - face.y)
+    await drag(page, await minute(), { x: face.x + reach * 0.5, y: face.y - reach * 0.87 })
+    expect(await equation(page)).toContain('1{:}05')
+    await drag(page, await minute(), { x: face.x - reach * 0.5, y: face.y - reach * 0.87 })
+    expect(await equation(page)).toContain('12{:}55')
+
+    await openSim(page, 'day-night')
+    await setControls(page, { hour: 12 })
+    frame = await latestFrame(page)
+    // The child's head is the last circle of 8; the Earth is centred on the white dot of the pole.
+    const pole = frame.arcs.find((arc) => arc.r === 3)!
+    const head = frame.arcs.find((arc) => arc.r === 8)!
+    expect(head.x).toBeLessThan(pole.x)
+    await drag(page, { x: head.x + 6, y: head.y }, { x: pole.x, y: pole.y + 60 })
+    expect(await equation(page)).toContain('sunset')
   })
 
   test('tapping switches, elements and organelles', async ({ page }) => {
@@ -259,22 +295,23 @@ test.describe('home page', () => {
   test('filters combine, show counts and survive a reload', async ({ page }) => {
     await page.goto('/')
     await page.locator('.filter-chip', { hasText: 'Biology' }).click()
-    await expect(page.locator('#cards-grid a.card')).toHaveCount(5)
+    const biology = sims.filter((sim) => sim.subject === 'biology').length
+    await expect(page.locator('#cards-grid a.card')).toHaveCount(biology)
     await page.selectOption('#class-filter', '6')
     const count = await page.locator('#cards-grid a.card').count()
-    expect(count).toBeLessThan(5)
+    expect(count).toBeLessThan(biology)
     await expect(page.locator('.filter-chip', { hasText: 'Biology' })).toContainText(String(count))
     await expect(page).toHaveURL(/subject=biology&class=6/)
     await page.reload()
     await expect(page.locator('#cards-grid a.card')).toHaveCount(count)
     await page.locator('#clear-filters').click()
-    await expect(page.locator('#cards-grid a.card')).toHaveCount(55)
+    await expect(page.locator('#cards-grid a.card')).toHaveCount(sims.length)
   })
 
   test('every card has a picture in both themes', async ({ page }) => {
     await page.goto('/')
     const ids = await page.locator('#cards-grid img').evaluateAll((images) => images.map((img) => (img as HTMLImageElement).dataset.thumb!))
-    expect(ids).toHaveLength(55)
+    expect(ids).toHaveLength(sims.length)
     for (const id of ids) for (const theme of ['dark', 'light']) expect(existsSync(`public/thumbs/${theme}/${id}.webp`), `${theme}/${id}`).toBe(true)
     const first = page.locator('.showcase img').first()
     await expect.poll(() => first.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(480)

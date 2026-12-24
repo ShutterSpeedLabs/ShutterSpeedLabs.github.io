@@ -18,6 +18,10 @@ app.innerHTML = `
         <p class="eyebrow">${t('home.eyebrow')}</p>
         <h1>${t('home.title')}</h1>
         <p class="lede">${t('home.lede')}</p>
+        <p class="hero-links">
+          <a class="cta" href="/learn/">${L('Find my class', 'मेरी कक्षा खोजें')}</a>
+          <a href="/teachers/">${L('Tools for teachers', 'शिक्षकों के लिए')}</a>
+        </p>
         <ul class="facts">
           <li><strong>${sims.length}</strong> ${L('simulations', 'सिमुलेशन')}</li>
           <li><strong>${SUBJECTS.length}</strong> ${L('subjects', 'विषय')}</li>

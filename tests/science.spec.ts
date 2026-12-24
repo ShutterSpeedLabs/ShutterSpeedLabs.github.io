@@ -322,6 +322,38 @@ test.describe('live readouts', () => {
   })
 })
 
+test.describe('young classes', () => {
+  test('particles: same number in every state, close together until they are a gas', async ({ page }) => {
+    await openSim(page, 'states-of-matter')
+    const spread = async (temp: number) => {
+      await setControls(page, { temp })
+      await page.waitForTimeout(2500)
+      const { arcs } = await latestFrame(page)
+      const size = arcs[0].r
+      const particles = arcs.filter((arc) => Math.abs(arc.r - size) < 0.01)
+      expect(particles).toHaveLength(48)
+      const heights = particles.map((p) => p.y)
+      return (Math.max(...heights) - Math.min(...heights)) / size
+    }
+    const [solid, liquid, gas] = [await spread(-10), await spread(50), await spread(115)]
+    expect(liquid).toBeLessThan(solid)
+    expect(gas).toBeGreaterThan(solid * 1.5)
+  })
+
+  test('food chain: a change runs through every link', async ({ page }) => {
+    await openSim(page, 'food-chain')
+    const words = async (removed: string) => {
+      await setControls(page, { removed })
+      return (await latestFrame(page)).texts.map(({ text }) => text.match(/^(more|fewer|gone)/)?.[1]).filter(Boolean)
+    }
+    expect(await words('none')).toEqual([])
+    expect(await words('0')).toEqual(['gone', 'fewer', 'fewer', 'fewer'])
+    expect(await words('1')).toEqual(['more', 'gone', 'fewer', 'fewer'])
+    expect(await words('2')).toEqual(['fewer', 'more', 'gone', 'fewer'])
+    expect(await words('3')).toEqual(['more', 'fewer', 'more', 'gone'])
+  })
+})
+
 test('challenge targets can always be reached', async ({ page }) => {
   const targets = async (id: string, pattern: RegExp) => {
     await openSim(page, id)

@@ -3,8 +3,21 @@
 Interactive simulations for kindergarten to Class 12 that run entirely in the browser.
 No accounts, no backend, no tracking.
 
-The catalog has 55 simulations (math, physics, chemistry, biology and computer science)
-in English and Hindi, each with a printable worksheet at `/teachers/`: 10 questions, a student copy and a copy with answers.
+The catalog has 61 simulations (math, physics, chemistry, biology and computer science)
+in English and Hindi. Beside every simulation there is a guide, five practice questions and a challenge.
+
+For students:
+
+- `/learn/`: simulations in learning order for a class (CBSE, US, UK)
+- `/progress/`: stars and scores, saved only in the browser
+
+For teachers:
+
+- `/teachers/`: for every simulation a worksheet, the same with answers, and a 40-minute lesson plan
+- `/teachers/test/`: printable tests with an answer key
+- `/teachers/homework/`: homework as a link or QR code. Students send their result back as a link; the
+  data is in the part after `#`, which browsers never send to the server
+- Fullscreen on a simulation: a pen, a timer, and hidden results
 
 ## Stack
 
@@ -28,7 +41,7 @@ npm run thumbs  # retake the catalog pictures (needs a build and a running previ
 
 ```
 index.html                     catalog page
-teachers/index.html            worksheets + standards mapping
+teachers/, learn/, ...         one HTML entry per page (made by scripts/sync-browse.mjs)
 sims/<id>/index.html           one HTML entry per simulation
 src/
   lib/
@@ -39,10 +52,17 @@ src/
     i18n.ts                    UI strings (en, hi)
     registry.ts                simulation catalog + curriculum tags
     worksheets.ts              worksheet content (Hindi in worksheets-hi.ts)
+    quiz.ts, guides.ts,        practice options, guided steps, and lesson openings with
+      plans.ts                 common mistakes, in both languages
+    progress.ts                stars and scores in the browser
+    homework.ts, results.ts    homework links, result links and the teacher's class list
+    paths.ts                   the learning order behind /learn/
+    test-paper.ts              picks questions for a test
+    board.ts, mask.ts          classroom tools in fullscreen
     draw.ts                    shared canvas helpers (axes, curves, arrows)
     render.ts                  KaTeX helper
   pages/home.ts                catalog page logic
-  pages/teachers.ts            teacher materials page
+  pages/                       one file for each other page
   sims/<id>/main.ts            simulation logic
   styles/global.css            shared styles
 public/                        copied as-is (favicon, 404, .htaccess)
@@ -53,8 +73,10 @@ public/                        copied as-is (favicon, 404, .htaccess)
 1. Add `sims/<id>/index.html` pointing at `/src/sims/<id>/main.ts`.
 2. Build the sim in `src/sims/<id>/main.ts` with `SimShell` from `src/lib/shell.ts`.
 3. Register it in `src/lib/registry.ts` (title, grades, curriculum tags).
-4. Add its id to the list in `tests/smoke.spec.ts`, and its worksheet (10 questions) to `worksheets.ts` and
-   `worksheets-hi.ts`. Answers that can be read off the simulation go in `tests/worksheets.spec.ts` too.
+4. Add its id to the list in `tests/smoke.spec.ts` and to the learning order in `paths.ts`, and its content:
+   10 questions in `worksheets.ts` and `worksheets-hi.ts`, 5 with options in `quiz.ts`, 3 steps in `guides.ts`
+   and a lesson opening with 2 common mistakes in `plans.ts`. The tests list anything that is missing.
+   Answers that can be read off the simulation go in `tests/worksheets.spec.ts` too.
 5. Build, run the preview, and take its pictures: `npm run thumbs <id>`.
 
 Draw for a dark stage about 760 × 475 units in size. The shell enlarges the drawing on big
@@ -135,7 +157,6 @@ Wave 3 – physics (complete):
 - [x] Pendulum & Springs
 - [x] Sound & Harmonics
 
-Teacher kits (worksheet + standards mapping) ship with each sim at `/teachers/`.
 
 ## License
 

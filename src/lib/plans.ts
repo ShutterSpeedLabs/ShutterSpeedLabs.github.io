@@ -392,4 +392,46 @@ export const plans: Record<string, Plan> = {
       { wrong: ['A bigger shape has more corners.', 'बड़ी आकृति में अधिक कोने होते हैं।'], right: ['Only the size changes. Count again to check.', 'केवल आकार बदलता है। फिर से गिनकर देखें।'] },
     ],
   },
+  'times-tables': {
+    open: ['Eggs come in trays with equal rows. How can you count them without counting every egg?', 'अंडे बराबर पंक्तियों वाली ट्रे में आते हैं। हर अंडा गिने बिना उन्हें कैसे गिनेंगे?'],
+    mistakes: [
+      { wrong: ['3 × 4 means 3 + 4.', '3 × 4 का अर्थ 3 + 4 है।'], right: ['It means 3 rows of 4: 4 + 4 + 4.', 'इसका अर्थ है 4 की 3 पंक्तियाँ: 4 + 4 + 4।'] },
+      { wrong: ['You must learn 7 × 3 and 3 × 7 separately.', '7 × 3 और 3 × 7 अलग-अलग याद करने होते हैं।'], right: ['They are the same rectangle, turned. Learn one and you know both.', 'वे एक ही आयत हैं, घुमाया हुआ। एक याद है तो दोनों याद हैं।'] },
+    ],
+  },
+  'clock-time': {
+    open: ['How would you know that it is time for lunch if there were no phones?', 'यदि फ़ोन न हों, तो कैसे पता चलेगा कि खाने का समय हो गया?'],
+    mistakes: [
+      { wrong: ['When the long hand is on 3 it is 3 minutes past.', 'लंबी सुई 3 पर हो तो 3 मिनट हुए हैं।'], right: ['Each number stands for 5 minutes, so it is 15 minutes past.', 'हर अंक 5 मिनट का है, इसलिए 15 मिनट हुए हैं।'] },
+      { wrong: ['At 5:45 the short hand points at 5.', '5:45 पर छोटी सुई 5 पर होती है।'], right: ['It is almost at 6, because it moves all the time.', 'वह लगभग 6 पर होती है, क्योंकि वह लगातार चलती है।'] },
+    ],
+  },
+  'area-perimeter': {
+    open: ['You want to put a carpet in a room and a border along its walls. What do you measure for each?', 'आप कमरे में कालीन और दीवारों के साथ किनारी लगाना चाहते हैं। दोनों के लिए क्या नापेंगे?'],
+    mistakes: [
+      { wrong: ['A larger perimeter always means a larger area.', 'बड़ा परिमाप यानी हमेशा बड़ा क्षेत्रफल।'], right: ['Compare 7 × 1 and 4 × 3: the perimeters are 16 and 14, but the areas are 7 and 12.', '7 × 1 और 4 × 3 की तुलना करें: परिमाप 16 और 14, पर क्षेत्रफल 7 और 12 हैं।'] },
+      { wrong: ['Area is found by adding the sides.', 'क्षेत्रफल भुजाओं को जोड़ने से मिलता है।'], right: ['Adding the sides gives the perimeter. For area, multiply.', 'भुजाएँ जोड़ने से परिमाप मिलता है। क्षेत्रफल के लिए गुणा करें।'] },
+    ],
+  },
+  'states-of-matter': {
+    open: ['Where does a puddle go after the rain?', 'बारिश के बाद पानी का गड्ढा कहाँ चला जाता है?'],
+    mistakes: [
+      { wrong: ['Particles stop moving in a solid.', 'ठोस में कण हिलना बंद कर देते हैं।'], right: ['They still shake in their places.', 'वे अपनी जगह पर कंपन करते रहते हैं।'] },
+      { wrong: ['The bubbles in boiling water are air.', 'उबलते पानी के बुलबुले हवा होते हैं।'], right: ['They are water that has become a gas.', 'वे गैस बन चुका पानी हैं।'] },
+    ],
+  },
+  'day-night': {
+    open: ['Where is the Sun when it is night here?', 'जब यहाँ रात होती है, तब सूर्य कहाँ होता है?'],
+    mistakes: [
+      { wrong: ['The Sun goes around the Earth every day.', 'सूर्य हर दिन पृथ्वी के चारों ओर घूमता है।'], right: ['The Earth turns. The Sun only seems to move.', 'पृथ्वी घूमती है। सूर्य केवल चलता हुआ लगता है।'] },
+      { wrong: ['Night comes when the Moon covers the Sun.', 'चंद्रमा सूर्य को ढक ले तो रात होती है।'], right: ['Night is our side of the Earth turned away from the Sun.', 'रात तब होती है जब पृथ्वी का हमारा भाग सूर्य से दूसरी ओर होता है।'] },
+    ],
+  },
+  'food-chain': {
+    open: ['What did you eat today? Where did its energy come from in the end?', 'आज आपने क्या खाया? उसकी ऊर्जा अंत में कहाँ से आई?'],
+    mistakes: [
+      { wrong: ['The arrow shows who eats whom, from left to right.', 'तीर बाएँ से दाएँ दिखाता है कि कौन किसे खाता है।'], right: ['It points from the food to the eater, the way the energy goes.', 'वह भोजन से खाने वाले की ओर जाता है, जिस ओर ऊर्जा जाती है।'] },
+      { wrong: ['If one animal disappears, only its hunter notices.', 'एक जंतु न रहे तो केवल उसके शिकारी पर असर होता है।'], right: ['Every link changes. Take one away and watch the others.', 'हर कड़ी बदलती है। एक को हटाएँ और बाकी को देखें।'] },
+    ],
+  },
 }

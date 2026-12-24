@@ -77,7 +77,7 @@ function sheetHtml(sim: SimMeta, shown: Copy): string {
       </nav>
       <button type="button" class="primary" id="print">${L('Print', 'प्रिंट करें')}</button>
     </div>
-    <article class="ws ${shown === 'plan' ? 'with-answers plan' : answers ? 'with-answers' : suitsClass(sim, 1) ? 'young' : ''}">
+    <article class="ws ${shown === 'plan' ? 'with-answers plan' : answers ? 'with-answers' : [1, 2, 3].some((n) => suitsClass(sim, n)) ? 'young' : ''}">
       <header class="ws-head">
         <div>
           <p class="ws-brand"><img src="/owl.svg" alt="" width="22" height="22" /> Kautuhal · ${subjectLabel(sim.subject)} · ${t('home.grades')} ${sim.grades}</p>

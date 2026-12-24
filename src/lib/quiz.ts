@@ -1433,4 +1433,167 @@ export const quiz: Record<string, QuizItem[]> = {
       en: ['6', '3', '5', '8'],
     },
   ],
+  'times-tables': [
+    {
+      q: 0,
+      en: ['24', '10', '20', '28'],
+      show: 'rows=4,cols=6',
+    },
+    {
+      q: 2,
+      en: ['20 and 25', '16 and 17', '25 and 35', '20 and 30'],
+      hi: ['20 और 25', '16 और 17', '25 और 35', '20 और 30'],
+    },
+    {
+      q: 3,
+      en: ['Yes, both are 21', 'No, 7 × 3 is bigger', 'No, 3 × 7 is bigger', 'Yes, both are 10'],
+      hi: ['हाँ, दोनों 21 हैं', 'नहीं, 7 × 3 बड़ा है', 'नहीं, 3 × 7 बड़ा है', 'हाँ, दोनों 10 हैं'],
+      show: 'rows=7,cols=3',
+    },
+    {
+      q: 5,
+      en: ['3 × 6', '6 + 3', '6 × 6', '6 × 18'],
+    },
+    {
+      q: 9,
+      en: ['8', '7', '9', '49'],
+      show: 'rows=7,cols=8',
+    },
+  ],
+  'clock-time': [
+    {
+      q: 0,
+      en: ['60', '100', '24', '12'],
+    },
+    {
+      q: 2,
+      en: ['4:00', '12:20', '4:12', '12:04'],
+      show: 'hour=4,minute=0',
+    },
+    {
+      q: 4,
+      en: ['7:30', '6:30', '7:15', '7:50'],
+      show: 'hour=7,minute=30',
+    },
+    {
+      q: 5,
+      en: ['Quarter to 10', 'Quarter past 9', 'Quarter to 9', 'Half past 9'],
+      hi: ['पौने 10', 'सवा 9', 'पौने 9', 'साढ़े 9'],
+      show: 'hour=9,minute=45',
+    },
+    {
+      q: 9,
+      en: ['12:10', '11:70', '12:20', '11:30'],
+    },
+  ],
+  'area-perimeter': [
+    {
+      q: 0,
+      en: ['The edge all the way around', 'The space inside', 'The longest side', 'The number of corners'],
+      hi: ['चारों ओर का किनारा', 'भीतर की जगह', 'सबसे लंबी भुजा', 'कोनों की संख्या'],
+    },
+    {
+      q: 1,
+      en: ['24 cm²', '20 cm²', '10 cm²', '48 cm²'],
+      show: 'length=6,width=4',
+    },
+    {
+      q: 2,
+      en: ['20 cm', '24 cm', '10 cm', '48 cm'],
+      show: 'length=6,width=4',
+    },
+    {
+      q: 5,
+      en: ['22 m', '24 m', '11 m', '38 m'],
+    },
+    {
+      q: 9,
+      en: ['It becomes 4 times as large', 'It doubles', 'It stays the same', 'It becomes 8 times as large'],
+      hi: ['वह 4 गुना होता है', 'वह दोगुना होता है', 'वह वही रहता है', 'वह 8 गुना होता है'],
+    },
+  ],
+  'states-of-matter': [
+    {
+      q: 1,
+      en: ['0 °C', '100 °C', '25 °C', '−20 °C'],
+      show: 'temp=0',
+    },
+    {
+      q: 2,
+      en: ['100 °C', '0 °C', '50 °C', '37 °C'],
+      show: 'temp=100',
+    },
+    {
+      q: 3,
+      en: ['A liquid', 'A solid', 'A gas', 'All three'],
+      hi: ['द्रव', 'ठोस', 'गैस', 'तीनों'],
+      show: 'temp=25',
+    },
+    {
+      q: 5,
+      en: ['They shake in their places', 'They do not move at all', 'They fly around', 'They slide past each other'],
+      hi: ['वे अपनी जगह पर कंपन करते हैं', 'वे बिल्कुल नहीं हिलते', 'वे चारों ओर उड़ते हैं', 'वे एक-दूसरे से सरकते हैं'],
+    },
+    {
+      q: 7,
+      en: ['Into the air, as a gas', 'Into the cloth, as ice', 'It disappears', 'Into the Sun'],
+      hi: ['गैस बनकर हवा में', 'बर्फ़ बनकर कपड़े में', 'वह मिट जाता है', 'सूर्य में'],
+    },
+  ],
+  'day-night': [
+    {
+      q: 0,
+      en: ['24 hours', '12 hours', '7 days', '365 days'],
+      hi: ['24 घंटे', '12 घंटे', '7 दिन', '365 दिन'],
+    },
+    {
+      q: 1,
+      en: ['Our side is turned away from the Sun', 'The Sun switches off', 'Clouds cover the Sun', 'The Moon covers the Sun'],
+      hi: ['हमारा भाग सूर्य से दूसरी ओर होता है', 'सूर्य बुझ जाता है', 'बादल सूर्य को ढक लेते हैं', 'चंद्रमा सूर्य को ढक लेता है'],
+    },
+    {
+      q: 2,
+      en: ['In the east', 'In the west', 'In the north', 'In the south'],
+      hi: ['पूर्व में', 'पश्चिम में', 'उत्तर में', 'दक्षिण में'],
+    },
+    {
+      q: 4,
+      en: ['Midnight', 'Noon too', 'Sunrise', 'Sunset'],
+      hi: ['आधी रात', 'वहाँ भी दोपहर', 'सूर्योदय', 'सूर्यास्त'],
+    },
+    {
+      q: 5,
+      en: ['Around noon', 'At sunrise', 'At sunset', 'At midnight'],
+      hi: ['दोपहर के आसपास', 'सूर्योदय पर', 'सूर्यास्त पर', 'आधी रात को'],
+      show: 'hour=12',
+    },
+  ],
+  'food-chain': [
+    {
+      q: 1,
+      en: ['Is eaten by', 'Eats', 'Runs to', 'Is bigger than'],
+      hi: ['इसे खाता है', 'यह खाता है', 'उसकी ओर दौड़ता है', 'उससे बड़ा है'],
+    },
+    {
+      q: 2,
+      en: ['Plants make their own food', 'Plants are green', 'Plants cannot run', 'Plants are the biggest'],
+      hi: ['पौधे अपना भोजन बनाते हैं', 'पौधे हरे होते हैं', 'पौधे दौड़ नहीं सकते', 'पौधे सबसे बड़े होते हैं'],
+    },
+    {
+      q: 3,
+      en: ['A herbivore', 'A predator', 'A producer', 'A carnivore'],
+      hi: ['शाकाहारी', 'परभक्षी', 'उत्पादक', 'मांसाहारी'],
+    },
+    {
+      q: 5,
+      en: ['They become more', 'They become fewer', 'Nothing changes', 'They all leave too'],
+      hi: ['वे बढ़ जाते हैं', 'वे घट जाते हैं', 'कुछ नहीं बदलता', 'वे भी सब चले जाते हैं'],
+      show: 'habitat=grassland,removed=2',
+    },
+    {
+      q: 6,
+      en: ['They all become fewer', 'They all become more', 'Only the fox is hungry', 'Nothing happens'],
+      hi: ['सभी घट जाते हैं', 'सभी बढ़ जाते हैं', 'केवल लोमड़ी भूखी रहती है', 'कुछ नहीं होता'],
+    },
+  ],
 }

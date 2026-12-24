@@ -943,4 +943,106 @@ export const guides: Record<string, GuideStep[]> = {
       see: ['It will look rounder and rounder, like a circle.', 'वह और गोल होती जाएगी, वृत्त जैसी।'],
     },
   ],
+  'times-tables': [
+    {
+      set: 'rows=3,cols=5',
+      ask: ['There are 3 rows with 5 dots each. Read the numbers at the ends of the rows.', '5-5 बिंदुओं की 3 पंक्तियाँ हैं। पंक्तियों के अंत की संख्याएँ पढ़ें।'],
+      see: ['5, 10, 15. So 3 × 5 = 15.', '5, 10, 15। यानी 3 × 5 = 15।'],
+    },
+    {
+      set: 'rows=5,cols=3',
+      ask: ['Now there are 5 rows of 3. Is the number of dots different?', 'अब 3 की 5 पंक्तियाँ हैं। क्या बिंदुओं की संख्या बदली?'],
+      see: ['No. It is still 15. The picture is only turned.', 'नहीं। अब भी 15 हैं। चित्र केवल घूम गया है।'],
+    },
+    {
+      set: 'rows=6,cols=6',
+      ask: ['This is 6 × 6. What shape do the dots make?', 'यह 6 × 6 है। बिंदु कौन सी आकृति बनाते हैं?'],
+      see: ['A square with 36 dots. Numbers like 36 are called square numbers.', '36 बिंदुओं का वर्ग। 36 जैसी संख्याओं को वर्ग संख्या कहते हैं।'],
+    },
+  ],
+  'clock-time': [
+    {
+      set: 'hour=5,minute=0',
+      ask: ['The long hand points to 12. What time is it?', 'लंबी सुई 12 पर है। क्या समय हुआ है?'],
+      see: ["5 o'clock. The short hand shows the hour.", '5 बजे। छोटी सुई घंटा बताती है।'],
+    },
+    {
+      set: 'hour=5,minute=30',
+      ask: ['Now the long hand is on 6. Where is the short hand?', 'अब लंबी सुई 6 पर है। छोटी सुई कहाँ है?'],
+      see: ['Halfway between 5 and 6. It is half past 5.', '5 और 6 के ठीक बीच। साढ़े 5 बजे हैं।'],
+    },
+    {
+      set: 'hour=5,minute=45',
+      ask: ['The time is 5:45. How many minutes are left until 6?', 'समय 5:45 है। 6 बजने में कितने मिनट हैं?'],
+      see: ['15. That is why we say quarter to 6.', '15। इसीलिए इसे पौने 6 कहते हैं।'],
+    },
+  ],
+  'area-perimeter': [
+    {
+      set: 'length=5,width=3',
+      ask: ['Count the squares inside. Can you find the number faster?', 'भीतर के वर्ग गिनें। क्या यह संख्या जल्दी मिल सकती है?'],
+      see: ['15. It is 5 × 3, five in each of three rows.', '15। यह 5 × 3 है: तीन पंक्तियाँ, हर एक में पाँच।'],
+    },
+    {
+      set: 'length=6,width=2',
+      ask: ['Here the area is 12. Look at the perimeter. Then try 4 by 3.', 'यहाँ क्षेत्रफल 12 है। परिमाप देखें। फिर 4 और 3 आज़माएँ।'],
+      see: ['The area stays 12, but the perimeter drops from 16 to 14 cm.', 'क्षेत्रफल 12 ही रहता है, पर परिमाप 16 से 14 cm हो जाता है।'],
+    },
+    {
+      set: 'length=4,width=4',
+      ask: ['This is a square. Try other shapes with a perimeter of 16 cm. Which has the largest area?', 'यह वर्ग है। 16 cm परिमाप के दूसरे आयत बनाएँ। किसका क्षेत्रफल सबसे बड़ा है?'],
+      see: ['The square, with 16 cm².', 'वर्ग का, 16 cm²।'],
+    },
+  ],
+  'states-of-matter': [
+    {
+      set: 'temp=-10',
+      ask: ['It is −10 °C. Do the particles of ice move?', 'तापमान −10 °C है। क्या बर्फ़ के कण हिलते हैं?'],
+      see: ['Yes. They shake, but each stays in its place.', 'हाँ। वे कंपन करते हैं, पर अपनी जगह पर रहते हैं।'],
+    },
+    {
+      set: 'temp=25',
+      ask: ['Now it is 25 °C. What shape does the water take?', 'अब 25 °C है। पानी कौन सा आकार लेता है?'],
+      see: ['It spreads over the bottom of the box. The particles slide but stay close.', 'वह डिब्बे के तल में फैल जाता है। कण सरकते हैं, पर पास-पास रहते हैं।'],
+    },
+    {
+      set: 'temp=110',
+      ask: ['At 110 °C, where are the particles?', '110 °C पर कण कहाँ हैं?'],
+      see: ['Everywhere in the box. They fly fast and far apart. This is a gas.', 'डिब्बे में हर जगह। वे तेज़ और दूर-दूर उड़ते हैं। यह गैस है।'],
+    },
+  ],
+  'day-night': [
+    {
+      set: 'hour=12',
+      ask: ['The child is on the side facing the Sun. What time of day is it?', 'बच्चा सूर्य की ओर वाले भाग में है। दिन का कौन सा समय है?'],
+      see: ['Noon. The Sun is high in the sky.', 'दोपहर। सूर्य आकाश में ऊँचा है।'],
+    },
+    {
+      set: 'hour=0',
+      ask: ['Now the child is on the other side. Why is it dark?', 'अब बच्चा दूसरी ओर है। अँधेरा क्यों है?'],
+      see: ['The Earth itself blocks the sunlight. It is midnight.', 'पृथ्वी स्वयं सूर्य का प्रकाश रोकती है। आधी रात है।'],
+    },
+    {
+      set: 'hour=6',
+      ask: ['It is 6 in the morning. Where does the Sun appear?', 'सुबह के 6 बजे हैं। सूर्य कहाँ दिखता है?'],
+      see: ['In the east, low in the sky. The child is just turning into the light.', 'पूर्व में, नीचे। बच्चा अभी उजाले में आ रहा है।'],
+    },
+  ],
+  'food-chain': [
+    {
+      set: 'habitat=grassland,removed=none',
+      ask: ['Read the chain from the left. Who eats the grasshopper?', 'शृंखला को बाईं ओर से पढ़ें। टिड्डे को कौन खाता है?'],
+      see: ['The frog. And the snake eats the frog.', 'मेंढक। और साँप मेंढक को खाता है।'],
+    },
+    {
+      set: 'habitat=grassland,removed=3',
+      ask: ['The snakes are gone. Who has more and who has fewer now?', 'साँप नहीं रहे। अब कौन अधिक है और कौन कम?'],
+      see: ['More frogs, so fewer grasshoppers, so more grass.', 'मेंढक अधिक, इसलिए टिड्डे कम, इसलिए घास अधिक।'],
+    },
+    {
+      set: 'habitat=ocean,removed=0',
+      ask: ['In the ocean the algae are gone. Why does even the shark suffer?', 'महासागर में शैवाल नहीं रहे। शार्क को भी नुकसान क्यों होता है?'],
+      see: ['Its food depends on the algae: no algae, no shrimp, no fish.', 'उसका भोजन शैवाल पर निर्भर है: शैवाल नहीं, तो झींगे नहीं, मछली नहीं।'],
+    },
+  ],
 }

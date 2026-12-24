@@ -235,6 +235,36 @@ const READINGS: Record<string, [settings: string, shows: string][]> = {
     ['kf=0.6,kr=0.3', '=2.00'],
     ['kf=1.2,kr=0.6', '=2.00'],
   ],
+  'times-tables': [
+    ['rows=4,cols=6', '4times6=24'],
+    ['rows=5,cols=3', '5times3=15'],
+    ['rows=7,cols=3', '7times3=21'],
+    ['rows=8,cols=1', '8times1=8'],
+    ['rows=7,cols=8', '7times8=56'],
+  ],
+  'clock-time': [
+    ['hour=4,minute=0', "4o'clock"],
+    ['hour=7,minute=30', '7{:}30 halfpast7'],
+    ['hour=9,minute=45', 'quarterto10'],
+  ],
+  'area-perimeter': [
+    ['length=6,width=4', 'area=6times4=24'],
+    ['length=6,width=4', 'Perimeter=20cm'],
+    ['length=5,width=5', 'Area=25cm²'],
+    ['length=5,width=4', 'Area=20cm²'],
+  ],
+  'states-of-matter': [
+    ['temp=0', 'meltingpoint'],
+    ['temp=100', 'boilingpoint'],
+    ['temp=25', 'liquid(water)'],
+  ],
+  'day-night': [
+    ['hour=12', 'noon'],
+    ['hour=18', 'sunset'],
+  ],
+  'food-chain': [
+    ['habitat=grassland,removed=2', 'more▲'],
+  ],
 }
 
 const plain = (tex: string) =>

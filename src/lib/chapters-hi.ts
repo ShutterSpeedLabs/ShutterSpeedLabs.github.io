@@ -59,6 +59,15 @@ const HINDI: Record<string, string> = {
   Numbers: 'संख्याएँ',
   'Geography – Distribution of Oceans and Continents': 'भूगोल – महासागरों और महाद्वीपों का वितरण',
   'Shapes and Space': 'आकृतियाँ और स्थान',
+  Multiplication: 'गुणा',
+  Time: 'समय',
+  Perimeter: 'परिमाप',
+  'Area and Perimeter': 'क्षेत्रफल और परिमाप',
+  'Solids, Liquids and Gases': 'ठोस, द्रव और गैस',
+  'Matter in Our Surroundings': 'हमारे आस-पास के पदार्थ',
+  'Day and Night': 'दिन और रात',
+  'Geography – Motions of the Earth': 'भूगोल – पृथ्वी की गतियाँ',
+  'Food Chains': 'आहार शृंखला',
 }
 
 export const chapterInHindi = (chapter: string) => HINDI[chapter] ?? chapter
