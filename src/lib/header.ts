@@ -12,7 +12,7 @@ export const ICONS = {
   expand: icon('<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>'),
 }
 
-type Section = 'home' | 'browse' | 'teachers'
+type Section = 'home' | 'browse' | 'progress' | 'teachers'
 
 /** The header every page shares. Call bindHeader() once it is in the document. */
 export function headerHtml(current?: Section): string {
@@ -27,6 +27,7 @@ export function headerHtml(current?: Section): string {
       <nav class="top-nav" id="site-nav" aria-label="${L('Main', 'मुख्य')}">
         ${link('home', '/', t('home.simulations'))}
         ${link('browse', '/browse/', t('browse.title'))}
+        ${link('progress', '/progress/', L('My progress', 'मेरी प्रगति'))}
         ${link('teachers', '/teachers/', t('home.teacherMaterials'))}
       </nav>
       <div class="header-tools">

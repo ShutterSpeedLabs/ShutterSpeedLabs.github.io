@@ -308,7 +308,7 @@ export const worksheets: Record<string, Worksheet> = {
       ['Rotate the point (−3, −1) by 90° anticlockwise about the origin.', '(1, −3), using (x, y) → (−y, x).'],
       ['Reflect a shape in the x-axis and then in the y-axis. Which single rotation does the same?', '180° about the origin: (x, y) → (−x, −y).'],
       ['The corners of a triangle are (−3, −1), (−1, 2) and (1, −1). What is its area?', '½ × 4 × 3 = 6 square units.'],
-      ['The same triangle is scaled by 2. What is its new area?', '6 × 2² = 24 square units.'],
+      ['A triangle has an area of 6. It is scaled by 2. What is its new area?', '6 × 2² = 24 square units.'],
     ],
   },
   'probability-lab': {
@@ -405,8 +405,8 @@ export const worksheets: Record<string, Worksheet> = {
       ['When is kinetic energy lost?', 'Whenever e < 1; it becomes heat, sound and deformation.'],
       ['Is momentum ever lost?', 'No: total momentum is conserved in every collision here.'],
       ['A 2 kg cart at 4 m/s hits a 2 kg cart at rest, with e = 1. What happens?', 'The first cart stops. The second moves off at 4 m/s.'],
-      ['The same two carts collide with e = 0. Find their final speed.', '8 ÷ 4 = 2 m/s, moving together.'],
-      ['How much kinetic energy is lost in that e = 0 collision?', 'Before: 16 J. After: ½ × 4 × 2² = 8 J. So 8 J is lost.'],
+      ['A 2 kg cart at 4 m/s hits a 2 kg cart at rest, with e = 0. Find their final speed.', '8 ÷ 4 = 2 m/s, moving together.'],
+      ['A 2 kg cart at 4 m/s hits and sticks to a 2 kg cart at rest. How much kinetic energy is lost?', 'Before: 16 J. After: ½ × 4 × 2² = 8 J. So 8 J is lost.'],
       ['2 kg moves at 4 m/s and 4 kg moves at −2 m/s. What is the total momentum?', '2 × 4 + 4 × (−2) = 0.'],
       ['How does an airbag make a crash safer?', 'It makes the stop last longer. The same change in momentum then needs a smaller force.'],
     ],
@@ -740,7 +740,7 @@ export const worksheets: Record<string, Worksheet> = {
     ],
     questions: [
       ['w₁ = 1, w₂ = 1 and b = −1.5. What is the output when both inputs are 1?', '1 + 1 − 1.5 = 0.5. This is not negative, so the output is 1.'],
-      ['With the same weights, what is the output for inputs 1 and 0?', '1 − 1.5 = −0.5. This is negative, so the output is 0.'],
+      ['w₁ = 1, w₂ = 1 and b = −1.5. What is the output for inputs 1 and 0?', '1 − 1.5 = −0.5. This is negative, so the output is 0.'],
       ['There are four points. What does an accuracy of 75% mean?', '3 of the 4 points are on the correct side of the line.'],
       ['Why can a single neuron not solve XOR?', 'XOR needs two lines; one neuron draws only one.'],
       ['What does the bias do?', 'It shifts the boundary away from the origin.'],

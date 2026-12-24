@@ -4,11 +4,10 @@ import { CLASSES, classLabel, searchText, simTitle, siteFooter, SUBJECTS, subjec
 import { bindHeader, headerHtml } from '../lib/header'
 import { getLocale, L, t } from '../lib/i18n'
 import { sims, type SimMeta } from '../lib/registry'
+import { loadWorksheets } from '../lib/worksheet-data'
 
 const hindi = getLocale() === 'hi'
-const worksheets = hindi
-  ? (await import('../lib/worksheets-hi')).worksheetsHi
-  : (await import('../lib/worksheets')).worksheets
+const worksheets = await loadWorksheets()
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   ${headerHtml('teachers')}

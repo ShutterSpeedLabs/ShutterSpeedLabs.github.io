@@ -37,10 +37,19 @@ const pages = [
   ...topics.map((topic) => `topic/${topic}`),
 ]
 
-for (const page of pages) {
-  const target = join(page, 'index.html')
+const tools = [
+  ['progress', 'progress', 'My progress', 'Your stars and scores for every Kautuhal simulation, saved only in your browser.'],
+]
+
+const all = [
+  ...pages.map((path) => ({ path, script: 'browse', title: 'Browse', description: '' })),
+  ...tools.map(([path, script, title, description]) => ({ path, script, title, description })),
+]
+
+for (const { path, script, title, description } of all) {
+  const target = join(path, 'index.html')
   if (existsSync(target)) continue
-  mkdirSync(join(page), { recursive: true })
+  mkdirSync(path, { recursive: true })
   writeFileSync(
     target,
     `<!doctype html>
@@ -48,16 +57,16 @@ for (const page of pages) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0f14" />
+    <meta name="theme-color" content="#0b0f14" />${description ? `\n    <meta name="description" content="${description}" />` : ''}
     <script vite-ignore src="/theme.js"></script>
-    <title>Browse · Kautuhal</title>
+    <title>${title} · Kautuhal</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   </head>
   <body>
     <div id="app"></div>
-    <script type="module" src="/src/pages/browse.ts"></script>
+    <script type="module" src="/src/pages/${script}.ts"></script>
   </body>
 </html>
 `,

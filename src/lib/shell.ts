@@ -1,5 +1,6 @@
 import { bindHeader, headerHtml, ICONS } from './header'
 import { getLocale, L, t } from './i18n'
+import { CHALLENGE_PASS, record, starCount, starsHtml, type SimProgress } from './progress'
 import { renderLatex } from './render'
 import { onThemeChange, themeContext } from './theme'
 
@@ -198,6 +199,9 @@ export class SimShell {
   private height = 0
   private zoom = 1
   private raf = 0
+  private readonly simId: string | null
+  /** The visitor has done something since the challenge target appeared, so a good score is their own. */
+  private tried = false
 
   constructor(options: ShellOptions) {
     this.options = options
@@ -206,6 +210,7 @@ export class SimShell {
 
     const rawId = location.pathname.match(/\/sims\/([^/]+)\//)?.[1]
     const simId = rawId ? encodeURIComponent(rawId) : null
+    this.simId = simId
     const materials = simId
       ? `<a class="materials" href="/teachers/#${simId}">${t('shell.materials')} →</a>`
       : ''
@@ -217,7 +222,7 @@ export class SimShell {
         <div class="sim-head">
           <div>
             <a class="crumb" href="/">← ${t('shell.allSims')}</a>
-            <h1>${options.title}</h1>
+            <h1>${options.title} <a class="sim-stars" href="/progress/"></a></h1>
             ${options.subtitle ? `<p>${options.subtitle}</p>` : ''}
           </div>
           <div class="sim-tools">
@@ -229,6 +234,17 @@ export class SimShell {
           <canvas role="img" aria-label="${options.title} ${t('shell.visualization')}"></canvas>
         </div>
         <aside class="side">
+          ${
+            simId
+              ? `<div class="learn-tabs">
+                  <button type="button" data-learn="" aria-pressed="true">${L('Explore', 'खोजें')}</button>
+                  <button type="button" data-learn="guide" aria-pressed="false">${L('Guide', 'मार्गदर्शन')}</button>
+                  <button type="button" data-learn="practice" aria-pressed="false">${L('Practice', 'अभ्यास')}</button>
+                </div>
+                <section class="learn" id="learn-guide" hidden></section>
+                <section class="learn" id="learn-practice" hidden></section>`
+              : ''
+          }
           <div class="equation" aria-live="polite"></div>
           ${options.dragHint ? `<p class="drag-hint">${options.dragHint}</p>` : ''}
           <div class="score" hidden>
@@ -273,7 +289,10 @@ export class SimShell {
       btn.type = 'button'
       btn.textContent = spec.label
       if (spec.primary) btn.className = 'primary'
-      btn.addEventListener('click', () => options.onButton?.(spec.id))
+      btn.addEventListener('click', () => {
+        this.tried = !['challenge', 'new', 'reset'].includes(spec.id)
+        options.onButton?.(spec.id)
+      })
       this.buttonEls.set(spec.id, btn)
       actions.appendChild(btn)
     }
@@ -282,6 +301,7 @@ export class SimShell {
     app.querySelector('#share')!.addEventListener('click', () => void this.share())
     this.bindProjector(app.querySelector<HTMLButtonElement>('#projector')!)
     if (options.grab) this.bindDrag()
+    if (simId) this.bindLearn(simId)
     onThemeChange(() => {
       options.onTheme?.()
       this.requestDraw()
@@ -292,7 +312,7 @@ export class SimShell {
     this.resize()
 
     // Wait until the simulation has finished setting itself up, then open any shared settings.
-    if (location.search) queueMicrotask(() => this.applySharedSettings())
+    if (location.search) queueMicrotask(() => this.applySettings(new URLSearchParams(location.search)))
   }
 
   setEquation(latex: string): void {
@@ -335,11 +355,13 @@ export class SimShell {
     select.replaceChildren(...options.map(({ value, label }) => new Option(label, value)))
   }
 
-  showScore(show: boolean, value = 0): void {
+  /** `settled` is false while a moving value may only be passing the target; that earns no star. */
+  showScore(show: boolean, value = 0, settled = true): void {
     this.scoreEl.hidden = !show
     const clamped = Math.max(0, Math.min(100, value))
     this.scoreFill.style.width = `${clamped}%`
     this.scoreOutput.textContent = String(Math.round(clamped))
+    if (show && settled && this.tried && clamped >= CHALLENGE_PASS) this.achieve({ challenge: true })
   }
 
   requestDraw(): void {
@@ -353,6 +375,7 @@ export class SimShell {
 
   private changed(id: string, value: ControlValue): void {
     this.values[id] = value
+    this.tried = true
     this.options.onInput?.(id, value)
     this.requestDraw()
   }
@@ -383,8 +406,7 @@ export class SimShell {
     return url.href
   }
 
-  private applySharedSettings(): void {
-    const params = new URLSearchParams(location.search)
+  private applySettings(params: URLSearchParams): void {
     // Dropdowns first: some of them decide what the sliders allow.
     for (const [id, select] of this.selects) {
       const value = params.get(id)
@@ -396,6 +418,51 @@ export class SimShell {
       const value = params.get(id)
       if (value && Number.isFinite(Number(value))) slider.change(slider.exact(Number(value)))
     }
+  }
+
+  /** Switches the side panel between exploring freely and answering questions. */
+  private bindLearn(simId: string): void {
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-learn]')]
+    const open = async (mode: string) => {
+      for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.learn === mode))
+      for (const panel of document.querySelectorAll<HTMLElement>('.learn')) panel.hidden = panel.id !== `learn-${mode}`
+      const panel = document.querySelector<HTMLElement>(`#learn-${mode}`)
+      // Coming back to a panel continues where the student left it.
+      if (!mode || !panel || panel.childElementCount) return
+      const show = (settings: string) => this.showSettings(settings)
+      if (mode === 'guide') {
+        const { startGuide } = await import('./guide')
+        startGuide(panel, simId, { show, finished: () => this.achieve({ guide: true }) })
+      } else {
+        const { startPractice } = await import('./practice')
+        await startPractice(panel, simId, { show, finished: (quiz) => this.achieve({ quiz }) })
+      }
+    }
+    for (const tab of tabs) tab.addEventListener('click', () => void open(tab.dataset.learn!))
+    this.showStars()
+  }
+
+  /** Start from the simulation's own defaults, then apply settings such as "angle=30,mode=series". */
+  private showSettings(settings: string): void {
+    this.options.onButton?.('reset')
+    this.applySettings(new URLSearchParams(settings.split(',').map((pair) => pair.split('='))))
+    this.tried = false
+  }
+
+  private showStars(): void {
+    const stars = document.querySelector<HTMLElement>('.sim-stars')!
+    const count = this.simId ? starCount(this.simId) : 0
+    stars.innerHTML = count ? starsHtml(count) : ''
+  }
+
+  private achieve(done: SimProgress): void {
+    if (!this.simId || !record(this.simId, done)) return
+    this.showStars()
+    this.toast(
+      done.challenge
+        ? L('★ Challenge done! You earned a star.', '★ चुनौती पूरी! आपने एक तारा पाया।')
+        : L('★ You earned a star!', '★ आपने एक तारा पाया!'),
+    )
   }
 
   private async share(): Promise<void> {

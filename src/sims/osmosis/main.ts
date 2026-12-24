@@ -209,7 +209,7 @@ function update(): void {
     `\\begin{gathered} c_{out} = ${state.outside} \\qquad c_{in} = ${inside().toFixed(1)} \\\\ \\text{${L('volume', 'आयतन')}} = ${(volume * 100).toFixed(0)}\\% \\end{gathered}`,
   )
   if (challenge && target !== null) {
-    shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(volume - target) * 100)))
+    shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(volume - target) * 100)), Math.abs(volume - eqVolume()) < 0.02)
   } else {
     shell.showScore(false)
   }

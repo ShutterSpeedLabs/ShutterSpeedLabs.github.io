@@ -190,7 +190,8 @@ function update(): void {
     `\\begin{gathered} \\dot R = aR - bRF \\\\ \\dot F = -cF + dRF \\\\ R = ${rabbits.toFixed(0)} \\quad F = ${foxes.toFixed(0)} \\end{gathered}`,
   )
   if (challenge && target !== null) {
-    shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(avgRabbits - target))))
+    // The running average swings at first; c / d is where it ends up.
+    shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(avgRabbits - target))), Math.abs(state.c / state.d - target) <= 10)
   } else {
     shell.showScore(false)
   }

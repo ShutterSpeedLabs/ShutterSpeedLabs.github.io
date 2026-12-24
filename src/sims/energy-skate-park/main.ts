@@ -200,7 +200,9 @@ function update(): void {
   shell.setEquation(
     `\\begin{gathered} h = ${(CURVE * x * x).toFixed(1)}\\ \\text{m} \\qquad v = ${Math.abs(v).toFixed(1)}\\ \\text{m/s} \\\\ KE = ${ke.toFixed(0)}\\ \\text{J} \\qquad PE = ${pe.toFixed(0)}\\ \\text{J} \\end{gathered}`,
   )
-  if (challenge && targetV !== null) shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(maxSeen - targetV) * 10)))
+  // The top speed is known once the skater has passed the bottom and slows down again.
+  const passedBottom = Math.abs(v) < maxSeen - 0.2
+  if (challenge && targetV !== null) shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(maxSeen - targetV) * 10)), passedBottom)
   else shell.showScore(false)
   shell.requestDraw()
 }

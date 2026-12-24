@@ -8,6 +8,7 @@ const urls = [
   '/',
   '/teachers/',
   '/browse/',
+  '/progress/',
   ...Array.from({ length: 12 }, (_, i) => `/class/${i + 1}/`),
   '/subject/math/',
   '/subject/physics/',

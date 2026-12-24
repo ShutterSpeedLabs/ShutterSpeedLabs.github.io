@@ -131,6 +131,7 @@ const shell = new SimShell({
     if (id === 'run') {
       playing = !playing
       shell.setButtonLabel('run', playing ? t('wave.pause') : t('wave.play'))
+      update()
     }
     if (id === 'challenge') {
       challenge = !challenge
@@ -165,7 +166,7 @@ function update(): void {
   shell.setEquation(
     `\\begin{gathered} 2H_2O \\to 2H_2 + O_2 \\\\ V(H_2) = ${h2.toFixed(1)}\\ \\text{mL} \\qquad V(O_2) = ${o2().toFixed(1)}\\ \\text{mL} \\end{gathered}`,
   )
-  if (challenge && target !== null) shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(h2 - target) * 2)))
+  if (challenge && target !== null) shell.showScore(true, Math.max(0, Math.round(100 - Math.abs(h2 - target) * 2)), !playing)
   else shell.showScore(false)
   shell.requestDraw()
 }

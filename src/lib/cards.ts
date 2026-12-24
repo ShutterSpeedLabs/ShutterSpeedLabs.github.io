@@ -1,4 +1,5 @@
 import { getLocale, L, t } from './i18n'
+import { starCount, starsHtml } from './progress'
 import { descriptionsHi, sims, type SimMeta } from './registry'
 import { getTheme, onThemeChange } from './theme'
 
@@ -46,6 +47,7 @@ onThemeChange(() => {
 
 export const card = (sim: SimMeta) => `
   <a class="card ${sim.subject}" href="${sim.href}">
+    ${starCount(sim.id) ? starsHtml(starCount(sim.id)) : ''}
     <div class="card-thumb">${thumbnail(sim)}</div>
     <div class="card-body">
       <div class="chips">

@@ -24,6 +24,7 @@ export default defineConfig({
         home: page('./index.html'),
         teachers: page('./teachers/index.html'),
         browse: page('./browse/index.html'),
+        progress: page('./progress/index.html'),
         ...simInputs,
         ...discover('class', 'class-'),
         ...discover('subject', 'subject-'),

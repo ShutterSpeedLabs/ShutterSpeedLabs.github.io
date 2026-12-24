@@ -250,7 +250,9 @@ function update(): void {
       ? `\\text{${L('every coefficient must be at least 1', 'हर गुणांक कम से कम 1 होना चाहिए')}}`
       : `\\text{Δ} = ${imbalance()}`
   shell.setEquation(`\\begin{gathered} ${eq} \\\\ ${status} \\end{gathered}`)
-  if (challenge) shell.showScore(true, missing ? 0 : Math.max(0, Math.round(100 - imbalance() * 6)))
+  // Almost balanced is not balanced, so it never counts as a win.
+  const points = imbalance() === 0 ? 100 : Math.max(0, Math.min(85, 100 - imbalance() * 6))
+  if (challenge) shell.showScore(true, missing ? 0 : points)
   else shell.showScore(false)
   shell.requestDraw()
 }
