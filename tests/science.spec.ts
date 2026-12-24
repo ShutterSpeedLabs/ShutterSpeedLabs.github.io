@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test'
+import { solveBeam, type BeamInput } from '../src/lib/beam'
+import { simulate } from '../src/lib/pid'
+import { PANELS, solveTruss } from '../src/lib/truss'
 import { canvasText, equation, latestFrame, openSim, press, setControls, type Point } from './helpers'
 
 const BLUE_ARROW = 'rgba(76, 201, 240, 0.85)'
@@ -322,7 +325,106 @@ test.describe('live readouts', () => {
   })
 })
 
+test.describe('engineering', () => {
+  const beam: BeamInput = { support: 'simple', span: 4, load: 10, at: 2, modulus: 200, width: 100, depth: 200 }
+  const EI = 200e9 * ((0.1 * 0.2 ** 3) / 12)
+
+  test('beams agree with the textbook cases', () => {
+    const middle = solveBeam(beam)
+    expect(middle.maxMoment).toBeCloseTo((10 * 4) / 4)
+    expect(middle.maxDeflection).toBeCloseTo(((10e3 * 4 ** 3) / (48 * EI)) * 1000, 4)
+    expect(middle.maxStress).toBeCloseTo(10e3 / ((0.1 * 0.2 ** 2) / 6) / 1e6, 4)
+    const tip = solveBeam({ ...beam, support: 'cantilever', at: 4 })
+    expect(tip.maxMoment).toBeCloseTo(40)
+    expect(tip.maxDeflection).toBeCloseTo(((10e3 * 4 ** 3) / (3 * EI)) * 1000, 3)
+  })
+
+  test('the bend, moment and shear of a beam belong together', () => {
+    for (const support of ['simple', 'cantilever'] as const) {
+      const { deflection, moment, shear } = solveBeam({ ...beam, support, at: 1.3 })
+      const d = 1e-3
+      for (let x = 0.05; x < 3.95; x += 0.1) {
+        if (Math.abs(x - 1.3) < 0.02) continue
+        const curvature = (deflection(x + d) - 2 * deflection(x) + deflection(x - d)) / d ** 2 / 1000
+        expect(EI * curvature + moment(x) * 1000, `${support} ${x}`).toBeCloseTo(0, 0)
+        expect((moment(x + d) - moment(x - d)) / (2 * d), `${support} ${x}`).toBeCloseTo(shear(x), 4)
+      }
+    }
+  })
+
+  test('every joint of the truss is in balance, wherever the truck stands', () => {
+    for (const at of [1, 2, 3]) {
+      for (const height of [1, 3.5, 6]) {
+        const { joints, members, left, right } = solveTruss({ panel: 4, height, load: 100, at })
+        expect(left).toBeCloseTo(100 * (1 - at / PANELS))
+        joints.forEach((joint, i) => {
+          let [x, y] = [0, (i === 0 ? left : 0) + (i === PANELS ? right : 0) - (i === at ? 100 : 0)]
+          for (const { from, to, force } of members) {
+            if (from !== i && to !== i) continue
+            const other = joints[from === i ? to : from]
+            const length = Math.hypot(other.x - joint.x, other.y - joint.y)
+            x += (force * (other.x - joint.x)) / length
+            y += (force * (other.y - joint.y)) / length
+          }
+          expect(Math.abs(x) + Math.abs(y)).toBeLessThan(1e-9)
+        })
+      }
+    }
+    // Method of sections: the middle top bar carries M / h.
+    const { members } = solveTruss({ panel: 4, height: 3, load: 100, at: 2 })
+    expect(Math.min(...members.map(({ force }) => force))).toBeCloseTo(-(50 * 8) / 3)
+  })
+
+  test('the motor answers P and PD control like a second-order system', () => {
+    for (const [kp, kd] of [[10, 0], [20, 0], [20, 3]]) {
+      const natural = Math.sqrt(1 + kp)
+      const damping = (2.5 + kd) / (2 * natural)
+      const final = kp / (1 + kp)
+      const peak = final * (1 + Math.exp((-Math.PI * damping) / Math.sqrt(1 - damping ** 2)))
+      const { speed } = simulate({ kp, ki: 0, kd, load: 0 })
+      expect(Math.max(...speed)).toBeCloseTo(peak, 2)
+      expect(speed.at(-1)!).toBeCloseTo(final, 2)
+    }
+    // With I the error goes away, also under load; far too much of it makes the loop unstable.
+    expect(simulate({ kp: 8, ki: 6, kd: 3, load: 0.5 }).speed.at(-1)!).toBeCloseTo(1, 1)
+    expect(simulate({ kp: 1, ki: 20, kd: 0, load: 0 }).stable).toBe(false)
+  })
+
+  test('filters: −3 dB and 45° at the cutoff, and the peak of the RLC filter', async ({ page }) => {
+    await openSim(page, 'filters')
+    for (const [circuit, phase] of [['low', '-45.0'], ['high', '45.0']]) {
+      await setControls(page, { circuit, f: 1590 })
+      const shown = await equation(page)
+      expect(shown).toContain('= -3.0')
+      expect(shown).toContain(`varphi = ${phase}`)
+    }
+    await setControls(page, { circuit: 'band', R: 100 })
+    expect(await equation(page)).toMatch(/= 1\.000 = -?0\.0/)
+    expect(await equation(page)).toContain('Q = 10.00')
+  })
+
+  test('gears: speed times torque is the same on both sides', async ({ page }) => {
+    await openSim(page, 'gears')
+    for (const [n1, n2] of [[8, 60], [40, 8], [17, 23]]) {
+      await setControls(page, { n1, n2, speed: 60, torque: 10 })
+      const [, rpm, torque] = (await equation(page)).match(/([\d.]+)\\ \\text\{rpm\},\\ ([\d.]+)/)!
+      expect(Number(rpm) * Number(torque)).toBeGreaterThan(600 * 0.98)
+      expect(Number(rpm) * Number(torque)).toBeLessThan(600 * 1.02)
+    }
+  })
+})
+
 test.describe('young classes', () => {
+  test('water cycle: what goes up comes down', async ({ page }) => {
+    await openSim(page, 'water-cycle')
+    for (const [heat, wind] of [[10, 3], [7, 9], [0, 5], [6, 0]]) {
+      await setControls(page, { heat, wind })
+      const [land, sea] = [...(await equation(page)).matchAll(/\}\}\{([\d.]+)\}/g)].map((match) => Number(match[1]))
+      expect(land + sea).toBeCloseTo(heat)
+      expect(land).toBeCloseTo((heat * wind) / 10)
+    }
+  })
+
   test('particles: same number in every state, close together until they are a gas', async ({ page }) => {
     await openSim(page, 'states-of-matter')
     const spread = async (temp: number) => {

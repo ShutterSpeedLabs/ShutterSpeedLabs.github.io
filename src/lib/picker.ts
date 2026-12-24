@@ -1,5 +1,5 @@
-import { simCount, simTitle, subjectLabel, thumbnail } from './cards'
-import { L, t } from './i18n'
+import { gradeLabel, simCount, simTitle, subjectLabel, thumbnail } from './cards'
+import { L } from './i18n'
 import { sims, type SimMeta } from './registry'
 import { bindSimFilter, simFilterHtml } from './sim-filter'
 
@@ -18,7 +18,7 @@ export const pickerHtml = () => `
       <label class="tool-row ${sim.subject}">
         <input type="checkbox" value="${sim.id}" />
         ${thumbnail(sim)}
-        <span><strong>${simTitle(sim)}</strong>${subjectLabel(sim.subject)} · ${t('home.grades')} ${sim.grades}</span>
+        <span><strong>${simTitle(sim)}</strong>${subjectLabel(sim.subject)} · ${gradeLabel(sim)}</span>
       </label>`,
       )
       .join('')}

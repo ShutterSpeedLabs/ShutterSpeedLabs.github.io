@@ -39,7 +39,7 @@ const heading = group ? group.label : t('browse.explore')
 document.title = `${group ? heading : t('browse.title')} · Kautuhal`
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-  ${headerHtml('browse')}
+  ${headerHtml(group?.href === '/subject/engineering/' ? 'engineering' : 'browse')}
   <main class="home">
     <section class="hero">
       <p class="eyebrow">${t('browse.title')}</p>

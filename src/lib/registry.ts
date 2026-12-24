@@ -3,7 +3,7 @@ export interface SimMeta {
   id: string
   title: string
   description: string
-  subject: 'math' | 'physics' | 'chemistry' | 'biology' | 'computer-science'
+  subject: 'math' | 'physics' | 'chemistry' | 'biology' | 'computer-science' | 'engineering'
   grades: string
   href: string
   curriculum: {
@@ -74,6 +74,15 @@ export const descriptionsHi: Record<string, string> = {
   'states-of-matter': 'पानी को गर्म और ठंडा करें और उसके कण देखें।',
   'day-night': 'पृथ्वी घुमाएँ और देखें कि बच्चे के लिए दिन, रात, सूर्योदय और सूर्यास्त कब होते हैं।',
   'food-chain': 'एक जीव को हटाएँ और देखें कि बाकी का क्या होता है।',
+  'money': 'नोटों और सिक्कों से भुगतान करें और वापसी निकालें।',
+  'water-cycle': 'गर्मी और हवा बदलें और पानी का चक्कर देखें।',
+  'magnets': 'पता करें कि क्या खींचता है, क्या धकेलता है और क्या कुछ नहीं करता।',
+  'light-shadow': 'टॉर्च के सामने वस्तु खिसकाएँ और उसकी छाया देखें।',
+  'filters': 'देखें कि परिपथ कुछ आवृत्तियों को जाने देता है और कुछ को रोकता है।',
+  'beam-bending': 'धरन पर भार रखें और झुकाव, अपरूपण बल व बंकन आघूर्ण पढ़ें।',
+  'pid-control': 'P, I और D ठीक करें ताकि मोटर तेज़ी से और सहज अपनी चाल पकड़े।',
+  'gears': 'दाँतों की संख्या चुनकर चाल को बल आघूर्ण में बदलें।',
+  'truss-bridge': 'पुल पर ट्रक चलाएँ और देखें कि कौन सी छड़ें खिंचती या दबती हैं।',
   'shapes': 'भुजाओं की संख्या बदलें और आकृति के कोने व भुजाएँ गिनें।',
 }
 
@@ -952,6 +961,132 @@ export const sims: SimMeta[] = [
       us: ['5-LS2-1', 'MS-LS2-3'],
       india: ['CBSE 4 – Food Chains', 'CBSE 10 – Our Environment'],
       uk: ['KS2 Science – Food chains'],
+    },
+  },
+  {
+    id: 'money',
+    title: 'Money and Shopping',
+    description: 'Pay with notes and coins and work out the change.',
+    subject: 'math',
+    topic: 'number',
+    grades: '2–5',
+    href: '/sims/money/',
+    curriculum: {
+      us: ['2.MD.C.8', '4.MD.A.2'],
+      india: ['CBSE 3 – Money', 'CBSE 4 – Money'],
+      uk: ['KS1/KS2 Maths – Money'],
+    },
+  },
+  {
+    id: 'water-cycle',
+    title: 'Water Cycle',
+    description: 'Change the heat and the wind and follow the water around.',
+    subject: 'biology',
+    topic: 'life-science',
+    grades: '3–6',
+    href: '/sims/water-cycle/',
+    curriculum: {
+      us: ['5-ESS2-1', 'MS-ESS2-4'],
+      india: ['CBSE 5 – Water Cycle', 'CBSE 7 – Water'],
+      uk: ['KS2 Geography – The water cycle'],
+    },
+  },
+  {
+    id: 'magnets',
+    title: 'Magnets',
+    description: 'Find out what pulls, what pushes and what does nothing.',
+    subject: 'physics',
+    topic: 'electricity',
+    grades: '3–6',
+    href: '/sims/magnets/',
+    curriculum: {
+      us: ['3-PS2-3', 'MS-PS2-3'],
+      india: ['CBSE 4 – Magnets', 'CBSE 6 – Magnets'],
+      uk: ['KS2 Science – Forces and magnets'],
+    },
+  },
+  {
+    id: 'light-shadow',
+    title: 'Light and Shadow',
+    description: 'Move an object in front of a torch and watch its shadow.',
+    subject: 'physics',
+    topic: 'optics',
+    grades: '3–6',
+    href: '/sims/light-shadow/',
+    curriculum: {
+      us: ['1-PS4-3'],
+      india: ['CBSE 5 – Light and Shadow', 'CBSE 6 – Light, Shadows and Reflections'],
+      uk: ['KS2 Science – Light'],
+    },
+  },
+  {
+    id: 'filters',
+    title: 'Filters: RC and RLC',
+    description: 'See how a circuit lets some frequencies through and stops others.',
+    subject: 'engineering',
+    topic: 'electronics',
+    grades: '11–12',
+    href: '/sims/filters/',
+    curriculum: {
+      us: ['Engineering – Circuits and signals'],
+      india: ['Engineering – Circuits and signals', 'CBSE 12 – Alternating Current'],
+      uk: ['Engineering – Circuits and signals'],
+    },
+  },
+  {
+    id: 'beam-bending',
+    title: 'Beam Bending',
+    description: 'Load a beam and read its deflection, shear force and bending moment.',
+    subject: 'engineering',
+    topic: 'structures',
+    grades: '11–12',
+    href: '/sims/beam-bending/',
+    curriculum: {
+      us: ['Engineering – Mechanics of materials'],
+      india: ['Engineering – Strength of materials'],
+      uk: ['Engineering – Structural mechanics'],
+    },
+  },
+  {
+    id: 'pid-control',
+    title: 'PID Control',
+    description: 'Tune P, I and D so that a motor reaches its speed fast and calmly.',
+    subject: 'engineering',
+    topic: 'machines-control',
+    grades: '11–12',
+    href: '/sims/pid-control/',
+    curriculum: {
+      us: ['Engineering – Control systems'],
+      india: ['Engineering – Control systems'],
+      uk: ['Engineering – Control systems'],
+    },
+  },
+  {
+    id: 'gears',
+    title: 'Gears',
+    description: 'Trade speed for torque by choosing the number of teeth.',
+    subject: 'engineering',
+    topic: 'machines-control',
+    grades: '11–12',
+    href: '/sims/gears/',
+    curriculum: {
+      us: ['Engineering – Machine design'],
+      india: ['Engineering – Machine design'],
+      uk: ['Engineering – Machine design'],
+    },
+  },
+  {
+    id: 'truss-bridge',
+    title: 'Truss Bridge',
+    description: 'Drive a truck over a bridge and see which bars are pulled or pushed.',
+    subject: 'engineering',
+    topic: 'structures',
+    grades: '11–12',
+    href: '/sims/truss-bridge/',
+    curriculum: {
+      us: ['Engineering – Statics'],
+      india: ['Engineering – Engineering mechanics'],
+      uk: ['Engineering – Structural mechanics'],
     },
   },
 ]

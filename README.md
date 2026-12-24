@@ -1,9 +1,9 @@
 # Kautuhal
 
-Interactive simulations for kindergarten to Class 12 that run entirely in the browser.
-No accounts, no backend, no tracking.
+Interactive simulations for kindergarten to college that run entirely in the browser.
+No accounts, no backend, no tracking. After one visit the whole site also works without internet.
 
-The catalog has 61 simulations (math, physics, chemistry, biology and computer science)
+The catalog has 70 simulations (math, physics, chemistry, biology, computer science and engineering)
 in English and Hindi. Beside every simulation there is a guide, five practice questions and a challenge.
 
 For students:
@@ -59,6 +59,8 @@ src/
     paths.ts                   the learning order behind /learn/
     test-paper.ts              picks questions for a test
     board.ts, mask.ts          classroom tools in fullscreen
+    beam.ts, truss.ts, pid.ts  the calculations behind the engineering simulations
+    offline.ts                 starts saving the site for offline use
     draw.ts                    shared canvas helpers (axes, curves, arrows)
     render.ts                  KaTeX helper
   pages/home.ts                catalog page logic
@@ -67,6 +69,13 @@ src/
   styles/global.css            shared styles
 public/                        copied as-is (favicon, 404, .htaccess)
 ```
+
+## Offline use
+
+`npm run build` ends with `scripts/build-offline.mjs`, which lists every file and writes `dist/sw.js` from
+`scripts/offline-worker.js`. The browser then saves the whole site (about 3 MB) in the background on the first
+visit, unless its data saver is on. After an update only changed files are downloaded, and the old copy is kept
+until the new one is complete. `npm run dev` has no offline copy.
 
 ## Adding a simulation
 

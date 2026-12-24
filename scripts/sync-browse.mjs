@@ -24,6 +24,9 @@ const topics = [
   'life-science',
   'computing',
   'earth-science',
+  'electronics',
+  'structures',
+  'machines-control',
 ]
 
 const pages = [
@@ -34,6 +37,7 @@ const pages = [
   'subject/chemistry',
   'subject/biology',
   'subject/computer-science',
+  'subject/engineering',
   ...topics.map((topic) => `topic/${topic}`),
 ]
 

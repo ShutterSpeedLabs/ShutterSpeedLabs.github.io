@@ -162,6 +162,36 @@ test.describe('dragging on the picture', () => {
     expect(await equation(page)).toContain('sunset')
   })
 
+  test('money, magnets, shadows and engineering', async ({ page }) => {
+    await openSim(page, 'money')
+    const tap = async (text: string) => {
+      const at = (await latestFrame(page)).texts.filter((t) => t.text === text).at(-1)!
+      await drag(page, at, at)
+    }
+    await tap('₹20')
+    await tap('₹20')
+    await tap('5')
+    expect(await valueOf(page, 'paid')).toBe(45)
+    await press(page, 'Take the money back')
+    expect(await valueOf(page, 'paid')).toBe(0)
+
+    // Let go: different ends snap together, equal ends fly apart.
+    await openSim(page, 'magnets')
+    await press(page, 'Let it go')
+    await expect.poll(() => valueOf(page, 'distance'), { timeout: 8000 }).toBe(1)
+    await setControls(page, { thing: 'north', distance: 2 })
+    await press(page, 'Let it go')
+    await expect.poll(() => valueOf(page, 'distance'), { timeout: 8000 }).toBe(10)
+
+    for (const [id, slider] of [['light-shadow', 'distance'], ['beam-bending', 'at'], ['truss-bridge', 'at'], ['filters', 'f']]) {
+      await openSim(page, id)
+      const before = Number(await valueOf(page, slider))
+      const grip = handles(await latestFrame(page))[0]
+      await drag(page, grip, { x: grip.x + 160, y: grip.y })
+      expect(Number(await valueOf(page, slider)), id).toBeGreaterThan(before)
+    }
+  })
+
   test('tapping switches, elements and organelles', async ({ page }) => {
     await openSim(page, 'logic-gates')
     const [a] = handles(await latestFrame(page))

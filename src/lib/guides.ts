@@ -1045,4 +1045,157 @@ export const guides: Record<string, GuideStep[]> = {
       see: ['Its food depends on the algae: no algae, no shrimp, no fish.', 'उसका भोजन शैवाल पर निर्भर है: शैवाल नहीं, तो झींगे नहीं, मछली नहीं।'],
     },
   ],
+  'money': [
+    {
+      set: 'price=37,paid=50',
+      ask: ['Something costs 37 and you paid 50. How much change is there?', 'चीज़ 37 की है और आपने 50 दिए। कितने वापस मिलेंगे?'],
+      see: ['13, because 50 − 37 = 13.', '13, क्योंकि 50 − 37 = 13।'],
+    },
+    {
+      set: 'price=37,paid=20',
+      ask: ['You have paid 20 so far. What do you still need? Tap the money until the red text is gone.', 'अब तक आपने 20 दिए हैं। और कितने चाहिए? लाल शब्द मिटने तक पैसे छुएँ।'],
+      see: ['17 more, for example 10 + 5 + 2.', '17 और, जैसे 10 + 5 + 2।'],
+    },
+    {
+      set: 'price=64,paid=100',
+      ask: ['The price is 64 and you paid 100. Count up from 64 to 100.', 'दाम 64 है और आपने 100 दिए। 64 से 100 तक गिनें।'],
+      see: ['6 makes 70, and 30 more makes 100. The change is 36.', '6 से 70 होता है और 30 से 100। वापसी 36 है।'],
+    },
+  ],
+  'water-cycle': [
+    {
+      set: 'heat=8,wind=0',
+      ask: ['The Sun is hot, but there is no wind. Where does the rain fall?', 'सूर्य गर्म है, पर हवा नहीं है। वर्षा कहाँ होती है?'],
+      see: ['Back on the sea. The cloud stays above it.', 'वापस समुद्र पर। बादल उसी के ऊपर रहता है।'],
+    },
+    {
+      set: 'heat=8,wind=10',
+      ask: ['Now a strong wind blows towards the land. What changed?', 'अब भूमि की ओर तेज़ हवा है। क्या बदला?'],
+      see: ['The cloud moves over the hills, and all the rain falls on the land and fills the river.', 'बादल पहाड़ियों पर चला जाता है और सारी वर्षा भूमि पर होकर नदी भरती है।'],
+    },
+    {
+      set: 'heat=0,wind=5',
+      ask: ['The Sun gives no heat. Why does everything stop?', 'सूर्य गर्मी नहीं देता। सब कुछ रुक क्यों जाता है?'],
+      see: ['No water rises, so there is no cloud and no rain. The Sun drives the cycle.', 'पानी ऊपर नहीं जाता, इसलिए न बादल है न वर्षा। चक्र को सूर्य चलाता है।'],
+    },
+  ],
+  'magnets': [
+    {
+      set: 'thing=south,distance=6',
+      ask: ['N faces S. Guess what will happen, then press the button to let it go.', 'N के सामने S है। अनुमान लगाएँ, फिर बटन दबाकर छोड़ें।'],
+      see: ['The magnets pull each other and snap together.', 'चुंबक एक-दूसरे को खींचकर जुड़ जाते हैं।'],
+    },
+    {
+      set: 'thing=north,distance=2',
+      ask: ['Now N faces N. Let it go again.', 'अब N के सामने N है। फिर से छोड़ें।'],
+      see: ['They push each other away.', 'वे एक-दूसरे को दूर धकेलते हैं।'],
+    },
+    {
+      set: 'thing=copper,distance=2',
+      ask: ['This is a copper wire. Is there a force? Try the other materials too.', 'यह ताँबे का तार है। क्या कोई बल है? बाकी पदार्थ भी आज़माएँ।'],
+      see: ['No. Only the iron nail and the steel clip are pulled.', 'नहीं। केवल लोहे की कील और स्टील की क्लिप खिंचती हैं।'],
+    },
+  ],
+  'light-shadow': [
+    {
+      set: 'distance=50,height=15,material=wood',
+      ask: ['The object is halfway to the wall. Compare its height with its shadow.', 'वस्तु दीवार के आधे रास्ते पर है। उसकी ऊँचाई की छाया से तुलना करें।'],
+      see: ['The shadow is 30 cm, twice as tall as the object.', 'छाया 30 cm है, वस्तु से दोगुनी।'],
+    },
+    {
+      set: 'distance=90,height=15,material=wood',
+      ask: ['Now the object is near the wall. What happened to the shadow?', 'अब वस्तु दीवार के पास है। छाया का क्या हुआ?'],
+      see: ['It shrank to about 17 cm, almost the size of the object.', 'वह घटकर लगभग 17 cm रह गई, वस्तु के लगभग बराबर।'],
+    },
+    {
+      set: 'distance=50,height=15,material=glass',
+      ask: ['The object is made of clear glass. Where did the shadow go?', 'वस्तु साफ़ काँच की है। छाया कहाँ गई?'],
+      see: ['Almost all the light passes through the glass, so hardly any shadow is left.', 'लगभग सारा प्रकाश काँच के पार जाता है, इसलिए छाया लगभग नहीं बनती।'],
+    },
+  ],
+  'filters': [
+    {
+      set: 'circuit=low,f=100,R=1000,C=100',
+      ask: ['The input is 100 Hz, far below the cutoff. Compare the output with the input.', 'इनपुट 100 Hz है, कटऑफ़ से बहुत नीचे। आउटपुट की इनपुट से तुलना करें।'],
+      see: ['They are almost the same: 0.998 V out of 1 V.', 'वे लगभग समान हैं: 1 V में से 0.998 V।'],
+    },
+    {
+      set: 'circuit=low,f=10000,R=1000,C=100',
+      ask: ['Now it is 10 kHz. How large is the output, and is it in step with the input?', 'अब 10 kHz है। आउटपुट कितना है, और क्या वह इनपुट के साथ है?'],
+      see: ['Only about 0.16 V, −16.1 dB, and it lags by about 81°.', 'केवल लगभग 0.16 V, −16.1 dB, और वह लगभग 81° पीछे है।'],
+    },
+    {
+      set: 'circuit=band,f=1590,R=100,C=100,L=100',
+      ask: ['This RLC circuit has a small R. Move the point a little to each side. What do you notice?', 'इस RLC परिपथ में R छोटा है। बिंदु को दोनों ओर थोड़ा सरकाएँ। क्या दिखता है?'],
+      see: ['The output drops quickly. With Q = 10 only a narrow band passes.', 'आउटपुट तेज़ी से गिरता है। Q = 10 पर केवल सँकरी पट्टी गुज़रती है।'],
+    },
+  ],
+  'beam-bending': [
+    {
+      set: 'support=simple,material=steel,load=10,at=2,span=4,depth=200',
+      ask: ['The load is in the middle. Where is the bending moment largest, and what is the shear force there?', 'भार बीच में है। बंकन आघूर्ण कहाँ सबसे अधिक है, और वहाँ अपरूपण बल कैसा है?'],
+      see: ['In the middle, 10 kN·m. The shear force jumps from +5 to −5 kN there.', 'बीच में, 10 kN·m। वहाँ अपरूपण बल +5 से −5 kN पर उछलता है।'],
+    },
+    {
+      set: 'support=simple,material=steel,load=10,at=2,span=4,depth=100',
+      ask: ['The beam is only half as high. How much more does it bend?', 'धरन की ऊँचाई आधी है। वह कितना अधिक झुकती है?'],
+      see: ['8 times as much: 8 mm, where it was 1 mm.', '8 गुना: 1 mm की जगह 8 mm।'],
+    },
+    {
+      set: 'support=cantilever,material=steel,load=10,at=4,span=4,depth=200',
+      ask: ['The same beam as a cantilever, with the load at the end. Where must it be strongest?', 'वही धरन कैंटिलीवर के रूप में, भार सिरे पर। वह कहाँ सबसे मज़बूत होनी चाहिए?'],
+      see: ['At the wall. The moment there is 40 kN·m, 4 times as large, and it bends 16 mm.', 'दीवार पर। वहाँ आघूर्ण 40 kN·m, यानी 4 गुना है, और वह 16 mm झुकती है।'],
+    },
+  ],
+  'pid-control': [
+    {
+      set: 'kp=4,ki=0,kd=0,load=0',
+      ask: ['Only P is on. Does the motor reach 100 rpm?', 'केवल P चालू है। क्या मोटर 100 rpm तक पहुँचती है?'],
+      see: ['No. It settles at 80 rpm. P needs an error to keep pushing.', 'नहीं। वह 80 rpm पर ठहरती है। धकेलते रहने के लिए P को त्रुटि चाहिए।'],
+    },
+    {
+      set: 'kp=4,ki=2,kd=0,load=50',
+      ask: ['Now I is added, and a load comes at 5 s. What does I do?', 'अब I भी है, और 5 s पर भार आता है। I क्या करता है?'],
+      see: ['It brings the speed to 100 rpm, and again after the load slows the motor down.', 'वह चाल को 100 rpm पर लाता है, और भार से धीमी होने पर फिर से लाता है।'],
+    },
+    {
+      set: 'kp=17,ki=2,kd=3,load=0',
+      ask: ['With some D the response is fast and smooth. Set D to 0 and compare.', 'थोड़े D के साथ प्रतिक्रिया तेज़ और सहज है। D को 0 करके तुलना करें।'],
+      see: ['Without D the speed shoots far past the target and swings.', 'D के बिना चाल लक्ष्य से बहुत आगे निकलती है और डोलती है।'],
+    },
+  ],
+  'gears': [
+    {
+      set: 'n1=12,n2=36,speed=60,torque=5,idler=no',
+      ask: ['A small gear drives a large one. Compare speed and torque on both sides.', 'छोटा गियर बड़े को चलाता है। दोनों ओर की चाल और बल आघूर्ण की तुलना करें।'],
+      see: ['3 times slower, 3 times more torque. The power stays 31.4 W.', '3 गुना धीमा, 3 गुना अधिक बल आघूर्ण। शक्ति 31.4 W ही रहती है।'],
+    },
+    {
+      set: 'n1=36,n2=12,speed=60,torque=6,idler=no',
+      ask: ['Now the large gear drives the small one. What do you gain and what do you lose?', 'अब बड़ा गियर छोटे को चलाता है। क्या मिलता है और क्या घटता है?'],
+      see: ['Speed: 180 rpm. The torque falls from 6 to 2 N·m.', 'चाल: 180 rpm। बल आघूर्ण 6 से 2 N·m रह जाता है।'],
+    },
+    {
+      set: 'n1=12,n2=36,speed=60,torque=5,idler=yes',
+      ask: ['There is a third gear in between. What changed?', 'बीच में तीसरा गियर है। क्या बदला?'],
+      see: ['Only the direction: motor and output now turn the same way.', 'केवल दिशा: अब मोटर और आउटपुट एक ही ओर घूमते हैं।'],
+    },
+  ],
+  'truss-bridge': [
+    {
+      set: 'load=100,at=2,height=3,panel=4',
+      ask: ['The truck is in the middle. Which bars are pushed and which are pulled?', 'ट्रक बीच में है। कौन सी छड़ें दबती हैं और कौन सी खिंचती हैं?'],
+      see: ['The top is pushed, up to 133 kN. The bottom is pulled, up to 100 kN.', 'ऊपर की दबती हैं, 133 kN तक। नीचे की खिंचती हैं, 100 kN तक।'],
+    },
+    {
+      set: 'load=100,at=1,height=3,panel=4',
+      ask: ['The truck moved to joint 1. How do the supports share the load now?', 'ट्रक जोड़ 1 पर आ गया। अब आधार भार कैसे बाँटते हैं?'],
+      see: ['The left one carries 75 kN and the right one 25 kN.', 'बायाँ 75 kN और दायाँ 25 kN उठाता है।'],
+    },
+    {
+      set: 'load=100,at=2,height=6,panel=4',
+      ask: ['The truss is twice as high. What happened to the largest push?', 'ट्रस दोगुना ऊँचा है। सबसे बड़े दबाव का क्या हुआ?'],
+      see: ['It halved, from 133 to 67 kN. Taller trusses need less force along the top and bottom.', 'वह 133 से आधा, 67 kN हो गया। ऊँचे ट्रस में ऊपर और नीचे कम बल लगता है।'],
+    },
+  ],
 }

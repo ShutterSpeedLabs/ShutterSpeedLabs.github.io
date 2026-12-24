@@ -18,6 +18,7 @@ const urls = [
   '/subject/chemistry/',
   '/subject/biology/',
   '/subject/computer-science/',
+  '/subject/engineering/',
   ...topics.map((topic) => `/topic/${topic}/`),
   ...sims.map((id) => `/sims/${id}/`),
 ]

@@ -6,8 +6,10 @@ import type { AddressInfo } from 'node:net'
 import { extname, join } from 'node:path'
 
 test.use({ serviceWorkers: 'allow' })
+// Saving takes 5 seconds, or a minute when the computer is busy with other tests.
+test.describe.configure({ timeout: 150_000 })
 
-const saved = (page: Page) => expect(page.locator('html')).toHaveAttribute('data-offline', 'ready', { timeout: 25000 })
+const saved = (page: Page) => expect(page.locator('html')).toHaveAttribute('data-offline', 'ready', { timeout: 90_000 })
 const savedPaths = (page: Page) =>
   page.evaluate(async () => {
     const names = (await caches.keys()).filter((name) => name.startsWith('kautuhal-'))
@@ -82,7 +84,7 @@ test('a new version replaces the old one, and only the changes are downloaded', 
     site.broken('/assets/extra.js')
     site.asked.length = 0
     await page.goto(`${url}/progress/`)
-    await expect.poll(() => site.asked.includes('/assets/extra.js'), { timeout: 10000 }).toBe(true)
+    await expect.poll(() => site.asked.includes('/assets/extra.js'), { timeout: 60_000 }).toBe(true)
     await page.waitForTimeout(500)
     await context.setOffline(true)
     await page.goto(`${url}/learn/`)

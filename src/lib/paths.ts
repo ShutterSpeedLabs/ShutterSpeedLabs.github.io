@@ -10,17 +10,21 @@ export const countryLabel = (country: Country) =>
 
 /** The order in which topics build on each other. */
 const ORDER = [
-  'shapes', 'number-line', 'place-value', 'clock-time', 'times-tables', 'area-perimeter', 'fractions-lab', 'ratio-percent', 'balance-equations', 'coordinate-plane',
+  'shapes', 'number-line', 'place-value', 'clock-time', 'times-tables', 'money', 'area-perimeter', 'fractions-lab', 'ratio-percent', 'balance-equations', 'coordinate-plane',
   'geometry-transformations', 'circle-pi', 'data-distributions', 'probability-lab', 'quadratic-explorer', 'function-transformer',
   'unit-circle', 'derivative-visualizer', 'area-under-curve', 'normal-distribution', 'vectors-matrices', 'fourier-series',
-  'day-night', 'solar-system', 'plate-tectonics', 'force-ramp', 'energy-skate-park', 'circuit-builder', 'optics-bench', 'projectile-motion',
+  'magnets', 'light-shadow', 'day-night', 'solar-system', 'plate-tectonics', 'force-ramp', 'energy-skate-park', 'circuit-builder', 'optics-bench', 'projectile-motion',
   'collisions-lab', 'rotational-motion', 'pendulum-springs', 'sound-harmonics', 'wave-interference', 'electromagnetic-induction',
   'ac-circuits', 'photoelectric-effect', 'half-life',
   'states-of-matter', 'atomic-explorer', 'periodic-trends', 'ph-scale', 'balancing-equations', 'carbon-compounds', 'mole-concept', 'molecular-viewer',
   'gas-laws', 'solutions-concentration', 'chemical-equilibrium', 'titration-lab', 'electrolysis-water',
-  'food-chain', 'cell-explorer', 'osmosis', 'photosynthesis', 'ecosystem', 'dna-genetics',
+  'food-chain', 'water-cycle', 'cell-explorer', 'osmosis', 'photosynthesis', 'ecosystem', 'dna-genetics',
   'logic-gates', 'sorting-visualizer', 'neural-network',
+  'filters', 'truss-bridge', 'beam-bending', 'gears', 'pid-control',
 ]
+
+/** Beyond school: the same stage in every country. */
+const ENGINEERING = 'Engineering'
 
 export interface Step {
   sim: SimMeta
@@ -38,6 +42,7 @@ export interface Stage {
 function place(country: Country, entry: string): { ids: string[]; topic: string } {
   const [head, ...rest] = entry.split(' – ')
   const topic = rest.join(' – ') || entry
+  if (head === ENGINEERING) return { ids: [ENGINEERING], topic: getLocale() === 'hi' ? chapterInHindi(topic) : topic }
   if (country === 'india') {
     return { ids: [head.replace('CBSE ', '')], topic: getLocale() === 'hi' ? chapterInHindi(topic) : topic }
   }
@@ -46,7 +51,9 @@ function place(country: Country, entry: string): { ids: string[]; topic: string 
   return { ids: [id], topic }
 }
 
-function stageList(country: Country): { id: string; label: string }[] {
+const stageList = (country: Country) => [...schoolStages(country), { id: ENGINEERING, label: L('Engineering', 'इंजीनियरी') }]
+
+function schoolStages(country: Country): { id: string; label: string }[] {
   if (country === 'india') return Array.from({ length: 12 }, (_, i) => ({ id: String(i + 1), label: classLabel(i + 1) }))
   if (country === 'uk') return ['KS1', 'KS2', 'KS3', 'GCSE', 'A-level'].map((id) => ({ id, label: id }))
   return [

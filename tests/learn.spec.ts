@@ -21,7 +21,7 @@ test('every simulation has practice and a guide that fit it', () => {
       expect(worksheets[id].questions[q], `${id} question ${q}`).toBeTruthy()
       for (const options of [en, hi ?? en]) expect(new Set(options).size, `${id} question ${q}`).toBe(4)
       // Options with words need a Hindi version.
-      if (!hi) expect(en.join(' ').replace(/rad|mol|N?AND|X?OR|NOT/g, ''), `${id} question ${q}`).not.toMatch(/[A-Za-z]{3,}/)
+      if (!hi) expect(en.join(' ').replace(/rad|mol|rpm|N?AND|X?OR|NOT/g, ''), `${id} question ${q}`).not.toMatch(/[A-Za-z]{3,}/)
     }
   }
 })
@@ -115,11 +115,23 @@ test('gas passing the target does not win, stopping there does', async ({ page }
   await openSim(page, 'electrolysis-water')
   await press(page, 'Challenge mode')
   await setControls(page, { voltage: 12 })
-  await press(page, 'Play')
-  const score = page.locator('.score output')
-  // Up past the target and far beyond it.
-  await expect.poll(async () => Number(await score.textContent()), { timeout: 10000, intervals: [50] }).toBeGreaterThan(89)
-  await expect(score).toHaveText('0', { timeout: 10000 })
+  // Up past the target and far beyond it, noting the best score on the way.
+  const best = await page.evaluate(
+    () =>
+      new Promise<number>((done) => {
+        const output = document.querySelector('.score output')!
+        let top = 0
+        new MutationObserver((_, observer) => {
+          const score = Number(output.textContent)
+          top = Math.max(top, score)
+          if (score || top < 50) return
+          observer.disconnect()
+          done(top)
+        }).observe(output, { childList: true, characterData: true, subtree: true })
+        document.querySelector<HTMLButtonElement>('.actions button.primary')!.click()
+      }),
+  )
+  expect(best).toBeGreaterThan(89)
   await expect(stars(page)).toHaveCount(0)
 
   await press(page, 'Reset')

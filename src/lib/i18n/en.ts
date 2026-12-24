@@ -143,7 +143,7 @@ export const en: Record<string, string> = {
     'home.headerNote': 'Math & physics, made visible',
     'home.eyebrow': 'Interactive simulations',
     'home.title': 'See the idea. Then play with it.',
-    'home.lede': 'Hands-on simulations in math, physics, chemistry, biology and computer science, from kindergarten to Class 12. Move something, and watch the idea change with it.',
+    'home.lede': 'Hands-on simulations in math, science, computing and engineering, from kindergarten to college. Move something, and watch the idea change with it.',
     'home.tagline': 'Curiosity, made visible',
     'home.simulations': 'Simulations',
     'home.math': 'Math',
@@ -847,5 +847,72 @@ export const en: Record<string, string> = {
     <p><strong>What to notice:</strong> a change travels along the whole chain. Fewer hunters means more of what they hunt, and that means less of what is eaten next. In nature many chains join into a food web, so real effects are milder.</p>
     <p><strong>Try:</strong> Take away each living thing in turn. Which one matters most?</p>
     <p><strong>Challenge mode:</strong> find out which one to take away to reach the target.</p>
+  `,
+  'home.engineering': 'Engineering',
+  'topic.electronics': 'Electronics',
+  'topic.structures': 'Structures',
+  'topic.machines-control': 'Machines and control',
+  'title.money': 'Money and Shopping',
+  'sub.money': 'Pay with notes and coins and work out the change.',
+  'notes.money': `
+    <p><strong>What to notice:</strong> the change is always the money given minus the price. The picture shows it with as few notes and coins as possible.</p>
+    <p><strong>Try:</strong> Pay the same price in two different ways.</p>
+    <p><strong>Challenge mode:</strong> pay so that the change is exactly the target.</p>
+  `,
+  'title.water-cycle': 'Water Cycle',
+  'sub.water-cycle': 'Change the heat and the wind and follow the water around.',
+  'notes.water-cycle': `
+    <p><strong>What to notice:</strong> as much water comes down as goes up. The numbers are for comparing only. In nature some water also stays in the ground, in ice and in plants for a long time.</p>
+    <p><strong>Try:</strong> Which wind gives equal rain on the land and on the sea?</p>
+    <p><strong>Challenge mode:</strong> bring the target amount of rain to the land.</p>
+  `,
+  'title.magnets': 'Magnets',
+  'sub.magnets': 'Find out what pulls, what pushes and what does nothing.',
+  'notes.magnets': `
+    <p><strong>What to notice:</strong> both sides always feel an equal force. The strength is a simple model that falls with the square of the distance; real magnets lose their pull even faster.</p>
+    <p><strong>Try:</strong> Find the distance where the pull on the iron nail is as strong as that on the magnet at 5 cm.</p>
+    <p><strong>Challenge mode:</strong> make a pull or a push of the target strength.</p>
+  `,
+  'title.light-shadow': 'Light and Shadow',
+  'sub.light-shadow': 'Move an object in front of a torch and watch its shadow.',
+  'notes.light-shadow': `
+    <p><strong>What to notice:</strong> the closer the object is to the torch, the larger the shadow. The torch here is a tiny point of light, so the edges are sharp. A real lamp is bigger and gives soft edges.</p>
+    <p><strong>Try:</strong> Where is the shadow exactly three times as tall as the object?</p>
+    <p><strong>Challenge mode:</strong> make a shadow of the target height.</p>
+  `,
+  'title.filters': 'Filters: RC and RLC',
+  'sub.filters': 'See how a circuit lets some frequencies through and stops others.',
+  'notes.filters': `
+    <p><strong>What to notice:</strong> at the cutoff frequency the output is 0.707 of the input, −3 dB. Parts are ideal here: a real inductor also has resistance, and a load at the output changes the curve.</p>
+    <p><strong>Try:</strong> Build a band-pass filter with Q = 5.</p>
+    <p><strong>Challenge mode:</strong> choose R, L and C for the target frequency.</p>
+  `,
+  'title.beam-bending': 'Beam Bending',
+  'sub.beam-bending': 'Load a beam and read its deflection, shear force and bending moment.',
+  'notes.beam-bending': `
+    <p><strong>What to notice:</strong> the beam is a solid rectangle 100 mm wide, its own weight is left out, and the bend is drawn much larger than it is. The formulas hold while the stress stays below the yield strength: about 250 MPa for common steel.</p>
+    <p><strong>Try:</strong> Move the load from the middle to a support. How do the two diagrams change?</p>
+    <p><strong>Challenge mode:</strong> choose load, span, height or material to get the target deflection.</p>
+  `,
+  'title.pid-control': 'PID Control',
+  'sub.pid-control': 'Tune P, I and D so that a motor reaches its speed fast and calmly.',
+  'notes.pid-control': `
+    <p><strong>What to notice:</strong> the motor is modelled as G(s) = 1/((2s + 1)(0.5s + 1)). D acts on the measured speed, as in many real controllers. A real motor also has a limit to its voltage, which this model leaves out.</p>
+    <p><strong>Try:</strong> Find the smallest I that removes the error within 5 seconds.</p>
+    <p><strong>Challenge mode:</strong> keep the overshoot at 5% or less and settle within 2.5 seconds.</p>
+  `,
+  'title.gears': 'Gears',
+  'sub.gears': 'Trade speed for torque by choosing the number of teeth.',
+  'notes.gears': `
+    <p><strong>What to notice:</strong> speed times torque is the same on both sides. Friction is left out; real gears pass on about 95 to 98% of the power. The gears on the screen turn at half of the real speed.</p>
+    <p><strong>Try:</strong> Get 15 rpm from a motor that turns at 60 rpm.</p>
+    <p><strong>Challenge mode:</strong> reach the target speed at the output.</p>
+  `,
+  'title.truss-bridge': 'Truss Bridge',
+  'sub.truss-bridge': 'Drive a truck over a bridge and see which bars are pulled or pushed.',
+  'notes.truss-bridge': `
+    <p><strong>What to notice:</strong> all joints are treated as hinges, and the weight of the bridge itself is left out. The numbers are forces in kN; thicker lines carry more.</p>
+    <p><strong>Try:</strong> Which diagonal bars carry the least when the truck stands at joint 1?</p>
+    <p><strong>Challenge mode:</strong> set the largest push to the target.</p>
   `,
 }

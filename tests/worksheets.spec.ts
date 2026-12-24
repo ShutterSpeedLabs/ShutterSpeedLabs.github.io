@@ -265,6 +265,59 @@ const READINGS: Record<string, [settings: string, shows: string][]> = {
   'food-chain': [
     ['habitat=grassland,removed=2', 'more▲'],
   ],
+  'money': [
+    ['price=8,paid=10', '10-8=2'],
+    ['price=45,paid=30', '45-30=15'],
+    ['price=64,paid=100', '100-64=36'],
+  ],
+  'water-cycle': [
+    ['heat=6,wind=5', '{land}{3}'],
+  ],
+  'magnets': [
+    ['thing=north,distance=5', 'push'],
+    ['thing=south,distance=5', 'pull'],
+    ['thing=iron,distance=5', 'pull'],
+    ['thing=copper,distance=1', 'noforce'],
+    ['thing=south,distance=4', 'strength=6'],
+  ],
+  'light-shadow': [
+    ['material=wood', 'darkshadow'],
+    ['distance=25,height=15', 'Shadow=60cm'],
+    ['distance=50,height=15', 'Shadow=30cm'],
+    ['distance=20,height=10', 'Shadow=50cm'],
+  ],
+  'filters': [
+    ['circuit=low,R=1000,C=100', '1592Hz'],
+    ['circuit=low,f=1590,R=1000,C=100', '0.707 -3.0dB'],
+    ['circuit=low,R=2000,C=100', '796Hz'],
+    ['circuit=low,f=1590,R=1000,C=100', 'varphi=-45.0'],
+    ['circuit=band,C=100,L=100', '1592Hz'],
+  ],
+  'beam-bending': [
+    ['support=simple,load=10,span=4,at=2', '↑5.0kN'],
+    ['support=simple,load=10,span=4,at=2', 'M_{max}=10.0'],
+    ['support=simple,load=10,span=4,at=1', '↑7.5kN ↑2.5kN'],
+    ['support=cantilever,span=2,load=5,at=2', 'M_{max}=10.0'],
+  ],
+  'pid-control': [
+    ['kp=4,ki=0,kd=0', 'errorleft=19.9'],
+    ['kp=1,ki=20,kd=0', 'Unstable!'],
+  ],
+  'gears': [
+    ['n1=12,n2=36', '{36}{12}=3'],
+    ['n1=12,n2=36,speed=60', '20rpm'],
+    ['n1=12,n2=36,torque=5', '15N·m'],
+    ['n1=12,n2=36,idler=yes,speed=60', '20rpm'],
+    ['torque=5,speed=60', 'power=31.4'],
+    ['n1=30,n2=10,speed=30', '90rpm'],
+  ],
+  'truss-bridge': [
+    ['load=100,at=2', '↑50kN'],
+    ['load=100,at=1', '↑75kN ↑25kN'],
+    ['load=100,at=2,panel=4,height=3', 'largestpush=133.3'],
+    ['load=100,at=2,panel=4,height=6', 'largestpush=66.7'],
+    ['load=200,at=2,panel=4,height=3', 'largestpush=266.7'],
+  ],
 }
 
 const plain = (tex: string) =>

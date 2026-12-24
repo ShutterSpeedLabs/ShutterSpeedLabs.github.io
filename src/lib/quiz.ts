@@ -1596,4 +1596,255 @@ export const quiz: Record<string, QuizItem[]> = {
       hi: ['सभी घट जाते हैं', 'सभी बढ़ जाते हैं', 'केवल लोमड़ी भूखी रहती है', 'कुछ नहीं होता'],
     },
   ],
+  'money': [
+    {
+      q: 0,
+      en: ['2', '18', '8', '3'],
+      show: 'price=8,paid=10',
+    },
+    {
+      q: 2,
+      en: ['One note of 50', 'Two notes of 20', 'They are equal', 'It depends on the shop'],
+      hi: ['50 का एक नोट', '20 के दो नोट', 'दोनों बराबर हैं', 'यह दुकान पर निर्भर है'],
+    },
+    {
+      q: 3,
+      en: ['15', '75', '25', '5'],
+      show: 'price=45,paid=30',
+    },
+    {
+      q: 6,
+      en: ['36', '46', '44', '164'],
+      show: 'price=64,paid=100',
+    },
+    {
+      q: 9,
+      en: ['6 weeks', '5 weeks', '15 weeks', '7 weeks'],
+      hi: ['6 हफ़्ते', '5 हफ़्ते', '15 हफ़्ते', '7 हफ़्ते'],
+    },
+  ],
+  'water-cycle': [
+    {
+      q: 0,
+      en: ['Evaporation', 'Condensation', 'Rain', 'Freezing'],
+      hi: ['वाष्पीकरण', 'संघनन', 'वर्षा', 'जमना'],
+    },
+    {
+      q: 1,
+      en: ['The Sun', 'The Moon', 'The wind', 'The rivers'],
+      hi: ['सूर्य', 'चंद्रमा', 'हवा', 'नदियाँ'],
+    },
+    {
+      q: 2,
+      en: ['Tiny drops of water', 'Smoke', 'Cotton', 'Salt'],
+      hi: ['पानी की नन्ही बूँदें', 'धुआँ', 'रुई', 'नमक'],
+    },
+    {
+      q: 6,
+      en: ['The salt stays in the sea', 'Clouds eat the salt', 'Rain comes from rivers only', 'The wind blows the salt away'],
+      hi: ['नमक समुद्र में रह जाता है', 'बादल नमक खा जाते हैं', 'वर्षा केवल नदियों से आती है', 'हवा नमक उड़ा ले जाती है'],
+    },
+    {
+      q: 8,
+      en: ['No, it has gone round for ages', 'Yes, clouds make it from nothing', 'Yes, it is made in the tap', 'No, it was made last year'],
+      hi: ['नहीं, वह सदियों से घूम रहा है', 'हाँ, बादल उसे शून्य से बनाते हैं', 'हाँ, वह नल में बनता है', 'नहीं, वह पिछले साल बना था'],
+    },
+  ],
+  'magnets': [
+    {
+      q: 1,
+      en: ['They push each other away', 'They pull each other', 'Nothing happens', 'They stick together'],
+      hi: ['वे एक-दूसरे को धकेलते हैं', 'वे एक-दूसरे को खींचते हैं', 'कुछ नहीं होता', 'वे चिपक जाते हैं'],
+      show: 'thing=north,distance=5',
+    },
+    {
+      q: 2,
+      en: ['They pull each other', 'They push each other away', 'Nothing happens', 'They lose their force'],
+      hi: ['वे एक-दूसरे को खींचते हैं', 'वे एक-दूसरे को धकेलते हैं', 'कुछ नहीं होता', 'उनका बल समाप्त हो जाता है'],
+      show: 'thing=south,distance=5',
+    },
+    {
+      q: 3,
+      en: ['The iron nail', 'The copper wire', 'The wooden pencil', 'All three'],
+      hi: ['लोहे की कील को', 'ताँबे के तार को', 'लकड़ी की पेंसिल को', 'तीनों को'],
+      show: 'thing=iron,distance=5',
+    },
+    {
+      q: 4,
+      en: ['No, not copper or aluminium', 'Yes, every metal', 'No, it attracts only gold', 'Yes, and wood too'],
+      hi: ['नहीं, ताँबा या एल्युमिनियम नहीं', 'हाँ, हर धातु को', 'नहीं, केवल सोने को', 'हाँ, और लकड़ी को भी'],
+      show: 'thing=copper,distance=1',
+    },
+    {
+      q: 7,
+      en: ['Two magnets with two poles each', 'One north and one south pole', 'Two pieces that are not magnets', 'One magnet and one piece of iron'],
+      hi: ['दो चुंबक, हर एक में दो ध्रुव', 'एक उत्तरी और एक दक्षिणी ध्रुव', 'दो टुकड़े जो चुंबक नहीं हैं', 'एक चुंबक और एक लोहे का टुकड़ा'],
+    },
+  ],
+  'light-shadow': [
+    {
+      q: 1,
+      en: ['Light cannot pass through the object', 'The object is black', 'Light bends around it', 'The wall is far away'],
+      hi: ['प्रकाश वस्तु के पार नहीं जा सकता', 'वस्तु काली है', 'प्रकाश उसके चारों ओर मुड़ता है', 'दीवार दूर है'],
+    },
+    {
+      q: 2,
+      en: ['Wood', 'Thin paper', 'Clear glass', 'All the same'],
+      hi: ['लकड़ी', 'पतला काग़ज़', 'साफ़ काँच', 'सब बराबर'],
+      show: 'material=wood',
+    },
+    {
+      q: 3,
+      en: ['It grows', 'It shrinks', 'It stays the same', 'It disappears'],
+      hi: ['वह बढ़ती है', 'वह घटती है', 'वह वही रहती है', 'वह मिट जाती है'],
+      show: 'distance=25,height=15',
+    },
+    {
+      q: 5,
+      en: ['30 cm', '15 cm', '7.5 cm', '50 cm'],
+      show: 'distance=50,height=15',
+    },
+    {
+      q: 6,
+      en: ['Around noon', 'In the early morning', 'In the evening', 'It is always the same'],
+      hi: ['दोपहर के आसपास', 'सुबह-सुबह', 'शाम को', 'वह हमेशा समान रहती है'],
+    },
+  ],
+  'filters': [
+    {
+      q: 0,
+      en: ['Low ones', 'High ones', 'Only one frequency', 'None'],
+      hi: ['कम आवृत्तियों को', 'अधिक आवृत्तियों को', 'केवल एक आवृत्ति को', 'किसी को नहीं'],
+    },
+    {
+      q: 1,
+      en: ['1592 Hz', '10 000 Hz', '159 Hz', '100 Hz'],
+      show: 'circuit=low,R=1000,C=100',
+    },
+    {
+      q: 2,
+      en: ['−3 dB', '0 dB', '−20 dB', '−6 dB'],
+      show: 'circuit=low,f=1590,R=1000,C=100',
+    },
+    {
+      q: 3,
+      en: ['It halves', 'It doubles', 'It stays the same', 'It becomes a quarter'],
+      hi: ['वह आधी होती है', 'वह दोगुनी होती है', 'वह वही रहती है', 'वह चौथाई होती है'],
+      show: 'circuit=low,R=2000,C=100',
+    },
+    {
+      q: 5,
+      en: ['20 dB', '3 dB', '10 dB', '40 dB'],
+    },
+  ],
+  'beam-bending': [
+    {
+      q: 0,
+      en: ['5 kN', '10 kN', '20 kN', '2.5 kN'],
+      show: 'support=simple,load=10,span=4,at=2',
+    },
+    {
+      q: 1,
+      en: ['10 kN·m', '40 kN·m', '20 kN·m', '5 kN·m'],
+      show: 'support=simple,load=10,span=4,at=2',
+    },
+    {
+      q: 2,
+      en: ['At the fixed end', 'At the free end', 'In the middle', 'It is the same everywhere'],
+      hi: ['जड़े हुए सिरे पर', 'मुक्त सिरे पर', 'बीच में', 'हर जगह समान'],
+    },
+    {
+      q: 5,
+      en: ['It falls to 1/8', 'It falls to 1/2', 'It falls to 1/4', 'It doubles'],
+      hi: ['वह 1/8 रह जाता है', 'वह 1/2 रह जाता है', 'वह 1/4 रह जाता है', 'वह दोगुना होता है'],
+    },
+    {
+      q: 6,
+      en: ['8 times as large', '2 times as large', '4 times as large', '16 times as large'],
+      hi: ['8 गुना', '2 गुना', '4 गुना', '16 गुना'],
+    },
+  ],
+  'pid-control': [
+    {
+      q: 0,
+      en: ['Target minus measured value', 'Measured value minus time', 'The highest value', 'The broken part'],
+      hi: ['लक्ष्य − मापा गया मान', 'मापा गया मान − समय', 'सबसे अधिक मान', 'ख़राब पुर्ज़ा'],
+    },
+    {
+      q: 1,
+      en: ['The I part', 'The P part', 'The D part', 'None of them'],
+      hi: ['I भाग', 'P भाग', 'D भाग', 'कोई नहीं'],
+    },
+    {
+      q: 2,
+      en: ['The D part', 'The P part', 'The I part', 'All three equally'],
+      hi: ['D भाग', 'P भाग', 'I भाग', 'तीनों समान रूप से'],
+    },
+    {
+      q: 5,
+      en: ['Going past the target', 'Never reaching the target', 'Starting late', 'Stopping suddenly'],
+      hi: ['लक्ष्य से आगे निकलना', 'लक्ष्य तक कभी न पहुँचना', 'देर से शुरू होना', 'अचानक रुकना'],
+    },
+    {
+      q: 6,
+      en: ['16%', '116%', '84%', '1.6%'],
+    },
+  ],
+  'gears': [
+    {
+      q: 0,
+      en: ['No, in opposite directions', 'Yes, always', 'Only if they are equal', 'Only when they are fast'],
+      hi: ['नहीं, विपरीत दिशाओं में', 'हाँ, हमेशा', 'केवल समान होने पर', 'केवल तेज़ होने पर'],
+    },
+    {
+      q: 1,
+      en: ['3', '1/3', '24', '48'],
+      show: 'n1=12,n2=36',
+    },
+    {
+      q: 2,
+      en: ['20 rpm', '180 rpm', '60 rpm', '30 rpm'],
+      show: 'n1=12,n2=36,speed=60',
+    },
+    {
+      q: 4,
+      en: ['Only the direction', 'The speed and the torque', 'Only the torque', 'Nothing at all'],
+      hi: ['केवल दिशा', 'चाल और बल आघूर्ण', 'केवल बल आघूर्ण', 'कुछ भी नहीं'],
+      show: 'n1=12,n2=36,idler=yes,speed=60',
+    },
+    {
+      q: 7,
+      en: ['10', '90', '15', '27'],
+      show: 'n1=30,n2=10,speed=30',
+    },
+  ],
+  'truss-bridge': [
+    {
+      q: 0,
+      en: ['Tension pulls, compression pushes', 'Tension pushes, compression pulls', 'They are the same', 'Both twist the bar'],
+      hi: ['तनाव खींचता है, संपीडन दबाता है', 'तनाव दबाता है, संपीडन खींचता है', 'दोनों एक ही हैं', 'दोनों छड़ को मरोड़ते हैं'],
+    },
+    {
+      q: 1,
+      en: ['Pushed', 'Pulled', 'Neither', 'Twisted'],
+      hi: ['दबती हैं', 'खिंचती हैं', 'दोनों नहीं', 'मरोड़ी जाती हैं'],
+    },
+    {
+      q: 2,
+      en: ['A triangle keeps its shape', 'Triangles look nice', 'Triangles are the lightest shape', 'A square is too strong'],
+      hi: ['त्रिभुज का आकार बना रहता है', 'त्रिभुज सुंदर दिखते हैं', 'त्रिभुज सबसे हल्का होता है', 'वर्ग बहुत मज़बूत होता है'],
+    },
+    {
+      q: 4,
+      en: ['75 kN and 25 kN', '50 kN and 50 kN', '100 kN and 0 kN', '25 kN and 25 kN'],
+      hi: ['75 kN और 25 kN', '50 kN और 50 kN', '100 kN और 0 kN', '25 kN और 25 kN'],
+      show: 'load=100,at=1',
+    },
+    {
+      q: 6,
+      en: ['It halves', 'It doubles', 'It stays the same', 'It becomes a quarter'],
+      hi: ['वह आधा होता है', 'वह दोगुना होता है', 'वह वही रहता है', 'वह चौथाई होता है'],
+      show: 'load=100,at=2,panel=4,height=6',
+    },
+  ],
 }

@@ -1,6 +1,6 @@
 import '../styles/global.css'
 import '../styles/teachers.css'
-import { simTitle, siteFooter, subjectLabel, suitsClass, thumbnail } from '../lib/cards'
+import { gradeLabel, simTitle, siteFooter, subjectLabel, suitsClass, thumbnail } from '../lib/cards'
 import { chapterInHindi } from '../lib/chapters-hi'
 import { bindHeader, headerHtml } from '../lib/header'
 import { getLocale, L, t } from '../lib/i18n'
@@ -33,7 +33,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
             (sim) => `
           <a class="ws-row ${sim.subject}" href="#${sim.id}">
             ${thumbnail(sim)}
-            <span><strong>${simTitle(sim)}</strong>${subjectLabel(sim.subject)} · ${t('home.grades')} ${sim.grades}</span>
+            <span><strong>${simTitle(sim)}</strong>${subjectLabel(sim.subject)} · ${gradeLabel(sim)}</span>
           </a>`,
           )
           .join('')}
@@ -80,7 +80,7 @@ function sheetHtml(sim: SimMeta, shown: Copy): string {
     <article class="ws ${shown === 'plan' ? 'with-answers plan' : answers ? 'with-answers' : [1, 2, 3].some((n) => suitsClass(sim, n)) ? 'young' : ''}">
       <header class="ws-head">
         <div>
-          <p class="ws-brand"><img src="/owl.svg" alt="" width="22" height="22" /> Kautuhal · ${subjectLabel(sim.subject)} · ${t('home.grades')} ${sim.grades}</p>
+          <p class="ws-brand"><img src="/owl.svg" alt="" width="22" height="22" /> Kautuhal · ${subjectLabel(sim.subject)} · ${gradeLabel(sim)}</p>
           <h1 tabindex="-1">${simTitle(sim)}</h1>
           <p class="ws-link">${L('Simulation:', 'सिमुलेशन:')} <a href="${simPath}">${location.host}${simPath}</a></p>
           ${

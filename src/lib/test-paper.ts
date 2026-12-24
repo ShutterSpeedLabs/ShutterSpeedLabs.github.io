@@ -40,6 +40,9 @@ const NEEDS_SIMULATION: Record<string, number[]> = {
   'normal-distribution': [7],
   'number-line': [1, 2, 6],
   shapes: [2],
+  'water-cycle': [5],
+  magnets: [6],
+  'pid-control': [3],
 }
 
 /** The same seed always gives the same numbers, so a paper can be opened again from its link. */

@@ -434,4 +434,67 @@ export const plans: Record<string, Plan> = {
       { wrong: ['If one animal disappears, only its hunter notices.', 'एक जंतु न रहे तो केवल उसके शिकारी पर असर होता है।'], right: ['Every link changes. Take one away and watch the others.', 'हर कड़ी बदलती है। एक को हटाएँ और बाकी को देखें।'] },
     ],
   },
+  'money': {
+    open: ['You buy a snack and give a big note. How do you know that the change is right?', 'आप नाश्ता खरीदकर बड़ा नोट देते हैं। वापसी सही है, यह कैसे जानेंगे?'],
+    mistakes: [
+      { wrong: ['The change is the money you gave.', 'वापसी वही है जो पैसे दिए थे।'], right: ['The change is what is left: money given minus price.', 'वापसी वह है जो बचता है: दिए गए पैसे − दाम।'] },
+      { wrong: ['More coins mean more money.', 'अधिक सिक्के यानी अधिक पैसे।'], right: ['Look at the values: one note of 50 is more than ten coins of 2.', 'मान देखें: 50 का एक नोट 2 के दस सिक्कों से अधिक है।'] },
+    ],
+  },
+  'water-cycle': {
+    open: ['Where was the water in your bottle a year ago?', 'आपकी बोतल का पानी एक साल पहले कहाँ था?'],
+    mistakes: [
+      { wrong: ['Rain falls when clouds bump into each other.', 'बादल टकराते हैं तब वर्षा होती है।'], right: ['It falls when the drops in a cloud become too heavy.', 'जब बादल की बूँदें बहुत भारी हो जाती हैं, तब वर्षा होती है।'] },
+      { wrong: ['Water that dries up is gone.', 'सूखा हुआ पानी समाप्त हो जाता है।'], right: ['It is in the air as vapour and comes back as rain.', 'वह भाप बनकर हवा में रहता है और वर्षा बनकर लौटता है।'] },
+    ],
+  },
+  'magnets': {
+    open: ['Why does a fridge door close by itself at the end?', 'फ़्रिज का दरवाज़ा अंत में अपने आप क्यों बंद हो जाता है?'],
+    mistakes: [
+      { wrong: ['Magnets attract all metals.', 'चुंबक सभी धातुओं को खींचता है।'], right: ['Test copper and aluminium: nothing happens.', 'ताँबा और एल्युमिनियम जाँचें: कुछ नहीं होता।'] },
+      { wrong: ['A bigger magnet is always stronger.', 'बड़ा चुंबक हमेशा अधिक शक्तिशाली होता है।'], right: ['Strength depends on the material too, not only on the size.', 'प्रबलता पदार्थ पर भी निर्भर है, केवल आकार पर नहीं।'] },
+    ],
+  },
+  'light-shadow': {
+    open: ['How can you make a giant monster with your hand and a lamp?', 'हाथ और लैंप से विशाल राक्षस कैसे बनाएँगे?'],
+    mistakes: [
+      { wrong: ['A shadow is a thing made by the object.', 'छाया वस्तु से बनी कोई चीज़ है।'], right: ['It is only a place where light is missing.', 'वह केवल वह जगह है जहाँ प्रकाश नहीं है।'] },
+      { wrong: ['The shadow is always as big as the object.', 'छाया हमेशा वस्तु जितनी बड़ी होती है।'], right: ['It depends on the distances. Move the object and see.', 'वह दूरियों पर निर्भर है। वस्तु को खिसकाकर देखें।'] },
+    ],
+  },
+  'filters': {
+    open: ['A music app has a bass and a treble control. What happens to the signal inside?', 'म्यूज़िक ऐप में बास और ट्रेबल के नियंत्रण होते हैं। भीतर संकेत का क्या होता है?'],
+    mistakes: [
+      { wrong: ['A filter cuts everything above the cutoff to zero.', 'फ़िल्टर कटऑफ़ से ऊपर सब कुछ शून्य कर देता है।'], right: ['It weakens it little by little: −3 dB at the cutoff, then 20 dB per decade.', 'वह धीरे-धीरे कमज़ोर करता है: कटऑफ़ पर −3 dB, फिर हर 10 गुना पर 20 dB।'] },
+      { wrong: ['−20 dB means half.', '−20 dB का अर्थ आधा है।'], right: ['It means a tenth of the voltage. Half is about −6 dB.', 'इसका अर्थ विभवांतर का दसवाँ भाग है। आधा लगभग −6 dB है।'] },
+    ],
+  },
+  'beam-bending': {
+    open: ['Why is a ruler hard to bend on its edge, but easy when it lies flat?', 'पैमाना किनारे पर खड़ा हो तो मोड़ना कठिन, पर सपाट हो तो आसान क्यों है?'],
+    mistakes: [
+      { wrong: ['A beam twice as high bends half as much.', 'दोगुनी ऊँची धरन आधा झुकती है।'], right: ['It bends only 1/8 as much, because the height counts to the power 3.', 'वह केवल 1/8 झुकती है, क्योंकि ऊँचाई की घात 3 होती है।'] },
+      { wrong: ['Stronger steel bends less.', 'अधिक मज़बूत स्टील कम झुकता है।'], right: ['All steels have almost the same E. Shape and span decide the bending.', 'सभी स्टील का E लगभग समान है। झुकाव आकार और लंबाई तय करते हैं।'] },
+    ],
+  },
+  'pid-control': {
+    open: ['You steer a bicycle along a white line. What do your eyes and hands do all the time?', 'आप सफ़ेद रेखा पर साइकिल चलाते हैं। आपकी आँखें और हाथ लगातार क्या करते हैं?'],
+    mistakes: [
+      { wrong: ['A higher P always gives a better result.', 'अधिक P हमेशा बेहतर परिणाम देता है।'], right: ['It is faster, but it overshoots and may become unstable.', 'वह तेज़ है, पर लक्ष्य से आगे निकलता है और अस्थिर हो सकता है।'] },
+      { wrong: ['The I part makes the system faster.', 'I भाग प्रणाली को तेज़ बनाता है।'], right: ['Its job is to remove the error that is left. Too much of it causes swings.', 'उसका काम बची त्रुटि मिटाना है। अधिक I से चाल डोलती है।'] },
+    ],
+  },
+  'gears': {
+    open: ['Why does a bicycle have so many gears if you have only two legs?', 'आपके पैर तो दो ही हैं, फिर साइकिल में इतने गियर क्यों होते हैं?'],
+    mistakes: [
+      { wrong: ['A large gear gives more power.', 'बड़ा गियर अधिक शक्ति देता है।'], right: ['It gives more torque but less speed. The power stays the same.', 'वह अधिक बल आघूर्ण पर कम चाल देता है। शक्ति वही रहती है।'] },
+      { wrong: ['The third gear in between changes the ratio.', 'बीच का तीसरा गियर अनुपात बदलता है।'], right: ['Only the first and the last gear count for the ratio.', 'अनुपात केवल पहले और अंतिम गियर से बनता है।'] },
+    ],
+  },
+  'truss-bridge': {
+    open: ['Look at a railway bridge or a crane. Why is it full of triangles and not squares?', 'रेल का पुल या क्रेन देखें। उसमें वर्ग नहीं, त्रिभुज क्यों भरे होते हैं?'],
+    mistakes: [
+      { wrong: ['Every bar in a bridge is pushed down by the load.', 'पुल की हर छड़ भार से नीचे दबती है।'], right: ['Some bars are pushed and others are pulled. The colours show which.', 'कुछ छड़ें दबती हैं और कुछ खिंचती हैं। रंग बताते हैं कि कौन सी।'] },
+      { wrong: ['The thickest bar always carries the most.', 'सबसे मोटी छड़ हमेशा सबसे अधिक भार उठाती है।'], right: ['The force depends on where the bar and the load are, not on how thick the bar is.', 'बल इस पर निर्भर है कि छड़ और भार कहाँ हैं, मोटाई पर नहीं।'] },
+    ],
+  },
 }

@@ -103,7 +103,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .menu-btn { display: none; }
 :root[data-theme="light"] .when-dark, :root:not([data-theme="light"]) .when-light { display: none; }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .site-header { flex-wrap: wrap; gap: 8px; }
   .header-tools { margin-left: auto; }
   .menu-btn { display: inline-grid; }
@@ -143,11 +143,13 @@ a.card:hover .card-thumb img { transform: scale(1.04); }
 .chemistry { --subject: #4ade80; }
 .biology { --subject: #f472b6; }
 .computer-science { --subject: #a78bfa; }
+.engineering { --subject: #e3c341; }
 :root[data-theme="light"] .math { --subject: #0b6f9e; }
 :root[data-theme="light"] .physics { --subject: #a85504; }
 :root[data-theme="light"] .chemistry { --subject: #15803d; }
 :root[data-theme="light"] .biology { --subject: #be2f7c; }
 :root[data-theme="light"] .computer-science { --subject: #6547d9; }
+:root[data-theme="light"] .engineering { --subject: #7d6200; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-align: center; padding: 22px 16px 30px; }
 
 /* Simulation page: picture on the left, controls on the right, all on one screen */
